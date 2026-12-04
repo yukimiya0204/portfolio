@@ -1,0 +1,27 @@
+﻿  WinApplication.cpp
+C:\work\directX\directx12\elekibear\elekibear\WinApplication.cpp(114,21): warning C4838: 'unsigned int' から 'LONG' への変換には縮小変換が必要です
+C:\work\directX\directx12\elekibear\elekibear\WinApplication.cpp(114,35): warning C4838: 'unsigned int' から 'LONG' への変換には縮小変換が必要です
+DirectXTex.lib(DirectXTexWIC.obj) : error LNK2038: '_ITERATOR_DEBUG_LEVEL' の不一致が検出されました。値 '2' が 0 の値 'main.obj' と一致しません。
+DirectXTex.lib(DirectXTexWIC.obj) : error LNK2038: 'RuntimeLibrary' の不一致が検出されました。値 'MDd_DynamicDebug' が MD_DynamicRelease の値 'main.obj' と一致しません。
+DirectXTex.lib(DirectXTexImage.obj) : error LNK2038: '_ITERATOR_DEBUG_LEVEL' の不一致が検出されました。値 '2' が 0 の値 'main.obj' と一致しません。
+DirectXTex.lib(DirectXTexImage.obj) : error LNK2038: 'RuntimeLibrary' の不一致が検出されました。値 'MDd_DynamicDebug' が MD_DynamicRelease の値 'main.obj' と一致しません。
+DirectXTex.lib(DirectXTexUtil.obj) : error LNK2038: '_ITERATOR_DEBUG_LEVEL' の不一致が検出されました。値 '2' が 0 の値 'main.obj' と一致しません。
+DirectXTex.lib(DirectXTexUtil.obj) : error LNK2038: 'RuntimeLibrary' の不一致が検出されました。値 'MDd_DynamicDebug' が MD_DynamicRelease の値 'main.obj' と一致しません。
+DirectXTex.lib(DirectXTexMipMaps.obj) : error LNK2038: '_ITERATOR_DEBUG_LEVEL' の不一致が検出されました。値 '2' が 0 の値 'main.obj' と一致しません。
+DirectXTex.lib(DirectXTexMipMaps.obj) : error LNK2038: 'RuntimeLibrary' の不一致が検出されました。値 'MDd_DynamicDebug' が MD_DynamicRelease の値 'main.obj' と一致しません。
+DirectXTex.lib(DirectXTexConvert.obj) : error LNK2038: '_ITERATOR_DEBUG_LEVEL' の不一致が検出されました。値 '2' が 0 の値 'main.obj' と一致しません。
+DirectXTex.lib(DirectXTexConvert.obj) : error LNK2038: 'RuntimeLibrary' の不一致が検出されました。値 'MDd_DynamicDebug' が MD_DynamicRelease の値 'main.obj' と一致しません。
+DirectXTex.lib(DirectXTexCompress.obj) : error LNK2038: '_ITERATOR_DEBUG_LEVEL' の不一致が検出されました。値 '2' が 0 の値 'main.obj' と一致しません。
+DirectXTex.lib(DirectXTexCompress.obj) : error LNK2038: 'RuntimeLibrary' の不一致が検出されました。値 'MDd_DynamicDebug' が MD_DynamicRelease の値 'main.obj' と一致しません。
+DirectXTex.lib(BC.obj) : error LNK2038: '_ITERATOR_DEBUG_LEVEL' の不一致が検出されました。値 '2' が 0 の値 'main.obj' と一致しません。
+DirectXTex.lib(BC.obj) : error LNK2038: 'RuntimeLibrary' の不一致が検出されました。値 'MDd_DynamicDebug' が MD_DynamicRelease の値 'main.obj' と一致しません。
+DirectXTex.lib(BC4BC5.obj) : error LNK2038: '_ITERATOR_DEBUG_LEVEL' の不一致が検出されました。値 '2' が 0 の値 'main.obj' と一致しません。
+DirectXTex.lib(BC4BC5.obj) : error LNK2038: 'RuntimeLibrary' の不一致が検出されました。値 'MDd_DynamicDebug' が MD_DynamicRelease の値 'main.obj' と一致しません。
+DirectXTex.lib(BC6HBC7.obj) : error LNK2038: '_ITERATOR_DEBUG_LEVEL' の不一致が検出されました。値 '2' が 0 の値 'main.obj' と一致しません。
+DirectXTex.lib(BC6HBC7.obj) : error LNK2038: 'RuntimeLibrary' の不一致が検出されました。値 'MDd_DynamicDebug' が MD_DynamicRelease の値 'main.obj' と一致しません。
+MSVCRT.lib(initializers.obj) : warning LNK4098: defaultlib 'msvcrtd.lib' は他のライブラリの使用と競合しています。/NODEFAULTLIB:library を使用してください。
+DirectXTex.lib(DirectXTexMipMaps.obj) : error LNK2001: 外部シンボル __imp__invalid_parameter は未解決です
+DirectXTex.lib(DirectXTexMipMaps.obj) : error LNK2001: 外部シンボル __imp__CrtDbgReport は未解決です
+msvcrtd.lib(init.obj) : error LNK2001: 外部シンボル _CrtDbgReport は未解決です
+msvcrtd.lib(init.obj) : error LNK2001: 外部シンボル _CrtDbgReportW は未解決です
+C:\work\directX\directx12\elekibear\x64\Release\elekibear.exe : fatal error LNK1120: 4 件の未解決の外部参照

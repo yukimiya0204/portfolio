@@ -1,0 +1,355 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="ソース ファイル">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="ヘッダー ファイル">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="ソース ファイル\shaders">
+      <UniqueIdentifier>{8d07bf4d-944b-4476-ad8e-54a73130ca14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\tex">
+      <UniqueIdentifier>{0377229f-defd-42e7-a4ab-8b78159c6fee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\tex\texs">
+      <UniqueIdentifier>{c03f4eef-21a3-4cc0-829e-b1439bf38a3e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\リソース ファイル">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\リソース ファイル\assets">
+      <UniqueIdentifier>{2a811bb3-8c52-4e33-b6e4-539d9bd392cd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\リソース ファイル\assets\img">
+      <UniqueIdentifier>{71593b1a-cde2-4426-b365-5cf3df50f7be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\tex">
+      <UniqueIdentifier>{fa8846e6-752b-403f-a0e0-86a6656486d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\tex\texs">
+      <UniqueIdentifier>{2231b2f4-c158-49cc-9675-4935c82f308f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\actor">
+      <UniqueIdentifier>{d3076a24-235e-457d-a707-4f37555bd050}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ヘッダー ファイル\actor\actors">
+      <UniqueIdentifier>{ee59c715-c3e9-42d6-9c75-abbe2cc67fbf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene">
+      <UniqueIdentifier>{7342236a-bec5-49bf-90f9-654fb67fff8f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\scenes">
+      <UniqueIdentifier>{3f304fc3-9dda-495d-a7fc-409ab53f885c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\object">
+      <UniqueIdentifier>{fba884c6-dfbf-4910-a9ab-dd01a0b397e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\object\actors">
+      <UniqueIdentifier>{9bd406af-5a2c-481d-8e85-373a93c660ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\object\fbx">
+      <UniqueIdentifier>{23c36250-edca-49a5-a269-9de16626f730}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\object\pmd">
+      <UniqueIdentifier>{8f5563da-e9ba-420b-8c84-e9e9b8db3c7c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\resource">
+      <UniqueIdentifier>{9bbd0c9b-0b6d-4c9e-98ee-b1c0acf4b68f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\resource\buffer">
+      <UniqueIdentifier>{13d769d1-ba66-4482-b57c-d8ac3bf4b932}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\scenes\menus">
+      <UniqueIdentifier>{1f9be543-2c76-41d2-a858-42fadd3cd384}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\scene\scenes\menus\Menu">
+      <UniqueIdentifier>{315c3af9-0286-4ddc-a125-d424e08f935f}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Pipeline.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="WinApplication.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseTex.cpp">
+      <Filter>ソース ファイル\tex</Filter>
+    </ClCompile>
+    <ClCompile Include="ColorTex.cpp">
+      <Filter>ソース ファイル\tex\texs</Filter>
+    </ClCompile>
+    <ClCompile Include="Cube.cpp">
+      <Filter>ソース ファイル\object\actors</Filter>
+    </ClCompile>
+    <ClCompile Include="Floor.cpp">
+      <Filter>ソース ファイル\object\actors</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\scenes\BattleScene.cpp">
+      <Filter>ソース ファイル\scene\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\scenes\GameEndScene.cpp">
+      <Filter>ソース ファイル\scene\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\scenes\GameStartScene.cpp">
+      <Filter>ソース ファイル\scene\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\scenes\LoadingScene.cpp">
+      <Filter>ソース ファイル\scene\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\Scene.cpp">
+      <Filter>ソース ファイル\scene</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\scenes\SettingsScene.cpp">
+      <Filter>ソース ファイル\scene\scenes</Filter>
+    </ClCompile>
+    <ClCompile Include="Camera.cpp">
+      <Filter>ソース ファイル\object</Filter>
+    </ClCompile>
+    <ClCompile Include="Application.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Menu.cpp">
+      <Filter>ソース ファイル\scene\scenes\menus\Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="Actor.cpp">
+      <Filter>ソース ファイル\object</Filter>
+    </ClCompile>
+    <ClCompile Include="Botton.cpp">
+      <Filter>ソース ファイル\scene\scenes\menus\Menu</Filter>
+    </ClCompile>
+    <ClCompile Include="AssimpLoader.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="fbx\FBXModel.cpp">
+      <Filter>ソース ファイル\object\fbx</Filter>
+    </ClCompile>
+    <ClCompile Include="VertexBuffer.cpp">
+      <Filter>ソース ファイル\resource\buffer</Filter>
+    </ClCompile>
+    <ClCompile Include="ConstantBuffer.cpp">
+      <Filter>ソース ファイル\resource\buffer</Filter>
+    </ClCompile>
+    <ClCompile Include="IndexBuffer.cpp">
+      <Filter>ソース ファイル\resource\buffer</Filter>
+    </ClCompile>
+    <ClCompile Include="Cylinder.cpp">
+      <Filter>ソース ファイル\object\actors</Filter>
+    </ClCompile>
+    <ClCompile Include="pmd\Model.cpp">
+      <Filter>ソース ファイル\object\pmd</Filter>
+    </ClCompile>
+    <ClCompile Include="scene\scenes\MenuScene.cpp">
+      <Filter>ソース ファイル\scene\scenes\menus</Filter>
+    </ClCompile>
+    <ClCompile Include="DescriptorHeap.cpp">
+      <Filter>ソース ファイル\resource</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Cylinder.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Camera.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="WinApplication.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Pipeline.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Application.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="ColorTex.h">
+      <Filter>ヘッダー ファイル\tex\texs</Filter>
+    </ClInclude>
+    <ClInclude Include="BaseTex.h">
+      <Filter>ヘッダー ファイル\tex</Filter>
+    </ClInclude>
+    <ClInclude Include="Floor.h">
+      <Filter>ヘッダー ファイル\actor\actors</Filter>
+    </ClInclude>
+    <ClInclude Include="Actor.h">
+      <Filter>ヘッダー ファイル\actor</Filter>
+    </ClInclude>
+    <ClInclude Include="Cube.h">
+      <Filter>ヘッダー ファイル\actor\actors</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\Scene.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\scenes\MenuScene.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\scenes\BattleScene.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\scenes\GameStartScene.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\scenes\SettingsScene.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\scenes\GameEndScene.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="scene\scenes\LoadingScene.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Menu.h">
+      <Filter>ソース ファイル\scene\scenes\menus\Menu</Filter>
+    </ClInclude>
+    <ClInclude Include="Botton.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="common\struct.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="AssimpLoader.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="fbx\FBXModel.h">
+      <Filter>ソース ファイル\object\fbx</Filter>
+    </ClInclude>
+    <ClInclude Include="pmd\Model.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="VertexBuffer.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="ConstantBuffer.h">
+      <Filter>ソース ファイル\resource\buffer</Filter>
+    </ClInclude>
+    <ClInclude Include="IndexBuffer.h">
+      <Filter>ソース ファイル\resource\buffer</Filter>
+    </ClInclude>
+    <ClInclude Include="ヘッダー.hpp">
+      <Filter>ソース ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="DescriptorHeap.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="BasicVertexShader.hlsl">
+      <Filter>ソース ファイル\shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="BasicPixelShader.hlsl">
+      <Filter>ソース ファイル\shaders</Filter>
+    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Common.hlsli">
+      <Filter>ソース ファイル\shaders</Filter>
+    </None>
+    <None Include="Model\a1.sph">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\a2.spa">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\a3.spa">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\a4.sph">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\MEIKO.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\metal.sph">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\mikuhair.sph">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\カイト.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\ダミーボーン.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\鏡音リン.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\鏡音リン_act2.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\鏡音レン.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\咲音メイコ.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\弱音ハク.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\巡音ルカ.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\初音ミク.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\初音ミクmetal.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\初音ミクVer2.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="Model\亞北ネル.pmd">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="img1.png">
+      <Filter>ヘッダー ファイル\リソース ファイル\assets\img</Filter>
+    </Image>
+    <Image Include="img2.png">
+      <Filter>ヘッダー ファイル\リソース ファイル\assets\img</Filter>
+    </Image>
+    <Image Include="Model\ao.bmp">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </Image>
+    <Image Include="Model\eye2.bmp">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </Image>
+    <Image Include="Model\eye3.bmp">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </Image>
+    <Image Include="Model\eye3Ne.bmp">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </Image>
+    <Image Include="Model\eye4.bmp">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </Image>
+    <Image Include="Model\eyeKT.bmp">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </Image>
+    <Image Include="Model\eyelu.bmp">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </Image>
+    <Image Include="Model\eyeM2.bmp">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </Image>
+    <Image Include="Model\eyeMe2.bmp">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </Image>
+    <Image Include="Model\eyeR2.bmp">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </Image>
+    <Image Include="Model\sakine1.bmp">
+      <Filter>ヘッダー ファイル\リソース ファイル</Filter>
+    </Image>
+  </ItemGroup>
+</Project>

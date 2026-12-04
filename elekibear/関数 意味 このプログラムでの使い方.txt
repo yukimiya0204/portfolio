@@ -1,0 +1,21 @@
+関数	意味	このプログラムでの使い方
+XMLoadFloat3	XMFLOAT3 の x, y, z を、計算用の XMVECTOR に読み込む	プレイヤーの現在位置を計算に使う
+XMStoreFloat3	XMVECTOR の x, y, z を XMFLOAT3 に保存する	移動後のプレイヤー座標やカメラ座標を保存する
+XMVectorSet	指定した x, y, z, w からベクトルを作る	前・右・上方向や、注視点の高さのオフセットを作る
+XMVectorZero	全成分が 0 のベクトルを作る	キー入力を加算する前に、移動ベクトルをゼロにする
+XMVectorGetX	ベクトルの X 成分を float で取り出す	XMVector3LengthSq の結果から長さの二乗を取り出す
+ベクトル・角度の計算
+関数	意味	このプログラムでの使い方
+XMVectorAdd	ベクトルを成分ごとに足す	キー入力の方向を合成する、現在位置に移動量を足す
+XMVectorSubtract	ベクトルを成分ごとに引く	後退・左移動を加える、注視点から後方にカメラを置く
+XMVectorScale	ベクトルの各成分に同じ数を掛ける	移動方向に speed * deltaTime を掛け、今回の移動量を求める
+XMVector3LengthSq	x² + y² + z² を計算し、結果を全成分に入れる	移動ベクトルがゼロかを判定する
+XMVector3Normalize	XYZ の方向を保ったまま長さを 1 にする	斜め移動が直進より速くならないようにする
+XMScalarModAngle	ラジアン角を [-π, π) の範囲に収める	マウスで回し続けても、カメラの yaw が増え続けないようにする
+行列の作成
+関数	意味	このプログラムでの使い方
+XMMatrixIdentity	何も変換しない単位行列を作る	Floor の頂点をそのままワールド座標に置く
+XMMatrixTranslation	指定した x, y, z だけ平行移動する行列を作る	Player や Cube をワールド上の位置に配置する
+XMMatrixRotationY	指定したラジアン角で Y 軸まわりに回転する行列を作る	Cube を縦軸まわりに回転させる
+XMMatrixLookAtLH	カメラ位置・注視点・上方向から、左手座標系のビュー行列を作る	Camera が追尾位置からプレイヤーを見る
+XMMatrixPerspectiveFovLH	垂直視野角・アスペクト比・近平面・遠平面から、左手座標系の透視投影行列を作る	遠くの物体が小さく見えるように投影する

@@ -1,0 +1,47 @@
+#pragma once
+
+#include "Menu.h"
+
+class BaseTex;
+class VertexBuffer;
+class IndexBuffer;
+
+using Microsoft::WRL::ComPtr;
+
+class Botton
+{
+	private:
+		static HRESULT result;
+
+		std::unique_ptr<BaseTex> _texture;
+
+     BottomInfo _buttonInfo;
+		XMFLOAT2 _mousePos;
+
+		float _scaleFactor = 0.05; //拡大率
+
+		//頂点 
+		//拡大前
+		std::unique_ptr<VertexBuffer> _vertexBuffer;
+		//拡大後
+		std::unique_ptr<VertexBuffer> _vertexBufferScaled;
+
+		//インデックス
+		std::unique_ptr<IndexBuffer> _indexBuffer;
+
+		HRESULT CreateVertexView();
+		HRESULT CreateVertexViewScaled();
+		HRESULT CreateIndexView();
+
+	public:
+        Botton(BottomInfo buttonInfo);
+		~Botton();
+       void Init(BottomInfo buttonInfo);
+		void Update();
+		void Draw();
+		void Terminate();
+
+		void SetMousePos(XMFLOAT2 mousePos) { _mousePos = mousePos; }
+		bool IsHovered() const { return _buttonInfo.isHovered; }
+	
+};

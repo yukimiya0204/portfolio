@@ -1,0 +1,70 @@
+#include "DescriptorHeap.h"
+#include "Application.h"
+#include "BaseTex.h"
+
+#include <algorithm>
+
+HRESULT DescriptorHeap::result = S_OK;
+
+DescriptorHeap::DescriptorHeap(UINT initDescriptors) : _initDescriptors(initDescriptors) {
+	Init();
+
+}
+
+void DescriptorHeap::Init() {
+	if (isInitialized) return;
+	_incrementSize = g_app->GetDevice()->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
+	
+	std::clamp(_initDescriptors, 1u, _maxDescriptors);
+
+	_descriptorHandles.clear();
+	_descriptorHandles.reserve(_initDescriptors); 
+
+	D3D12_DESCRIPTOR_HEAP_DESC heapDesc = {};
+	heapDesc.NumDescriptors = _initDescriptors;
+	heapDesc.Type = D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV;
+	heapDesc.Flags = D3D12_DESCRIPTOR_HEAP_FLAG_SHADER_VISIBLE;
+	heapDesc.NodeMask = 0;
+
+	result = g_app->GetDevice()->CreateDescriptorHeap(
+		&heapDesc, 
+		IID_PPV_ARGS(&_descriptorHeap));
+
+	if (FAILED(result)) {
+		assert(0);
+	}
+
+	_incrementSize = g_app->GetDevice()->GetDescriptorHandleIncrementSize(D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
+
+	isInitialized = true;
+}
+
+DescriptorHandle* DescriptorHeap::Register(BaseTex* texture) {
+	if(!isInitialized) {
+		Init();
+	}
+
+	if (_numDescriptors >= _initDescriptors) {
+		return;
+	}
+
+	DescriptorHandle* handle = new DescriptorHandle();
+
+	handle->_cpuHandle = _descriptorHeap->GetCPUDescriptorHandleForHeapStart();
+	handle->_gpuHandle = _descriptorHeap->GetGPUDescriptorHandleForHeapStart();
+
+	handle->_cpuHandle.ptr += _numDescriptors * _incrementSize;
+	handle->_gpuHandle.ptr += _numDescriptors * _incrementSize;
+
+	_descriptorHandles.push_back(handle);
+	_numDescriptors++;
+
+	D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc = texture->GetSrvDesc();
+	g_app->GetDevice()->CreateShaderResourceView(
+		texture->GetTextureBuffer().Get(),
+		&srvDesc,
+		handle->_cpuHandle);
+
+	return handle;
+}
+
