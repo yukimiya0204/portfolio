@@ -17,7 +17,7 @@ class Botton
 		std::unique_ptr<BaseTex> _texture;
 		std::unique_ptr<DescriptorHeap> _descriptorHeap;
 
-		BottomInfo _buttonInfo;
+		BottonInfo _buttonInfo;
 		XMFLOAT2 _mousePos;
 
 		float _scaleFactor = 0.05; //Šg‘å—¦
@@ -37,9 +37,9 @@ class Botton
 		void DescriptorHeapInit();
 
 	public:
-        Botton(BottomInfo buttonInfo);
+        Botton(BottonInfo buttonInfo);
 		~Botton();
-       void Init(BottomInfo buttonInfo);
+       void Init(BottonInfo buttonInfo);
 		void Update();
 		void Draw();
 		void Terminate();

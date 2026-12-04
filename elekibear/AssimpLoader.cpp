@@ -44,6 +44,7 @@ std::wstring ToWideString(const std::string str)
 	return wstr;
 }
 
+//ÅI“I‚ÉŒÄ‚Ño‚³‚ê‚é
 bool AssimpLoader::Load(ImportSettings settings)
 {
 	if (settings.filename == nullptr)

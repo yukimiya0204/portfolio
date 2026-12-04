@@ -30,9 +30,9 @@ class Menu
 private:
 	static HRESULT result;
 	
-	BottomInfo startBotton;
-	BottomInfo settingBotton;
-	BottomInfo exitBotton;
+	BottonInfo startBotton;
+	BottonInfo settingBotton;
+	BottonInfo exitBotton;
 	float blankSpace = 30.0f; //ƒ{ƒ^ƒ“‚ÌŠÔŠu
 
 

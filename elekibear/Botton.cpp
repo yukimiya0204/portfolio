@@ -10,7 +10,7 @@
 
 HRESULT Botton::result = S_OK;
 
-Botton::Botton(BottomInfo buttonInfo)
+Botton::Botton(BottonInfo buttonInfo)
   : _buttonInfo(buttonInfo) {
 	Init(buttonInfo);
 }
@@ -19,7 +19,7 @@ Botton::~Botton() {
 
 }
 
-void Botton::Init(BottomInfo buttonInfo) {
+void Botton::Init(BottonInfo buttonInfo) {
 	_buttonInfo = buttonInfo;
 	//頂点バッファの作成
 	result = CreateVertexView();
@@ -34,7 +34,7 @@ void Botton::Init(BottomInfo buttonInfo) {
 void Botton::Update() {
 	//マウスがボタンの範囲内にあるか判定
 	if (_mousePos.x >= _buttonInfo.rect.left && _mousePos.x <= _buttonInfo.rect.right &&
-		_mousePos.y >= _buttonInfo.rect.top && _mousePos.y <= _buttonInfo.rect.bottom) {
+		_mousePos.y >= _buttonInfo.rect.top && _mousePos.y <= _buttonInfo.rect.Botton) {
 		_buttonInfo.isHovered = true;
 	}
 	else {
@@ -67,9 +67,9 @@ HRESULT Botton::CreateVertexView() {
 	//頂点データの定義
     BaseVertex vertices[] = {
 		{ {static_cast<float>(_buttonInfo.rect.left), static_cast<float>(_buttonInfo.rect.top), 0.0f}, {0.0f, 0.0f} },	// 左上
-		{ {static_cast<float>(_buttonInfo.rect.left), static_cast<float>(_buttonInfo.rect.bottom), 0.0f}, {0.0f, 1.0f} },	// 左下
+		{ {static_cast<float>(_buttonInfo.rect.left), static_cast<float>(_buttonInfo.rect.Botton), 0.0f}, {0.0f, 1.0f} },	// 左下
 		{ {static_cast<float>(_buttonInfo.rect.right), static_cast<float>(_buttonInfo.rect.top), 0.0f}, {1.0f, 0.0f} },	// 右上
-		{ {static_cast<float>(_buttonInfo.rect.right), static_cast<float>(_buttonInfo.rect.bottom), 0.0f}, {1.0f, 1.0f} }	// 右下
+		{ {static_cast<float>(_buttonInfo.rect.right), static_cast<float>(_buttonInfo.rect.Botton), 0.0f}, {1.0f, 1.0f} }	// 右下
 	};
 
 	_vertexBuffer = std::make_unique<VertexBuffer>(sizeof(vertices), sizeof(BaseVertex), vertices);
@@ -80,9 +80,9 @@ HRESULT Botton::CreateVertexViewScaled() {
 	//頂点データの定義
     BaseVertex vertices[] = {
 		{ {static_cast<float>(_buttonInfo.rect.left) * (1 - _scaleFactor), static_cast<float>(_buttonInfo.rect.top) * (1 - _scaleFactor), 0.0f}, {0.0f, 0.0f} },		// 左上
-		{ {static_cast<float>(_buttonInfo.rect.left) * (1 - _scaleFactor), static_cast<float>(_buttonInfo.rect.bottom) * (1 + _scaleFactor), 0.0f}, {0.0f, 1.0f} },	// 左下
+		{ {static_cast<float>(_buttonInfo.rect.left) * (1 - _scaleFactor), static_cast<float>(_buttonInfo.rect.Botton) * (1 + _scaleFactor), 0.0f}, {0.0f, 1.0f} },	// 左下
 		{ {static_cast<float>(_buttonInfo.rect.right) * (1 + _scaleFactor), static_cast<float>(_buttonInfo.rect.top) * (1 - _scaleFactor), 0.0f}, {1.0f, 0.0f} },		// 右上
-		{ {static_cast<float>(_buttonInfo.rect.right) * (1 + _scaleFactor), static_cast<float>(_buttonInfo.rect.bottom) * (1 + _scaleFactor), 0.0f}, {1.0f, 1.0f} }		// 右下
+		{ {static_cast<float>(_buttonInfo.rect.right) * (1 + _scaleFactor), static_cast<float>(_buttonInfo.rect.Botton) * (1 + _scaleFactor), 0.0f}, {1.0f, 1.0f} }		// 右下
 	};
 
 	_vertexBufferScaled = std::make_unique<VertexBuffer>(sizeof(vertices), sizeof(BaseVertex), vertices);

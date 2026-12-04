@@ -30,7 +30,7 @@ struct SceneData {
     XMFLOAT3 eye;
 };
 
-struct BottomInfo {
+struct BottonInfo {
     RECT rect;
     XMFLOAT2 size;
     XMFLOAT4 color;

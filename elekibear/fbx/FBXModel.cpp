@@ -46,7 +46,6 @@ void FBXModel::Init() {
 }
 
 
-
 void FBXModel::Update(float cameraYaw) {
 	constexpr float speed = 5.0f;
 	const auto now = std::chrono::steady_clock::now();

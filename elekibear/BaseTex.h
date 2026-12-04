@@ -42,8 +42,8 @@ protected:
 
 	void CreateLoadTextureBuffer();
 public:
-	BaseTex(const std::wstring& texPath);
-	BaseTex(const std::string& texPath);
+	BaseTex(const std::wstring& texPath); //íœ load—p 
+	BaseTex(const std::string& texPath);  //íœ
 	BaseTex() = default;
 	~BaseTex();
 
