@@ -2,7 +2,7 @@
 #include "Application.h"
 
 //std::string ‚©‚çstd::wstring ‚Ö‚Ì•ÏŠ·
-std::wstring ToWideString(const std::string str)
+std::wstring StringToWideString(const std::string str)
 {
 	auto num1 = MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS, str.c_str(), -1, nullptr, 0);
 
@@ -28,7 +28,7 @@ BaseTex::BaseTex(const std::wstring& texPath) : _texPath(texPath)
 	Init();
 }
 
-BaseTex::BaseTex(const std::string& texPath) : _texPath(ToWideString(texPath))
+BaseTex::BaseTex(const std::string& texPath) : _texPath(StringToWideString(texPath))
 {
 	Init();
 }

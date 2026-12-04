@@ -135,6 +135,7 @@ HRESULT Pipeline::CreateRootSignature() {
 	rootParams[2].InitAsConstantBufferView(2);	//定数バッファビューの設定 : [b2] : ビュー行列
 	rootParams[3].InitAsDescriptorTable(1, &textureRange, D3D12_SHADER_VISIBILITY_PIXEL);
 
+
 	CD3DX12_STATIC_SAMPLER_DESC samplerDesc[_samplerNum] = {}; //サンプラーの設定 : [s0]
 	samplerDesc[0].Init(0); //サンプラーの設定
 

@@ -16,6 +16,7 @@ class ColorTex;
 class VertexBuffer;
 class IndexBuffer;
 class ConstantBuffer;
+class DescriptorHeap;
 
 using namespace DirectX;
 using Microsoft::WRL::ComPtr;
@@ -25,6 +26,8 @@ class Actor
 protected:
 	std::unique_ptr<BaseTex> _texture;
 	std::unique_ptr<ColorTex> _colorTex;
+	std::unique_ptr<DescriptorHeap> _descriptorHeap;
+	UINT _descriptorHeapNum = 1;
 
 	std::unique_ptr<VertexBuffer> _vertexBuffer;
 
@@ -40,6 +43,7 @@ protected:
 	virtual void CreateIndexView();
 
 	virtual void CreateWorldView();
+	virtual void DescriptorHeapInit();
 
 public:
     Actor();

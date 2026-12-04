@@ -10,6 +10,7 @@ private :
 	void CreateVertexView() override;
 	void CreateIndexView() override;
 	void CreateWorldView() override;
+	void DescriptorHeapInit() override;
 
 public:
 	Floor();

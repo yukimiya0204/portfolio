@@ -3,6 +3,7 @@
 #include "VertexBuffer.h"
 #include "IndexBuffer.h"
 #include "ConstantBuffer.h"
+#include "DescriptorHeap.h"
 #include "BaseTex.h"
 #include "ColorTex.h"
 
@@ -38,4 +39,7 @@ void Actor::CreateIndexView() {
 
 void Actor::CreateWorldView()
 {
+}
+
+void Actor::DescriptorHeapInit() {
 }

@@ -5,6 +5,7 @@
 class BaseTex;
 class VertexBuffer;
 class IndexBuffer;
+class DescriptorHeap;
 
 using Microsoft::WRL::ComPtr;
 
@@ -14,8 +15,9 @@ class Botton
 		static HRESULT result;
 
 		std::unique_ptr<BaseTex> _texture;
+		std::unique_ptr<DescriptorHeap> _descriptorHeap;
 
-     BottomInfo _buttonInfo;
+		BottomInfo _buttonInfo;
 		XMFLOAT2 _mousePos;
 
 		float _scaleFactor = 0.05; //Šg‘å—¦
@@ -32,6 +34,7 @@ class Botton
 		HRESULT CreateVertexView();
 		HRESULT CreateVertexViewScaled();
 		HRESULT CreateIndexView();
+		void DescriptorHeapInit();
 
 	public:
         Botton(BottomInfo buttonInfo);

@@ -5,6 +5,7 @@
 #include "VertexBuffer.h"
 #include "IndexBuffer.h"
 #include "ConstantBuffer.h"
+#include "DescriptorHeap.h"
 
 HRESULT Cube::result = S_OK;
 
@@ -24,6 +25,7 @@ void Cube::Init() {
 	_movePos = { 0.0f, 2.0f, 0.0f };
 
 	_texture = std::make_unique<BaseTex>(L"img/img1.png");
+	DescriptorHeapInit();
 }
 
 void Cube::Update() {
@@ -41,10 +43,9 @@ void Cube::Draw() {
 	//インデックスバッファビューの設定
 	g_app->GetCmdList()->IASetIndexBuffer(&_indexBuffer->GetIndexBufferView());
 	//テクスチャの設定
-	auto srvHeap = _texture->GetSrvHeap();
-	ID3D12DescriptorHeap* texheaps[] = { srvHeap.Get() };
-	g_app->GetCmdList()->SetDescriptorHeaps(1, texheaps);
-	g_app->GetCmdList()->SetGraphicsRootDescriptorTable(3, srvHeap->GetGPUDescriptorHandleForHeapStart());
+	auto srvHeap = _descriptorHeap->GetDescriptorHeap();
+	g_app->GetCmdList()->SetDescriptorHeaps(1, &srvHeap);
+	g_app->GetCmdList()->SetGraphicsRootDescriptorTable(3, _descriptorHeap->GetDescriptorHandles()[0]->_gpuHandle);
 	//描画コマンド
 	g_app->GetCmdList()->DrawIndexedInstanced(_indexBuffer->GetIndexCount(), 1, 0, 0, 0);
 
@@ -106,4 +107,9 @@ void Cube::CreateWorldView() {
 	XMMATRIX matrix = XMMatrixIdentity();
 
 	_worldBuffer = std::make_unique<ConstantBuffer>(sizeof(XMMATRIX), &matrix);
+}
+
+void Cube::DescriptorHeapInit() {
+	_descriptorHeap = std::make_unique<DescriptorHeap>(_descriptorHeapNum);
+	auto handle = _descriptorHeap->Register(_texture.get());
 }

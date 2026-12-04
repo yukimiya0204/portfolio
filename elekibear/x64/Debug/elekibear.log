@@ -1,2 +1,9 @@
-﻿  Camera.cpp
+﻿  BaseTex.cpp
+C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(62,12): warning C4267: '初期化中': 'size_t' から 'int' に変換しました。データが失われているかもしれません。
+C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(97,89): warning C4267: '引数': 'size_t' から 'UINT' に変換しました。データが失われているかもしれません。
+C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(97,74): warning C4267: '引数': 'size_t' から 'UINT' に変換しました。データが失われているかもしれません。
+C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(118,29): warning C4267: '=': 'size_t' から 'UINT' に変換しました。データが失われているかもしれません。
+C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(119,32): warning C4267: '=': 'size_t' から 'UINT16' に変換しました。データが失われているかもしれません。
+C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(122,39): warning C4267: '=': 'size_t' から 'UINT16' に変換しました。データが失われているかもしれません。
+C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(145,81): warning C4267: '引数': 'size_t' から 'UINT' に変換しました。データが失われているかもしれません。
   elekibear.vcxproj -> C:\work\directX\directx12\elekibear\x64\Debug\elekibear.exe

@@ -6,6 +6,7 @@
 
 #include "VertexBuffer.h"
 #include "IndexBuffer.h"
+#include "DescriptorHeap.h"
 
 HRESULT Botton::result = S_OK;
 
@@ -27,6 +28,7 @@ void Botton::Init(BottomInfo buttonInfo) {
 	result = CreateIndexView();
 	
 	_texture = std::make_unique<BaseTex>(buttonInfo.path);
+	DescriptorHeapInit();
 }
 
 void Botton::Update() {
@@ -50,10 +52,9 @@ void Botton::Draw() {
 	//インデックスバッファビューの設定
 	g_app->GetCmdList()->IASetIndexBuffer(&_indexBuffer->GetIndexBufferView());
 	//テクスチャ
-	auto srvHeap = _texture->GetSrvHeap();
-	ID3D12DescriptorHeap* texHeap[] = { srvHeap.Get() };
-	g_app->GetCmdList()->SetDescriptorHeaps(1, texHeap);
-	g_app->GetCmdList()->SetGraphicsRootDescriptorTable(3, srvHeap->GetGPUDescriptorHandleForHeapStart());
+	auto srvHeap = _descriptorHeap->GetDescriptorHeap();
+	g_app->GetCmdList()->SetDescriptorHeaps(1, &srvHeap);
+	g_app->GetCmdList()->SetGraphicsRootDescriptorTable(3, _descriptorHeap->GetDescriptorHandles()[0]->_gpuHandle);
 	//描画コマンド
 	g_app->GetCmdList()->DrawIndexedInstanced(_indexBuffer->GetIndexCount(), 1, 0, 0, 0);
 }
@@ -97,4 +98,9 @@ HRESULT Botton::CreateIndexView() {
 
 	_indexBuffer = std::make_unique<IndexBuffer>(sizeof(bottonIndices), bottonIndices, DXGI_FORMAT_R16_UINT);
 	return result;
+}
+
+void Botton::DescriptorHeapInit() {
+	_descriptorHeap = std::make_unique<DescriptorHeap>(1);
+	_descriptorHeap->Register(_texture.get());
 }

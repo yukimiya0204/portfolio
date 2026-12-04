@@ -12,7 +12,6 @@ ColorTex::~ColorTex() {
 
 void ColorTex::Init() {
 	CreateTextureBuffer(_width, _height);
-	CreateTextureView();
 
 	CreateTextureData();
 }

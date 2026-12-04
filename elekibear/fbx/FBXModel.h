@@ -18,13 +18,16 @@ using Microsoft::WRL::ComPtr;
 class VertexBuffer;
 class IndexBuffer;
 class ConstantBuffer;
+class DescriptorHeap;
 
 class FBXModel
 {
 private:
 	static HRESULT result;
 
-	
+	std::unique_ptr<DescriptorHeap> _descriptorHeap;
+	UINT _descriptorHeapNum = 512;
+
 	XMFLOAT3 _position{ 3.0f, 0.0f, 0.0f };
 	float _verticalSpeed = 0.0f;
 	
@@ -46,6 +49,7 @@ private:
 	HRESULT CreateVertexView() ;
 	HRESULT CreateIndexView() ;
 	void CreateWorldView() ;
+	void DescriptorHeapInit();
 
 public: 
 	FBXModel();

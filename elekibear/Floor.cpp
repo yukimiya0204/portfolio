@@ -4,6 +4,7 @@
 #include "VertexBuffer.h"
 #include "IndexBuffer.h"
 #include "ConstantBuffer.h"
+#include "DescriptorHeap.h"
 
 #include "Application.h"
 
@@ -23,6 +24,7 @@ void Floor::Init() {
 	CreateWorldView();
 
 	_colorTex = std::make_unique<ColorTex>(0xFFFFFFFF);
+	DescriptorHeapInit();
 }
 
 void Floor::Update(){
@@ -37,10 +39,9 @@ void Floor::Draw() {
 	//インデックスバッファビューの設定
 	g_app->GetCmdList()->IASetIndexBuffer(&_indexBuffer->GetIndexBufferView());
 	//テクスチャの設定
-	auto whiteSrvHeap = _colorTex->GetSrvHeap();
-	ID3D12DescriptorHeap* whiteHeaps[] = { whiteSrvHeap.Get() };
-	g_app->GetCmdList()->SetDescriptorHeaps(1, whiteHeaps);
-	g_app->GetCmdList()->SetGraphicsRootDescriptorTable(3, whiteSrvHeap->GetGPUDescriptorHandleForHeapStart());
+	auto whiteSrvHeap = _descriptorHeap->GetDescriptorHeap();
+	g_app->GetCmdList()->SetDescriptorHeaps(1, &whiteSrvHeap);
+	g_app->GetCmdList()->SetGraphicsRootDescriptorTable(3, _descriptorHeap->GetDescriptorHandles()[0]->_gpuHandle);
 
 	//描画コマンド
 	g_app->GetCmdList()->DrawIndexedInstanced(_indexBuffer->GetIndexCount(), 1, 0, 0, 0);
@@ -70,4 +71,9 @@ void Floor::CreateIndexView()  {
 void Floor::CreateWorldView()  {
 	XMMATRIX matrix = XMMatrixIdentity();
 	_worldBuffer = std::make_unique<ConstantBuffer>(sizeof(matrix), &matrix);
+}
+
+void Floor::DescriptorHeapInit() {
+	_descriptorHeap = std::make_unique<DescriptorHeap>(_descriptorHeapNum);
+	auto handle = _descriptorHeap->Register(_colorTex.get());
 }

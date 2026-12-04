@@ -5,12 +5,22 @@
 #include "../VertexBuffer.h"
 #include "../IndexBuffer.h"
 #include "../ConstantBuffer.h"
+#include "../DescriptorHeap.h"
+#include "../BaseTex.h"
 
 #include <algorithm>
+#include <filesystem>
 
+namespace fs = std::filesystem;
 
+std::wstring ReplaceExtension(const std::wstring& path, const std::wstring& ext) {
+	fs::path p(path);
+	p.replace_extension(ext);
+	return p.wstring();
+}
 
 HRESULT FBXModel::result = S_OK;
+
 
 
 FBXModel::FBXModel(){
@@ -32,6 +42,7 @@ void FBXModel::Init() {
 		assert(0);
 	}
 	CreateWorldView();
+	DescriptorHeapInit();
 }
 
 
@@ -77,6 +88,11 @@ void FBXModel::Draw() {
 		g_app->GetCmdList()->IASetVertexBuffers(0, 1, &_vertexBuffers[i]->GetVertexBufferView());
 		//インデックスバッファビューの設定
 		g_app->GetCmdList()->IASetIndexBuffer(&_indexBuffers[i]->GetIndexBufferView());
+
+		auto materialHeap = _descriptorHeap->GetDescriptorHeap();
+		g_app->GetCmdList()->SetDescriptorHeaps(1, &materialHeap);
+		g_app->GetCmdList()->SetGraphicsRootDescriptorTable(3, _descriptorHeap->GetDescriptorHandles()[i]->_gpuHandle);
+
 		//描画コマンド
 		g_app->GetCmdList()->DrawIndexedInstanced(_indexBuffers[i]->GetIndexCount(), 1, 0, 0, 0);
 	}
@@ -86,7 +102,7 @@ void FBXModel::Draw() {
 
 void FBXModel::LoadFBXData() {
 	// FBXデータのロード処理をここに実装
-	const wchar_t* modelFile = L"Model/Ch15_nonPBR.fbx";
+	const wchar_t* modelFile = L"../../../Model/Ch15_nonPBR.fbx";
 
 	ImportSettings settings =
 	{
@@ -126,4 +142,14 @@ HRESULT FBXModel::CreateIndexView() {
 void FBXModel::CreateWorldView() {
 	XMMATRIX matrix = XMMatrixTranslation(_position.x, _position.y, _position.z);
 	_worldBuffer = std::make_unique<ConstantBuffer>(sizeof(XMMATRIX), &matrix);
+}
+
+void FBXModel::DescriptorHeapInit() {
+	_descriptorHeap = std::make_unique<DescriptorHeap>(_descriptorHeapNum);
+
+	for (size_t i = 0; i < meshes.size(); ++i) {
+		auto texPath = ReplaceExtension(meshes[i].DiffuseMap, L".tga");
+		auto* tex = new BaseTex(texPath);
+		auto handle = _descriptorHeap->Register(tex);
+	}
 }

@@ -123,9 +123,6 @@
     <ClCompile Include="Actor.cpp">
       <Filter>ソース ファイル\object</Filter>
     </ClCompile>
-    <ClCompile Include="Botton.cpp">
-      <Filter>ソース ファイル\scene\scenes\menus\Menu</Filter>
-    </ClCompile>
     <ClCompile Include="AssimpLoader.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
@@ -152,6 +149,9 @@
     </ClCompile>
     <ClCompile Include="DescriptorHeap.cpp">
       <Filter>ソース ファイル\resource</Filter>
+    </ClCompile>
+    <ClCompile Include="Botton.cpp">
+      <Filter>ソース ファイル\object\actors</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
