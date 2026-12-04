@@ -5,6 +5,8 @@
 #include <assimp/postprocess.h>
 #include <d3dx12.h>
 #include <filesystem>
+#include <fstream>
+#include <cstdlib>
 
 #pragma comment(lib, "assimp-vc142-mtd.lib")
 
@@ -34,11 +36,14 @@ std::string ToUTF8(const std::wstring& value)
 std::wstring ToWideString(const std::string str)
 {
 	auto num1 = MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS, str.c_str(), -1, nullptr, 0);
+	if (num1 <= 0) {
+		return L"";
+	}
 
 	std::wstring wstr;
-	wstr.resize(num1);
+	wstr.resize(static_cast<size_t>(num1 - 1));
 
-	auto num2 = MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS, str.c_str(), -1, &wstr[0], num1);
+	auto num2 = MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS, str.c_str(), -1, wstr.data(), num1);
 	assert(num1 == num2);
 
 	return wstr;
@@ -83,8 +88,8 @@ bool AssimpLoader::Load(ImportSettings settings)
 	{
 		const auto pMesh = scene->mMeshes[i];
 		LoadMesh(meshes[i], pMesh, inverseU, inverseV);
-		const auto pMaterial = scene->mMaterials[i];
-		LoadTexture(settings.filename, meshes[i], pMaterial);
+		const auto pMaterial = scene->mMaterials[pMesh->mMaterialIndex];
+		LoadTexture(settings.filename, meshes[i], pMaterial, scene);
 	}
 
 	scene = nullptr;
@@ -107,7 +112,7 @@ void AssimpLoader::LoadMesh(Mesh& dst, const aiMesh* src, bool inverseU, bool in
 		auto tangent = src->HasTangentsAndBitangents() ? &(src->mTangents[i]) : &zero3D;
 		auto color = src->HasVertexColors(0) ? &(src->mColors[0][i]) : &zero4D;
 	
-		//反転オプションがあったらUV座標を反転
+		//反転オプション指定時はUV座標を反転
 		if(inverseU)
 		{
 			uv->x = 1.0f - uv->x;
@@ -139,11 +144,59 @@ void AssimpLoader::LoadMesh(Mesh& dst, const aiMesh* src, bool inverseU, bool in
 	}
 }
 
-void AssimpLoader::LoadTexture(const wchar_t* filename, Mesh& dst, const aiMaterial* src)
+void AssimpLoader::LoadTexture(const wchar_t* filename, Mesh& dst, const aiMaterial* src, const aiScene* scene)
 {
 	aiString path;
 	if (src->Get(AI_MATKEY_TEXTURE_DIFFUSE(0), path) == AI_SUCCESS)
 	{
+		if (scene != nullptr)
+		{
+			const aiTexture* embeddedTex = nullptr;
+			const std::string texRef(path.C_Str());
+			if (!texRef.empty() && texRef[0] == '*')
+			{
+				const size_t index = static_cast<size_t>(std::strtoul(texRef.c_str() + 1, nullptr, 10));
+				if (index < scene->mNumTextures)
+				{
+					embeddedTex = scene->mTextures[index];
+				}
+			}
+
+			if (embeddedTex != nullptr)
+			{
+				if (embeddedTex->mHeight == 0 && embeddedTex->mWidth > 0)
+				{
+					auto dir = GetDirectroyPath(filename);
+					std::wstring ext = ToWideString(std::string(embeddedTex->achFormatHint));
+					if (ext.empty()) {
+						ext = L"png";
+					}
+					if (ext[0] != L'.') {
+						ext = L"." + ext;
+					}
+
+					std::wstring textureId = ToWideString(std::string(path.C_Str()));
+					for (auto& ch : textureId) {
+						if (ch == L'*' || ch == L'/' || ch == L'\\' || ch == L':' || ch == L'"' || ch == L'<' || ch == L'>' || ch == L'|') {
+							ch = L'_';
+						}
+					}
+
+					fs::path outPath = fs::path(dir) / (L"embedded_" + textureId + ext);
+					std::ofstream ofs(outPath, std::ios::binary);
+					if (!ofs.fail()) {
+						ofs.write(reinterpret_cast<const char*>(embeddedTex->pcData), embeddedTex->mWidth);
+						ofs.close();
+						dst.DiffuseMap = outPath.wstring();
+						return;
+					}
+				}
+
+				dst.DiffuseMap.clear();
+				return;
+			}
+		}
+
 		//テクスチャパスは相対パスで格納されているので、モデルのディレクトリパスを取得して結合する
 		auto dir = GetDirectroyPath(filename);
 		auto file = std::string(path.C_Str());

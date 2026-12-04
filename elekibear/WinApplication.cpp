@@ -220,8 +220,8 @@ bool WinApplication::Init() {
 	CreateGameWindow(_hwnd, _windowClass);
 	InitMouse(_hwnd);
 
-	_app = std::make_unique<Application>(_hwnd, _screen, _windowTitle);
-    g_app = _app.get();
+	_app = new Application(_hwnd, _screen, _windowTitle);
+    g_app = _app;
 	if (!g_app->Init()) return false;
    _menuScene = std::make_unique<MenuScene>();
 	_settingsScene = std::make_unique<SettingsScene>();

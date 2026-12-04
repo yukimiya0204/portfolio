@@ -5,11 +5,14 @@
 std::wstring StringToWideString(const std::string str)
 {
 	auto num1 = MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS, str.c_str(), -1, nullptr, 0);
+	if (num1 <= 0) {
+		return L"";
+	}
 
 	std::wstring wstr;
-	wstr.resize(num1);
+	wstr.resize(static_cast<size_t>(num1 - 1));
 
-	auto num2 = MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS, str.c_str(), -1, &wstr[0], num1);
+	auto num2 = MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED | MB_ERR_INVALID_CHARS, str.c_str(), -1, wstr.data(), num1);
 	assert(num1 == num2);
 
 	return wstr;
@@ -18,6 +21,9 @@ std::wstring StringToWideString(const std::string str)
 std::wstring GetFileExtension(const std::wstring& path)
 {
 	auto idx = path.rfind(L'.');
+	if (idx == std::wstring::npos || idx + 1 >= path.size()) {
+		return L"";
+	}
 	return path.substr(idx + 1, path.length() - idx - 1);
 }
 
@@ -38,12 +44,15 @@ BaseTex::~BaseTex()
 }
 
 void BaseTex::Init() {
+	
 	if (!_texPath.empty()) {
 		OutputDebugStringA("LoadTextureData\n");
 		LoadTextureData();
 	}
 	else
 		CreateTextureData();
+
+	CreateSRVDesc();
 }
 
 //格子模様テクスチャの作成
@@ -86,6 +95,11 @@ void BaseTex::LoadTextureData() {
 	{
 		result = LoadFromTGAFile(_texPath.c_str(), &metaData, scratchImage);
 	}
+	else
+	{
+		assert(0);
+	}
+
 	if(FAILED(result)) {
 		assert(0);
 	}
@@ -121,7 +135,7 @@ void BaseTex::CreateLoadTextureBuffer() {
    resDesc.Flags = D3D12_RESOURCE_FLAG_NONE;
    resDesc.DepthOrArraySize = metaData.arraySize;
    resDesc.SampleDesc.Count = 1;
-   resDesc.SampleDesc.Quality = 0;
+   resDesc.SampleDesc.Quality = 1;
    resDesc.Dimension = static_cast<D3D12_RESOURCE_DIMENSION>(metaData.dimension);
 	//バッファー作成
 	result = g_app->GetDevice()->CreateCommittedResource(
@@ -129,7 +143,11 @@ void BaseTex::CreateLoadTextureBuffer() {
 		D3D12_RESOURCE_STATE_COPY_DEST, nullptr,
 		IID_PPV_ARGS(&_textureBuffer));
 
-	if(FAILED(result)) {
+	if (FAILED(result)) {
+		HRESULT reason = g_app->GetDevice()->GetDeviceRemovedReason();
+		char buf[128];
+		sprintf_s(buf, "CreateCommittedResource failed: 0x%08X, removed reason: 0x%08X\n", result, reason);
+		OutputDebugStringA(buf);
 		assert(0);
 	}
 }
@@ -155,11 +173,28 @@ void BaseTex::CreateTextureBuffer(size_t width, size_t height) {
 }
 
 void BaseTex::CreateSRVDesc() {
+	_srvDesc = {};
+	auto desc = _textureBuffer->GetDesc();
 	// SRVの作成
 	_srvDesc.Shader4ComponentMapping = D3D12_DEFAULT_SHADER_4_COMPONENT_MAPPING;
-	_srvDesc.Format = _textureBuffer->GetDesc().Format;
-	_srvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
-	_srvDesc.Texture2D.MipLevels = 1;
+	_srvDesc.Format = desc.Format;
+	if (desc.DepthOrArraySize == 1) {
+		_srvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2D;
+		_srvDesc.Texture2D.MostDetailedMip = 0;
+		_srvDesc.Texture2D.MipLevels = desc.MipLevels;
+		_srvDesc.Texture2D.PlaneSlice = 0;
+		_srvDesc.Texture2D.ResourceMinLODClamp = 0.0f;
+	}
+	else {
+		_srvDesc.ViewDimension = D3D12_SRV_DIMENSION_TEXTURE2DARRAY;
+		_srvDesc.Texture2DArray.MostDetailedMip = 0;
+		_srvDesc.Texture2DArray.MipLevels = desc.MipLevels;
+		_srvDesc.Texture2DArray.ArraySize = desc.DepthOrArraySize;
+		_srvDesc.Texture2DArray.FirstArraySlice = 0;
+		_srvDesc.Texture2DArray.PlaneSlice = 0;
+		_srvDesc.Texture2DArray.ResourceMinLODClamp = 0.0f;
+
+	}
 }
 
 

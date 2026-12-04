@@ -27,7 +27,7 @@ private:
 	WNDCLASSEX _windowClass;
 	RECT winRect;
 	
-	std::unique_ptr<Application> _app;
+	Application* _app;
 	std::unique_ptr<MenuScene> _menuScene;
 	std::unique_ptr<SettingsScene> _settingsScene;
 	std::unique_ptr<LoadingScene> _loadingScene;

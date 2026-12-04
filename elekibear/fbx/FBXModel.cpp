@@ -101,7 +101,7 @@ void FBXModel::Draw() {
 
 void FBXModel::LoadFBXData() {
 	// FBXデータのロード処理をここに実装
-	const wchar_t* modelFile = L"../../../Model/Ch15_nonPBR.fbx";
+	const wchar_t* modelFile = L"../../Model/Ch15_nonPBR.fbx";
 
 	ImportSettings settings =
 	{
@@ -147,8 +147,13 @@ void FBXModel::DescriptorHeapInit() {
 	_descriptorHeap = std::make_unique<DescriptorHeap>(_descriptorHeapNum);
 
 	for (size_t i = 0; i < meshes.size(); ++i) {
-		auto texPath = ReplaceExtension(meshes[i].DiffuseMap, L".tga");
-		auto* tex = new BaseTex(texPath);
+		BaseTex* tex = nullptr;
+		if (meshes[i].DiffuseMap.empty()) {
+			tex = new BaseTex(L"");
+		}
+		else {
+			tex = new BaseTex(meshes[i].DiffuseMap);
+		}
 		auto handle = _descriptorHeap->Register(tex);
 	}
 }

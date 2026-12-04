@@ -1,6 +1,5 @@
 #include "Application.h"
 #include "Camera.h"
-#include "Application.h"
 #include "Cylinder.h"
 #include "Cube.h"
 #include "Floor.h"
@@ -17,14 +16,24 @@ Application::Application(HWND& hwnd, Screen screen, std::wstring windowTitle)
 }
 
 Application::~Application() {
-	if (g_app == this) g_app = nullptr;
 }
 
 bool Application::Init()
 { 
+#if defined(_DEBUG)
+	ComPtr<ID3D12Debug> debug;
+	if (SUCCEEDED(D3D12GetDebugInterface(IID_PPV_ARGS(&debug)))) debug->EnableDebugLayer();
+#endif
 	SetRtvSRGBDesc();
 
 	CreateDevice(); //デバイスの作成
+
+	// CreateDevice の直後
+	ComPtr<ID3D12InfoQueue> infoQueue;
+	if (SUCCEEDED(_device.As(&infoQueue))) {
+		infoQueue->SetBreakOnSeverity(D3D12_MESSAGE_SEVERITY_CORRUPTION, TRUE);
+		infoQueue->SetBreakOnSeverity(D3D12_MESSAGE_SEVERITY_ERROR, TRUE);
+	}
 	CreateCMD(); //コマンドリスト, アロケーター, キューの作成
 	CreateSwapChain(); // スワップチェーンの作成
 
