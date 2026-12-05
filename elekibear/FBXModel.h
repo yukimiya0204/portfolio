@@ -1,8 +1,8 @@
 #pragma once
 
-#include "../AssimpLoader.h"
+#include "AssimpLoader.h"
 
-#include "../Common/struct.h"
+#include "Common/struct.h"
 
 
 #include <chrono>
@@ -19,6 +19,7 @@ class VertexBuffer;
 class IndexBuffer;
 class ConstantBuffer;
 class DescriptorHeap;
+class BaseTex;
 
 class FBXModel
 {
@@ -36,6 +37,8 @@ private:
 	std::vector<Mesh> meshes; // FBXメッシュの配列
 	std::vector<Vertex> vertices; // FBX頂点の配列
 	std::vector<unsigned int> indices; // FBXインデックスの配列	
+
+	std::vector<BaseTex*> _textures; // テクスチャの配列
 
 	std::vector<VertexBuffer*> _vertexBuffers; // 頂点バッファ
 	std::vector<IndexBuffer*> _indexBuffers; // インデックスバッファ

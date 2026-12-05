@@ -1,9 +1,2 @@
-﻿  BaseTex.cpp
-C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(71,12): warning C4267: '初期化中': 'size_t' から 'int' に変換しました。データが失われているかもしれません。
-C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(111,89): warning C4267: '引数': 'size_t' から 'UINT' に変換しました。データが失われているかもしれません。
-C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(111,74): warning C4267: '引数': 'size_t' から 'UINT' に変換しました。データが失われているかもしれません。
-C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(132,29): warning C4267: '=': 'size_t' から 'UINT' に変換しました。データが失われているかもしれません。
-C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(133,32): warning C4267: '=': 'size_t' から 'UINT16' に変換しました。データが失われているかもしれません。
-C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(136,39): warning C4267: '=': 'size_t' から 'UINT16' に変換しました。データが失われているかもしれません。
-C:\work\directX\directx12\elekibear\elekibear\BaseTex.cpp(163,81): warning C4267: '引数': 'size_t' から 'UINT' に変換しました。データが失われているかもしれません。
-  elekibear.vcxproj -> C:\work\directX\directx12\elekibear\x64\Debug\elekibear.exe
+﻿  FBXModel.cpp
+  elekibear.vcxproj -> C:\work\directX\directX12\portfolio\x64\Debug\elekibear.exe

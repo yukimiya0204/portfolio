@@ -46,18 +46,6 @@
     <Filter Include="ソース ファイル\scene\scenes">
       <UniqueIdentifier>{3f304fc3-9dda-495d-a7fc-409ab53f885c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="ソース ファイル\object">
-      <UniqueIdentifier>{fba884c6-dfbf-4910-a9ab-dd01a0b397e6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\object\actors">
-      <UniqueIdentifier>{9bd406af-5a2c-481d-8e85-373a93c660ba}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\object\fbx">
-      <UniqueIdentifier>{23c36250-edca-49a5-a269-9de16626f730}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="ソース ファイル\object\pmd">
-      <UniqueIdentifier>{8f5563da-e9ba-420b-8c84-e9e9b8db3c7c}</UniqueIdentifier>
-    </Filter>
     <Filter Include="ソース ファイル\resource">
       <UniqueIdentifier>{9bbd0c9b-0b6d-4c9e-98ee-b1c0acf4b68f}</UniqueIdentifier>
     </Filter>
@@ -69,6 +57,18 @@
     </Filter>
     <Filter Include="ソース ファイル\scene\scenes\menus\Menu">
       <UniqueIdentifier>{315c3af9-0286-4ddc-a125-d424e08f935f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\actor">
+      <UniqueIdentifier>{04c8fbe9-5d43-401b-99e9-656fd982a33c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\actor\model">
+      <UniqueIdentifier>{9bd406af-5a2c-481d-8e85-373a93c660ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\actor\object">
+      <UniqueIdentifier>{fba884c6-dfbf-4910-a9ab-dd01a0b397e6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ソース ファイル\loader">
+      <UniqueIdentifier>{51a8a5b8-c4fb-40a2-9b76-0f4a65a55671}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -86,12 +86,6 @@
     </ClCompile>
     <ClCompile Include="ColorTex.cpp">
       <Filter>ソース ファイル\tex\texs</Filter>
-    </ClCompile>
-    <ClCompile Include="Cube.cpp">
-      <Filter>ソース ファイル\object\actors</Filter>
-    </ClCompile>
-    <ClCompile Include="Floor.cpp">
-      <Filter>ソース ファイル\object\actors</Filter>
     </ClCompile>
     <ClCompile Include="scene\scenes\BattleScene.cpp">
       <Filter>ソース ファイル\scene\scenes</Filter>
@@ -118,13 +112,10 @@
       <Filter>ソース ファイル\scene\scenes\menus\Menu</Filter>
     </ClCompile>
     <ClCompile Include="Actor.cpp">
-      <Filter>ソース ファイル\object</Filter>
+      <Filter>ソース ファイル\actor\object</Filter>
     </ClCompile>
     <ClCompile Include="AssimpLoader.cpp">
       <Filter>ソース ファイル</Filter>
-    </ClCompile>
-    <ClCompile Include="fbx\FBXModel.cpp">
-      <Filter>ソース ファイル\object\fbx</Filter>
     </ClCompile>
     <ClCompile Include="VertexBuffer.cpp">
       <Filter>ソース ファイル\resource\buffer</Filter>
@@ -135,23 +126,32 @@
     <ClCompile Include="IndexBuffer.cpp">
       <Filter>ソース ファイル\resource\buffer</Filter>
     </ClCompile>
-    <ClCompile Include="Cylinder.cpp">
-      <Filter>ソース ファイル\object\actors</Filter>
-    </ClCompile>
-    <ClCompile Include="pmd\Model.cpp">
-      <Filter>ソース ファイル\object\pmd</Filter>
-    </ClCompile>
     <ClCompile Include="scene\scenes\MenuScene.cpp">
       <Filter>ソース ファイル\scene\scenes\menus</Filter>
     </ClCompile>
     <ClCompile Include="DescriptorHeap.cpp">
       <Filter>ソース ファイル\resource</Filter>
     </ClCompile>
+    <ClCompile Include="Floor.cpp">
+      <Filter>ソース ファイル\actor\object</Filter>
+    </ClCompile>
     <ClCompile Include="Botton.cpp">
-      <Filter>ソース ファイル\object\actors</Filter>
+      <Filter>ソース ファイル\actor\object</Filter>
+    </ClCompile>
+    <ClCompile Include="Cube.cpp">
+      <Filter>ソース ファイル\actor\object</Filter>
+    </ClCompile>
+    <ClCompile Include="Cylinder.cpp">
+      <Filter>ソース ファイル\actor\object</Filter>
     </ClCompile>
     <ClCompile Include="Camera.cpp">
-      <Filter>ソース ファイル\object</Filter>
+      <Filter>ソース ファイル\actor\object</Filter>
+    </ClCompile>
+    <ClCompile Include="FBXModel.cpp">
+      <Filter>ソース ファイル\actor\model</Filter>
+    </ClCompile>
+    <ClCompile Include="PMDModel.cpp">
+      <Filter>ソース ファイル\actor\model</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -218,12 +218,6 @@
     <ClInclude Include="AssimpLoader.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="fbx\FBXModel.h">
-      <Filter>ソース ファイル\object\fbx</Filter>
-    </ClInclude>
-    <ClInclude Include="pmd\Model.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
     <ClInclude Include="VertexBuffer.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
@@ -238,6 +232,12 @@
     </ClInclude>
     <ClInclude Include="DescriptorHeap.h">
       <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="FBXModel.h">
+      <Filter>ソース ファイル\actor\model</Filter>
+    </ClInclude>
+    <ClInclude Include="PMDModel.h">
+      <Filter>ソース ファイル\actor\model</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

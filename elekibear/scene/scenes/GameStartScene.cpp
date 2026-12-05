@@ -4,8 +4,8 @@
 #include "../../Pipeline.h"
 #include "../../Camera.h"
 #include "../../Cylinder.h"
-#include "../../fbx/FBXModel.h"
-#include "../../pmd/Model.h"
+#include "../../FBXModel.h"
+#include "../../PMDModel.h"
 #include "../../Cube.h"
 #include "../../Floor.h"
 

@@ -7,7 +7,7 @@
 #include <wrl.h>
 
 class Cylinder;
-class Model;
+class PMDModel;
 class FBXModel;
 
 class Camera
@@ -25,7 +25,7 @@ public:
     void AddMouseDelta(float dx, float dy);
     void UpdateRotation();
     void Follow(const Cylinder& player);
-    void Follow(const Model& model);
+    void Follow(const PMDModel& model);
     void Follow(const FBXModel& fbxModel);
     void Bind() const;
     float GetYaw() const { return _yaw; }

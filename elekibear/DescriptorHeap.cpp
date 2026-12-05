@@ -18,8 +18,9 @@ void DescriptorHeap::Init() {
 	
 	_initDescriptors = std::clamp(_initDescriptors, 1u, _maxDescriptors);
 
-	_descriptorHandles.clear();
+	
 	_descriptorHandles.reserve(_initDescriptors); 
+	_descriptorHandles.clear();
 
 	D3D12_DESCRIPTOR_HEAP_DESC heapDesc = {};
 	heapDesc.NumDescriptors = _initDescriptors;
@@ -61,6 +62,10 @@ DescriptorHandle* DescriptorHeap::Register(BaseTex* texture) {
 	_numDescriptors++;
 
 	D3D12_SHADER_RESOURCE_VIEW_DESC srvDesc = texture->GetSrvDesc();
+	if(srvDesc.ViewDimension == D3D12_SRV_DIMENSION_UNKNOWN)
+	{
+		assert(0);
+	}
 	g_app->GetDevice()->CreateShaderResourceView(
 		texture->GetTextureBuffer().Get(),
 		&srvDesc,

@@ -97,6 +97,9 @@ bool AssimpLoader::Load(ImportSettings settings)
 	return true;
 }
 
+//aiMeshからMesh構造体に変換する
+// @param dst 変換先のMesh構造体
+// @param src 変換元のaiMesh構造体
 void AssimpLoader::LoadMesh(Mesh& dst, const aiMesh* src, bool inverseU, bool inverseV)
 {
 	aiVector3D zero3D(0.0f, 0.0f, 0.0f);
@@ -142,6 +145,11 @@ void AssimpLoader::LoadMesh(Mesh& dst, const aiMesh* src, bool inverseU, bool in
 		dst.indices[i * 3 + 1] = face.mIndices[1];
 		dst.indices[i * 3 + 2] = face.mIndices[2];
 	}
+
+	for(auto i = 0u; i < src->mNumBones; ++i)
+	{
+		
+	}
 }
 
 void AssimpLoader::LoadTexture(const wchar_t* filename, Mesh& dst, const aiMaterial* src, const aiScene* scene)
@@ -153,7 +161,7 @@ void AssimpLoader::LoadTexture(const wchar_t* filename, Mesh& dst, const aiMater
 		{
 			const aiTexture* embeddedTex = nullptr;
 			const std::string texRef(path.C_Str());
-			if (!texRef.empty() && texRef[0] == '*')
+			if (!texRef.empty() && texRef[0] == '*') //埋め込みテクスチャか判定
 			{
 				const size_t index = static_cast<size_t>(std::strtoul(texRef.c_str() + 1, nullptr, 10));
 				if (index < scene->mNumTextures)

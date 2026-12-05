@@ -25,6 +25,6 @@ float4 PlayerPS(OutputPlayer input) : SV_TARGET
 
 float4 ModelPS(OutputModel input) : SV_TARGET
 {
-    return float4(input.uv, 0.0f, 1.0f);
+    return tex0.Sample(smp0, input.uv);
 }
 

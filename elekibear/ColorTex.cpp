@@ -14,6 +14,7 @@ void ColorTex::Init() {
 	CreateTextureBuffer(_width, _height);
 
 	CreateTextureData();
+	CreateSRVDesc();
 }
 
 void ColorTex::CreateTextureData() {

@@ -76,13 +76,13 @@
       <SDLCheck>false</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Release</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
@@ -93,13 +93,13 @@
       <SDLCheck>false</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Release</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -108,13 +108,13 @@
       <SDLCheck>false</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Release</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -125,21 +125,23 @@
       <SDLCheck>false</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Release</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="DescriptorHeap.cpp" />
+    <ClCompile Include="FBXModel.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Application.cpp" />
     <ClCompile Include="Menu.cpp" />
     <ClCompile Include="Pipeline.cpp" />
+    <ClCompile Include="PMDModel.cpp" />
     <ClCompile Include="scene\Scene.cpp" />
     <ClCompile Include="scene\scenes\BattleScene.cpp" />
     <ClCompile Include="scene\scenes\GameEndScene.cpp" />
@@ -155,10 +157,8 @@
     <ClCompile Include="Floor.cpp" />
     <ClCompile Include="Cylinder.cpp" />
     <ClCompile Include="Camera.cpp" />
-    <ClCompile Include="pmd\Model.cpp" />
     <ClCompile Include="Botton.cpp" />
     <ClCompile Include="AssimpLoader.cpp" />
-    <ClCompile Include="fbx\FBXModel.cpp" />
     <ClCompile Include="VertexBuffer.cpp" />
     <ClCompile Include="ConstantBuffer.cpp" />
     <ClCompile Include="IndexBuffer.cpp" />
@@ -167,7 +167,9 @@
     <ClInclude Include="Application.h" />
     <ClInclude Include="common\struct.h" />
     <ClInclude Include="DescriptorHeap.h" />
+    <ClInclude Include="FBXModel.h" />
     <ClInclude Include="Pipeline.h" />
+    <ClInclude Include="PMDModel.h" />
     <ClInclude Include="scene\Scene.h" />
     <ClInclude Include="scene\scenes\BattleScene.h" />
     <ClInclude Include="scene\scenes\GameEndScene.h" />
@@ -183,11 +185,9 @@
     <ClInclude Include="Floor.h" />
     <ClInclude Include="Cylinder.h" />
     <ClInclude Include="Camera.h" />
-    <ClInclude Include="pmd\Model.h" />
     <ClInclude Include="Menu.h" />
     <ClInclude Include="Botton.h" />
     <ClInclude Include="AssimpLoader.h" />
-    <ClInclude Include="fbx\FBXModel.h" />
     <ClInclude Include="VertexBuffer.h" />
     <ClInclude Include="ConstantBuffer.h" />
     <ClInclude Include="IndexBuffer.h" />

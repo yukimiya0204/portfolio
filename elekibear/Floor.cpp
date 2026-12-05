@@ -51,10 +51,10 @@ void Floor::CreateVertexView()  {
 	//頂点座標の設定 [床]
 	BaseVertex floorVertices[] = {
 		//前面
-		{{-100.0f, 0.0f, 100.0f}, {0.0f, 0.0f}},	// 左上
-		{{-100.0f, 0.0f, -100.0f}, {0.0f, 1.0f}},	// 左下
-		{{100.0f, 0.0f, 100.0f}, {1.0f, 0.0f}},	// 右上
-		{{100.0f, 0.0f, -100.0f}, {1.0f, 1.0f}},	// 右下
+		{{-1000.0f, 0.0f, 1000.0f}, {0.0f, 0.0f}},	// 左上
+		{{-1000.0f, 0.0f, -1000.0f}, {0.0f, 1.0f}},	// 左下
+		{{1000.0f, 0.0f, 1000.0f}, {1.0f, 0.0f}},	// 右上
+		{{1000.0f, 0.0f, -1000.0f}, {1.0f, 1.0f}},	// 右下
 	};
 
 	_vertexBuffer = std::make_unique<VertexBuffer>(sizeof(floorVertices), sizeof(BaseVertex), floorVertices);

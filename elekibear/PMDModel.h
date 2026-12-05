@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../Actor.h"
+#include "Actor.h"
 
 
 #include <chrono>
@@ -8,7 +8,7 @@
 
 class Pipeline;
 
-class Model : public Actor
+class PMDModel : public Actor
 {
 private:
 	static HRESULT result;
@@ -36,8 +36,8 @@ private:
 
 
 public:
-	Model();
-	~Model();
+	PMDModel();
+	~PMDModel();
 	void Init() override;
 	void Update(float cameraYaw);
 	void Draw() override;

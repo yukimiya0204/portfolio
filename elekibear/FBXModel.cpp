@@ -1,12 +1,12 @@
 #include "FBXModel.h"
 
-#include "../Application.h"
-#include "../Pipeline.h"
-#include "../VertexBuffer.h"
-#include "../IndexBuffer.h"
-#include "../ConstantBuffer.h"
-#include "../DescriptorHeap.h"
-#include "../BaseTex.h"
+#include "Application.h"
+#include "Pipeline.h"
+#include "VertexBuffer.h"
+#include "IndexBuffer.h"
+#include "ConstantBuffer.h"
+#include "DescriptorHeap.h"
+#include "BaseTex.h"
 
 #include <algorithm>
 #include <filesystem>
@@ -47,7 +47,7 @@ void FBXModel::Init() {
 
 
 void FBXModel::Update(float cameraYaw) {
-	constexpr float speed = 5.0f;
+	constexpr float speed = 50.0f;
 	const auto now = std::chrono::steady_clock::now();
 	const float deltaTime = std::clamp(std::chrono::duration<float>(now - _previousUpdate).count(), 0.0f, 0.5f);
 	_previousUpdate = now;
@@ -64,7 +64,7 @@ void FBXModel::Update(float cameraYaw) {
 		XMStoreFloat3(&_position, XMVectorAdd(XMLoadFloat3(&_position), step));
 	}
 
-	constexpr float floorHalfSize = 100.0f;
+	constexpr float floorHalfSize = 1000.0f;
 	const bool aboveFloor = std::abs(_position.x) <= floorHalfSize && std::abs(_position.z) <= floorHalfSize;
 	_verticalSpeed -= 9.8f * deltaTime;
 	const float nextY = _position.y + _verticalSpeed * deltaTime;
@@ -101,17 +101,18 @@ void FBXModel::Draw() {
 
 void FBXModel::LoadFBXData() {
 	// FBXデータのロード処理をここに実装
-	const wchar_t* modelFile = L"../../Model/Ch15_nonPBR.fbx";
-
+	//const wchar_t* modelFile = L"../../Model/Ch15_nonPBR.fbx";
+	const wchar_t* modelFile = L"../../../Model/Ch24_nonPBR.fbx";
 	ImportSettings settings =
 	{
 		modelFile,
 		meshes,
 		false,
-		false
+		true
 	};
 
 	AssimpLoader loader;
+
 	if (!loader.Load(settings)) {
 		assert(0);
 	}

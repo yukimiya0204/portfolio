@@ -6,7 +6,7 @@
 #include <memory>
 #include <DirectXMath.h>
 
-class Model;
+class PMDModel;
 class FBXModel;
 class Camera;
 class Cylinder;
@@ -19,7 +19,7 @@ private:
     bool _useCylinderPlayer;
 
     //•¨‘Ì
-    std::unique_ptr<Model> _model;
+    std::unique_ptr<PMDModel> _model;
 	std::unique_ptr<FBXModel> _fbxModel;
     std::unique_ptr<Cylinder> _cylinder;
     std::unique_ptr<Camera> _camera;

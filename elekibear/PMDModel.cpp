@@ -1,24 +1,24 @@
-#include "Model.h"
+#include "PMDModel.h"
 
-#include "../Application.h"
-#include "../Pipeline.h"
-#include "../VertexBuffer.h"
-#include "../IndexBuffer.h"
-#include "../ConstantBuffer.h"
+#include "Application.h"
+#include "Pipeline.h"
+#include "VertexBuffer.h"
+#include "IndexBuffer.h"
+#include "ConstantBuffer.h"
 
 #include <algorithm>
 
-HRESULT Model::result = S_OK;
+HRESULT PMDModel::result = S_OK;
 
-Model::Model() : Actor()
+PMDModel::PMDModel() : Actor()
 {
 	Init();
 }
 
-Model::~Model() {
+PMDModel::~PMDModel() {
 }
 
-void Model::LoadPMDData(const std::string& pmdFilePath) {
+void PMDModel::LoadPMDData(const std::string& pmdFilePath) {
 	// PMDデータのロード処理をここに実装
 	// ファイルを開き、ヘッダ情報や頂点データを読み込む
 	char signature[3];
@@ -44,15 +44,15 @@ void Model::LoadPMDData(const std::string& pmdFilePath) {
 	fclose(fp);
 }
 
-void Model::Init() {
+void PMDModel::Init() {
 	// PMDデータのロード
-	LoadPMDData("Model/初音ミク.pmd");
+	LoadPMDData("PMDModel/初音ミク.pmd");
 	CreateVertexView();
 	CreateIndexView();
 	CreateWorldView();
 }
 
-void Model::Update(float cameraYaw) {
+void PMDModel::Update(float cameraYaw) {
 	const auto now = std::chrono::steady_clock::now();
 	const float deltaTime = std::clamp(std::chrono::duration<float>(now - _previousUpdate).count(), 0.0f, 0.05f);
 	_previousUpdate = now;
@@ -85,7 +85,7 @@ void Model::Update(float cameraYaw) {
 	*_worldBuffer->GetPtr<XMMATRIX>() = XMMatrixTranslation(_position.x, _position.y, _position.z);
 }
 
-void Model::Draw() {
+void PMDModel::Draw() {
 	g_app->GetCmdList()->SetPipelineState(g_app->GetPipeline()->GetPlayerPSO().Get());
 	// PMDモデルの描画処理をここに実装
 	g_app->GetCmdList()->SetGraphicsRootConstantBufferView(1, _worldBuffer->GetGPUAddress());
@@ -101,16 +101,16 @@ void Model::Draw() {
 	g_app->GetCmdList()->SetPipelineState(g_app->GetPipeline()->GetNormalPSO().Get());
 }	
 
-void Model::CreateVertexView() {
+void PMDModel::CreateVertexView() {
 	_vertexBuffer = std::make_unique<VertexBuffer>(_vertexCount * pmdVertexSize, pmdVertexSize, _pmdVertices.data());
 }
 
-void Model::CreateIndexView() {
+void PMDModel::CreateIndexView() {
 	_indexBuffer = std::make_unique<IndexBuffer>(_indexCount * sizeof(unsigned short), _pmdIndices.data(), DXGI_FORMAT_R16_UINT);
 
 }
 
-void Model::CreateWorldView()
+void PMDModel::CreateWorldView()
 {
 	XMMATRIX matrix  = XMMatrixTranslation(_position.x, _position.y, _position.z);
 	

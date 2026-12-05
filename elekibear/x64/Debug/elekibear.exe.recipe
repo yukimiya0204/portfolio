@@ -2,15 +2,15 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>C:\work\directX\directx12\elekibear\x64\Debug\elekibear.exe</FullPath>
+      <FullPath>C:\work\directX\directX12\portfolio\x64\Debug\elekibear.exe</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles>
     <ContentFile>
-      <FullPath>C:\work\directX\directx12\elekibear\x64\Debug\BasicPixelShader.cso</FullPath>
+      <FullPath>C:\work\directX\directX12\portfolio\x64\Debug\BasicPixelShader.cso</FullPath>
     </ContentFile>
     <ContentFile>
-      <FullPath>C:\work\directX\directx12\elekibear\x64\Debug\BasicVertexShader.cso</FullPath>
+      <FullPath>C:\work\directX\directX12\portfolio\x64\Debug\BasicVertexShader.cso</FullPath>
     </ContentFile>
   </ContentFiles>
   <SatelliteDlls />

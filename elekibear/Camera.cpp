@@ -1,8 +1,8 @@
 #include "Application.h"
 #include "Camera.h"
 #include "Cylinder.h"
-#include "pmd/Model.h"
-#include "fbx/FBXModel.h"
+#include "PMDModel.h"
+#include "FBXModel.h"
 
 #include <algorithm>
 #include <cmath>
@@ -59,7 +59,7 @@ void Camera::Follow(const Cylinder& player)
     _sceneData->proj = XMMatrixPerspectiveFovLH(XM_PIDIV2, aspect, 0.1f, 1000.0f);
 }
 
-void Camera::Follow(const Model& model)
+void Camera::Follow(const PMDModel& model)
 {
     constexpr float distance = 28.0f; // ƒJƒƒ‰‚Æƒ‚ƒfƒ‹‚Ì‹——£
     const XMVECTOR target = XMLoadFloat3(&model.GetPosition());

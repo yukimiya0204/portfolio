@@ -61,12 +61,29 @@ struct Vertex {
     XMFLOAT2 UV;
 	XMFLOAT3 Tangent;
 	XMFLOAT4 Color;
+	uint32_t BoneIndices[4];
+    float BoneWeights[4];
 };
 
 struct Mesh {
     std::vector<Vertex> vertices;
 	std::vector<uint32_t> indices;
     std::wstring DiffuseMap;    //テクスチャのファイルパス
+};
+
+struct Node {
+    std::wstring name;
+	int parentIndex;
+	int childIndex;
+
+};
+
+struct Bone {
+
+};
+
+struct Skelton {
+
 };
 
 struct ImportSettings
