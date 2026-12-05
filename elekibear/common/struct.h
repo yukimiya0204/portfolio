@@ -61,6 +61,7 @@ struct Vertex {
     XMFLOAT2 UV;
 	XMFLOAT3 Tangent;
 	XMFLOAT4 Color;
+
 	uint32_t BoneIndices[4];
     float BoneWeights[4];
 };
@@ -68,22 +69,57 @@ struct Vertex {
 struct Mesh {
     std::vector<Vertex> vertices;
 	std::vector<uint32_t> indices;
-    std::wstring DiffuseMap;    //テクスチャのファイルパス
+	uint32_t materialIndex = 0;
+    std::string DiffuseMap;    //テクスチャのファイルパス
 };
 
+//骨格
 struct Node {
-    std::wstring name;
-	int parentIndex;
-	int childIndex;
-
-};
+    std::string name;
+	int parentIndex = -1;
+    XMFLOAT4X4 local;
+	int boneIndex = -1;
+};  
 
 struct Bone {
-
+    std::string name;
+	int nodeIndex  = -1;
+	XMFLOAT4X4 offset;
 };
 
-struct Skelton {
+struct Skeleton {
+    std::vector<Node> nodes;
+    std::vector<Bone> bones;
+	std::unordered_map<std::string, int> nodeByName;
+};
 
+struct ModelData {
+    std::vector<Mesh> meshes;
+	Skeleton skeleton;
+};
+
+//アニメーション
+struct VecKey { 
+    double time;
+    XMFLOAT3 v;
+};
+
+struct QuatKey {
+    double time;
+    XMFLOAT4 q;
+};
+
+struct Channel {
+	int nodeIndex;
+	std::vector<VecKey> pos, scale;
+	std::vector<QuatKey> rot;
+};
+
+struct Clip {
+    std::string name;
+	double duration;
+	double ticksPerSecond;
+	std::vector < Channel > channels;
 };
 
 struct ImportSettings

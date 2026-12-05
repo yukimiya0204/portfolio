@@ -122,6 +122,8 @@ void Pipeline::CreateInputLayout() {
 	_modelIL[2] = { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
 	_modelIL[3] = { "TANGENT", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
 	_modelIL[4] = { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
+	_modelIL[5] = { "BONE_INDICES", 0, DXGI_FORMAT_R32G32B32A32_UINT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
+	_modelIL[6] = { "BONE_WEIGHTS", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
 }	
 
 
@@ -133,7 +135,8 @@ HRESULT Pipeline::CreateRootSignature() {
 	rootParams[0].InitAsConstants(2, 0);		//ルート定数設定 : [b0] : スクリーン情報
 	rootParams[1].InitAsConstantBufferView(1);	//定数バッファビューの設定 : [b1] : ワールド行列
 	rootParams[2].InitAsConstantBufferView(2);	//定数バッファビューの設定 : [b2] : ビュー行列
-	rootParams[3].InitAsDescriptorTable(1, &textureRange, D3D12_SHADER_VISIBILITY_PIXEL);
+	rootParams[3].InitAsConstantBufferView(3);	//定数バッファビューの設定 : [b3] : ボーン行列
+	rootParams[4].InitAsDescriptorTable(1, &textureRange, D3D12_SHADER_VISIBILITY_PIXEL);
 
 
 	CD3DX12_STATIC_SAMPLER_DESC samplerDesc[_samplerNum] = {}; //サンプラーの設定 : [s0]

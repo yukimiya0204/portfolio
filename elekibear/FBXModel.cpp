@@ -31,7 +31,22 @@ FBXModel::~FBXModel() {
 }
 
 void FBXModel::Init() {
-	LoadFBXData();
+	
+
+	// 既存
+	// LoadFBXData();
+
+	ImportSettings settings{ L"../../Model/Ch15_nonPBR.fbx", meshes, false, false };
+	AssimpLoader loader;
+	if (!loader.LoadWithSkinning(settings, _bones, _boneMap, _clip)) {
+		assert(0);
+	}
+
+	SkinningPalette init{};
+	for (uint32_t i = 0; i < MAX_BONES; ++i) init.boneMatrices[i] = XMMatrixIdentity();
+	_bonePaletteBuffer = std::make_unique<ConstantBuffer>(sizeof(SkinningPalette), &init);
+
+
 	result = CreateVertexView();
 	if (FAILED(result)) {
 		assert(0);
@@ -64,6 +79,13 @@ void FBXModel::Update(float cameraYaw) {
 		XMStoreFloat3(&_position, XMVectorAdd(XMLoadFloat3(&_position), step));
 	}
 
+	const float dt = 1.0f / 60.0f;
+	UpdateAnimation(dt);
+
+	SkinningPalette pal{};
+	BuildPalette(pal);
+	*_bonePaletteBuffer->GetPtr<SkinningPalette>() = pal;
+
 	constexpr float floorHalfSize = 1000.0f;
 	const bool aboveFloor = std::abs(_position.x) <= floorHalfSize && std::abs(_position.z) <= floorHalfSize;
 	_verticalSpeed -= 9.8f * deltaTime;
@@ -82,6 +104,8 @@ void FBXModel::Draw() {
 	g_app->GetCmdList()->SetPipelineState(g_app->GetPipeline()->GetModelPSO().Get());
 	//座標変換の設定
 	g_app->GetCmdList()->SetGraphicsRootConstantBufferView(1, _worldBuffer->GetGPUAddress());
+	//ボーン行列の設定
+	g_app->GetCmdList()->SetGraphicsRootConstantBufferView(3, _bonePaletteBuffer->GetGPUAddress());
 	for (size_t i = 0; i < meshes.size(); ++i) {
 		//頂点バッファビューの設定
 		g_app->GetCmdList()->IASetVertexBuffers(0, 1, &_vertexBuffers[i]->GetVertexBufferView());
@@ -90,7 +114,7 @@ void FBXModel::Draw() {
 
 		auto materialHeap = _descriptorHeap->GetDescriptorHeap();
 		g_app->GetCmdList()->SetDescriptorHeaps(1, &materialHeap);
-		g_app->GetCmdList()->SetGraphicsRootDescriptorTable(3, _descriptorHeap->GetDescriptorHandles()[i]->_gpuHandle);
+		g_app->GetCmdList()->SetGraphicsRootDescriptorTable(4, _descriptorHeap->GetDescriptorHandles()[i]->_gpuHandle);
 
 		//描画コマンド
 		g_app->GetCmdList()->DrawIndexedInstanced(_indexBuffers[i]->GetIndexCount(), 1, 0, 0, 0);
@@ -101,8 +125,8 @@ void FBXModel::Draw() {
 
 void FBXModel::LoadFBXData() {
 	// FBXデータのロード処理をここに実装
-	//const wchar_t* modelFile = L"../../Model/Ch15_nonPBR.fbx";
-	const wchar_t* modelFile = L"../../../Model/Ch24_nonPBR.fbx";
+	const wchar_t* modelFile = L"../../Model/Ch15_nonPBR.fbx";
+	//const wchar_t* modelFile = L"../../../Model/Ch24_nonPBR.fbx";
 	ImportSettings settings =
 	{
 		modelFile,
@@ -156,5 +180,23 @@ void FBXModel::DescriptorHeapInit() {
 			tex = new BaseTex(meshes[i].DiffuseMap);
 		}
 		auto handle = _descriptorHeap->Register(tex);
+	}
+}
+
+void FBXModel::UpdateAnimation(float deltaTime)
+{
+	if (_clip.duration <= 0.0f) return;
+	_animTime += deltaTime * _clip.ticksPerSecond;
+	while (_animTime >= _clip.duration) _animTime -= _clip.duration;
+}
+
+void FBXModel::BuildPalette(SkinningPalette& outPalette)
+{
+	for (uint32_t i = 0; i < MAX_BONES; ++i) outPalette.boneMatrices[i] = XMMatrixIdentity();
+
+	// 準備段階として bind pose のみ適用（次段で補間実装）
+	const uint32_t n = static_cast<uint32_t>(std::min<size_t>(_bones.size(), MAX_BONES));
+	for (uint32_t i = 0; i < n; ++i) {
+		outPalette.boneMatrices[i] = _bones[i].offsetMatrix;
 	}
 }

@@ -23,8 +23,8 @@ private:
 	
 	//normalPSOとplayerPSO共通
 	ComPtr <ID3D12RootSignature> _rootSignature; //ルートシグネチャ
-	static constexpr unsigned int _descTblNum = 4; //ディスクリプタテーブルのサイズ
-	static constexpr unsigned int _rootParamNum = 4; //ルートパラメータの数
+	static constexpr unsigned int _descTblNum = 5; //ディスクリプタテーブルのサイズ
+	static constexpr unsigned int _rootParamNum = 5; //ルートパラメータの数
 	static constexpr unsigned int _samplerNum = 1; //サンプラーの数
 
 
@@ -50,7 +50,7 @@ private:
 	//入力レイアウト
 	D3D12_INPUT_ELEMENT_DESC _normalIL[2];
 	D3D12_INPUT_ELEMENT_DESC _playerIL[6];
-	D3D12_INPUT_ELEMENT_DESC _modelIL[5];
+	D3D12_INPUT_ELEMENT_DESC _modelIL[7];
 	
 	
 

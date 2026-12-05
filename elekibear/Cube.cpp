@@ -45,7 +45,7 @@ void Cube::Draw() {
 	//テクスチャの設定
 	auto srvHeap = _descriptorHeap->GetDescriptorHeap();
 	g_app->GetCmdList()->SetDescriptorHeaps(1, &srvHeap);
-	g_app->GetCmdList()->SetGraphicsRootDescriptorTable(3, _descriptorHeap->GetDescriptorHandles()[0]->_gpuHandle);
+	g_app->GetCmdList()->SetGraphicsRootDescriptorTable(4, _descriptorHeap->GetDescriptorHandles()[0]->_gpuHandle);
 	//描画コマンド
 	g_app->GetCmdList()->DrawIndexedInstanced(_indexBuffer->GetIndexCount(), 1, 0, 0, 0);
 

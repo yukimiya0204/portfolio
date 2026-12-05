@@ -1,5 +1,7 @@
 #include "Common.hlsli"
 
+#define MAX_BONES 128
+
 cbuffer screenSize : register(b0)
 {
     float screenW;
@@ -17,6 +19,11 @@ cbuffer SceneData : register(b2)
     matrix proj;
     float3 eye;
 };	
+
+cbuffer SkinningPallete : register(b3)
+{
+    matrix bones[MAX_BONES];
+};
 
 BasicType BasicVS(
 float4 pos : POSITION, 
@@ -67,12 +74,21 @@ float4 pos : POSITION,
 float4 normal : NORMAL,
 float2 uv : TEXCOORD0,
 float3 tangent : TANGENT,
-float4 color : COLOR
+float4 color : COLOR,
+uint4 boneIndeices : BONE_INDICES,
+float4 boneWeights : BONE_WEIGHTS
 )
 {
     OutputModel output;
-    pos = mul(world, pos);
-    output.svpos = mul(proj, mul(view, pos));
+    float4x4 skin = float4x4(
+    1, 0, 0, 0,
+    0, 1, 0, 0,
+    0, 0, 1, 0,
+    0, 0, 0, 1);
+    
+    float4 skinnedPos = mul(skin, pos);
+    float4 worldPos = mul(world, skinnedPos);
+    output.svpos = mul(proj, mul(view, worldPos));
     
     output.color = color;
     output.uv = uv;

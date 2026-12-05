@@ -37,8 +37,14 @@ private:
 	std::vector<Mesh> meshes; // FBXメッシュの配列
 	std::vector<Vertex> vertices; // FBX頂点の配列
 	std::vector<unsigned int> indices; // FBXインデックスの配列	
-
 	std::vector<BaseTex*> _textures; // テクスチャの配列
+
+	std::vector<Bone> _bones;
+	std::unordered_map<std::string, uint32_t> _boneMap;
+	AnimationClip _clip;
+	float _animTime = 0.0f;
+
+	std::unique_ptr<ConstantBuffer> _bonePaletteBuffer;
 
 	std::vector<VertexBuffer*> _vertexBuffers; // 頂点バッファ
 	std::vector<IndexBuffer*> _indexBuffers; // インデックスバッファ
@@ -53,6 +59,9 @@ private:
 	HRESULT CreateIndexView() ;
 	void CreateWorldView() ;
 	void DescriptorHeapInit();
+
+	void UpdateAnimation(float deltaTime);
+	void BuildPalette(SkinningPalette& outPalette);
 
 public: 
 	FBXModel();
