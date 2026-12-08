@@ -1,5 +1,5 @@
 #include "Scene.h"
-#include "../Application.h"
+#include "Application.h"
 
 Scene::Scene() {}
 

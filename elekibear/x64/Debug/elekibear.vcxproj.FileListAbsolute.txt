@@ -1,0 +1,7 @@
+C:\work\directX\directx12\elekibear\x64\Debug\assimp-vc143-mtd.dll
+C:\work\directX\directx12\elekibear\x64\Debug\poly2tri.dll
+C:\work\directX\directx12\elekibear\x64\Debug\libminizipd.dll
+C:\work\directX\directx12\elekibear\x64\Debug\zd.dll
+C:\work\directX\directx12\elekibear\x64\Debug\kubazip.dll
+C:\work\directX\directx12\elekibear\x64\Debug\pugixml.dll
+C:\work\directX\directx12\elekibear\elekibear\x64\Debug\elekibear.vcxproj.Up2Date

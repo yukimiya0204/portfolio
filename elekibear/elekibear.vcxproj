@@ -72,129 +72,149 @@
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
-      <SDLCheck>false</SDLCheck>
-      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
-      <FunctionLevelLinking>true</FunctionLevelLinking>
-      <IntrinsicFunctions>true</IntrinsicFunctions>
-      <SDLCheck>false</SDLCheck>
-      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
-      <SDLCheck>false</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <WarningLevel>Level3</WarningLevel>
-      <FunctionLevelLinking>true</FunctionLevelLinking>
-      <IntrinsicFunctions>true</IntrinsicFunctions>
-      <SDLCheck>false</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>C:\dev\DirectXTex\Common;$(DXTEX_DIR);C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\include;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
+      <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\work\directX\directx12\elekibear\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug;C:\work\directX\directX12\portfolio\packages\Assimp_native_4.1_v142.4.1.0\build\native\lib\x64-Debug</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="DescriptorHeap.cpp" />
-    <ClCompile Include="FBXModel.cpp" />
+    <Image Include="assets\imgs\button_exit.png" />
+    <Image Include="assets\imgs\button_settings.png" />
+    <Image Include="assets\imgs\button_start.png" />
+    <Image Include="assets\imgs\img1.png" />
+    <Image Include="assets\imgs\img2.png" />
+    <Image Include="assets\imgs\textest.png" />
+    <Image Include="assets\textures\galvanized-steel01.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\packages\Assimp_native_4.1_v142.4.1.0\build\native\Assimp_native_4.1_v142.targets" Condition="Exists('..\packages\Assimp_native_4.1_v142.4.1.0\build\native\Assimp_native_4.1_v142.targets')" />
+  </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>このプロジェクトは、このコンピューター上にない NuGet パッケージを参照しています。それらのパッケージをダウンロードするには、[NuGet パッケージの復元] を使用します。詳細については、http://go.microsoft.com/fwlink/?LinkID=322105 を参照してください。見つからないファイルは {0} です。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Assimp_native_4.1_v142.4.1.0\build\native\Assimp_native_4.1_v142.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Assimp_native_4.1_v142.4.1.0\build\native\Assimp_native_4.1_v142.targets'))" />
+  </Target>
+  <ItemGroup>
+    <ClCompile Include="actor\model\Animator.cpp" />
+    <ClCompile Include="actor\model\FBXModel.cpp" />
+    <ClCompile Include="actor\model\Player.cpp" />
+    <ClCompile Include="actor\model\Enemy.cpp" />
+    <ClCompile Include="actor\model\Focus.cpp" />
+    <ClCompile Include="actor\object\Actor.cpp" />
+    <ClCompile Include="actor\object\Botton.cpp" />
+    <ClCompile Include="actor\object\Camera.cpp" />
+    <ClCompile Include="actor\object\Cube.cpp" />
+    <ClCompile Include="actor\object\Cylinder.cpp" />
+    <ClCompile Include="actor\object\Floor.cpp" />
+    <ClCompile Include="app\Application.cpp" />
+    <ClCompile Include="app\Pipeline.cpp" />
+    <ClCompile Include="app\WinApplication.cpp" />
+    <ClCompile Include="common\buffer\ConstantBuffer.cpp" />
+    <ClCompile Include="common\buffer\IndexBuffer.cpp" />
+    <ClCompile Include="common\buffer\VertexBuffer.cpp" />
+    <ClCompile Include="common\heap\DescriptorHeap.cpp" />
+    <ClCompile Include="common\loader\AssimpLoader.cpp" />
+    <ClCompile Include="common\tex\BaseTex.cpp" />
+    <ClCompile Include="common\tex\ColorTex.cpp" />
     <ClCompile Include="main.cpp" />
-    <ClCompile Include="Application.cpp" />
-    <ClCompile Include="Menu.cpp" />
-    <ClCompile Include="Pipeline.cpp" />
-    <ClCompile Include="PMDModel.cpp" />
+    <ClCompile Include="scene\battle\BattleScene.cpp" />
+    <ClCompile Include="scene\gameEnd\GameEndScene.cpp" />
+    <ClCompile Include="scene\gameStart\GameStartScene.cpp" />
+    <ClCompile Include="scene\loading\LoadingScene.cpp" />
+    <ClCompile Include="scene\menu\Menu.cpp" />
+    <ClCompile Include="scene\menu\MenuScene.cpp" />
     <ClCompile Include="scene\Scene.cpp" />
-    <ClCompile Include="scene\scenes\BattleScene.cpp" />
-    <ClCompile Include="scene\scenes\GameEndScene.cpp" />
-    <ClCompile Include="scene\scenes\GameStartScene.cpp" />
-    <ClCompile Include="scene\scenes\LoadingScene.cpp" />
-    <ClCompile Include="scene\scenes\MenuScene.cpp" />
-    <ClCompile Include="scene\scenes\SettingsScene.cpp" />
-    <ClCompile Include="WinApplication.cpp" />
-    <ClCompile Include="Actor.cpp" />
-    <ClCompile Include="BaseTex.cpp" />
-    <ClCompile Include="ColorTex.cpp" />
-    <ClCompile Include="Cube.cpp" />
-    <ClCompile Include="Floor.cpp" />
-    <ClCompile Include="Cylinder.cpp" />
-    <ClCompile Include="Camera.cpp" />
-    <ClCompile Include="Botton.cpp" />
-    <ClCompile Include="AssimpLoader.cpp" />
-    <ClCompile Include="VertexBuffer.cpp" />
-    <ClCompile Include="ConstantBuffer.cpp" />
-    <ClCompile Include="IndexBuffer.cpp" />
+    <ClCompile Include="scene\setting\SettingsScene.cpp" />
+    <ClCompile Include="common\ResourceTable.cpp" />
+    <ClCompile Include="common\TrasformString.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Application.h" />
+    <ClInclude Include="actor\model\Animator.h" />
+    <ClInclude Include="actor\model\FBXModel.h" />
+    <ClInclude Include="actor\model\Player.h" />
+    <ClInclude Include="actor\model\Enemy.h" />
+    <ClInclude Include="actor\model\Focus.h" />
+    <ClInclude Include="actor\object\Actor.h" />
+    <ClInclude Include="actor\object\Botton.h" />
+    <ClInclude Include="actor\object\Camera.h" />
+    <ClInclude Include="actor\object\Cube.h" />
+    <ClInclude Include="actor\object\Cylinder.h" />
+    <ClInclude Include="actor\object\Floor.h" />
+    <ClInclude Include="app\Application.h" />
+    <ClInclude Include="app\Pipeline.h" />
+    <ClInclude Include="app\WinApplication.h" />
+    <ClInclude Include="common\buffer\ConstantBuffer.h" />
+    <ClInclude Include="common\buffer\IndexBuffer.h" />
+    <ClInclude Include="common\buffer\VertexBuffer.h" />
+    <ClInclude Include="common\heap\DescriptorHeap.h" />
+    <ClInclude Include="common\loader\AssimpLoader.h" />
     <ClInclude Include="common\struct.h" />
-    <ClInclude Include="DescriptorHeap.h" />
-    <ClInclude Include="FBXModel.h" />
-    <ClInclude Include="Pipeline.h" />
-    <ClInclude Include="PMDModel.h" />
+    <ClInclude Include="common\tex\BaseTex.h" />
+    <ClInclude Include="common\tex\ColorTex.h" />
+    <ClInclude Include="scene\battle\BattleScene.h" />
+    <ClInclude Include="scene\gameEnd\GameEndScene.h" />
+    <ClInclude Include="scene\gameStart\GameStartScene.h" />
+    <ClInclude Include="scene\loading\LoadingScene.h" />
+    <ClInclude Include="scene\menu\Menu.h" />
+    <ClInclude Include="scene\menu\MenuScene.h" />
     <ClInclude Include="scene\Scene.h" />
-    <ClInclude Include="scene\scenes\BattleScene.h" />
-    <ClInclude Include="scene\scenes\GameEndScene.h" />
-    <ClInclude Include="scene\scenes\GameStartScene.h" />
-    <ClInclude Include="scene\scenes\LoadingScene.h" />
-    <ClInclude Include="scene\scenes\MenuScene.h" />
-    <ClInclude Include="scene\scenes\SettingsScene.h" />
-    <ClInclude Include="WinApplication.h" />
-    <ClInclude Include="Actor.h" />
-    <ClInclude Include="BaseTex.h" />
-    <ClInclude Include="ColorTex.h" />
-    <ClInclude Include="Cube.h" />
-    <ClInclude Include="Floor.h" />
-    <ClInclude Include="Cylinder.h" />
-    <ClInclude Include="Camera.h" />
-    <ClInclude Include="Menu.h" />
-    <ClInclude Include="Botton.h" />
-    <ClInclude Include="AssimpLoader.h" />
-    <ClInclude Include="VertexBuffer.h" />
-    <ClInclude Include="ConstantBuffer.h" />
-    <ClInclude Include="IndexBuffer.h" />
-    <ClInclude Include="ヘッダー.hpp" />
+    <ClInclude Include="scene\setting\SettingsScene.h" />
+    <ClInclude Include="common\ResourceTable.h" />
+    <ClInclude Include="common\TransformString.h" />
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="BasicPixelShader.hlsl">
+    <FxCompile Include="shader\BasicPixelShader.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Pixel</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Pixel</ShaderType>
@@ -204,7 +224,7 @@
       <EntryPointName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">BasicPS</EntryPointName>
       <EntryPointName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">BasicPS</EntryPointName>
     </FxCompile>
-    <FxCompile Include="BasicVertexShader.hlsl">
+    <FxCompile Include="shader\BasicVertexShader.hlsl">
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Vertex</ShaderType>
       <ShaderType Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Vertex</ShaderType>
@@ -220,51 +240,23 @@
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Common.hlsli" />
-    <None Include="Model\a1.sph" />
-    <None Include="Model\a2.spa" />
-    <None Include="Model\a3.spa" />
-    <None Include="Model\a4.sph" />
-    <None Include="Model\MEIKO.pmd" />
-    <None Include="Model\metal.sph" />
-    <None Include="Model\mikuhair.sph" />
-    <None Include="Model\カイト.pmd" />
-    <None Include="Model\ダミーボーン.pmd" />
-    <None Include="Model\亞北ネル.pmd" />
-    <None Include="Model\初音ミク.pmd" />
-    <None Include="Model\初音ミクmetal.pmd" />
-    <None Include="Model\初音ミクVer2.pmd" />
-    <None Include="Model\咲音メイコ.pmd" />
-    <None Include="Model\巡音ルカ.pmd" />
-    <None Include="Model\弱音ハク.pmd" />
-    <None Include="Model\鏡音リン.pmd" />
-    <None Include="Model\鏡音リン_act2.pmd" />
-    <None Include="Model\鏡音レン.pmd" />
-    <None Include="packages.config" />
+    <None Include="assets\img\textest.png" />
+    <None Include="assets\model\3DModels\player.fbx" />
+    <None Include="assets\model\animations\Run.fbx" />
+    <None Include="assets\model\animations\Stand.fbx" />
+    <None Include="assets\model\animations\Walk.fbx" />
+    <None Include="assets\model\Animation\Run.fbx" />
+    <None Include="assets\model\Animation\Stand.fbx" />
+    <None Include="assets\model\Animation\Walk.fbx" />
+    <None Include="assets\model\poses\motion.vmd" />
+    <None Include="assets\model\poses\pose.vmd" />
+    <None Include="assets\model\poses\swing.vmd" />
+    <None Include="assets\model\poses\swing2.vmd" />
+    <None Include="assets\model\pose\motion.vmd" />
+    <None Include="assets\model\pose\pose.vmd" />
+    <None Include="assets\model\pose\swing.vmd" />
+    <None Include="assets\model\pose\swing2.vmd" />
+    <None Include="shader\Common.hlsli" />
+    <None Include="関数 意味 このプログラムでの使い方.txt" />
   </ItemGroup>
-  <ItemGroup>
-    <Image Include="img1.png" />
-    <Image Include="img2.png" />
-    <Image Include="Model\ao.bmp" />
-    <Image Include="Model\eye2.bmp" />
-    <Image Include="Model\eye3.bmp" />
-    <Image Include="Model\eye3Ne.bmp" />
-    <Image Include="Model\eye4.bmp" />
-    <Image Include="Model\eyeKT.bmp" />
-    <Image Include="Model\eyelu.bmp" />
-    <Image Include="Model\eyeM2.bmp" />
-    <Image Include="Model\eyeMe2.bmp" />
-    <Image Include="Model\eyeR2.bmp" />
-    <Image Include="Model\sakine1.bmp" />
-  </ItemGroup>
-  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
-  <ImportGroup Label="ExtensionTargets">
-    <Import Project="..\packages\Assimp_native_4.1_v142.4.1.0\build\native\Assimp_native_4.1_v142.targets" Condition="Exists('..\packages\Assimp_native_4.1_v142.4.1.0\build\native\Assimp_native_4.1_v142.targets')" />
-  </ImportGroup>
-  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
-    <PropertyGroup>
-      <ErrorText>このプロジェクトは、このコンピューター上にない NuGet パッケージを参照しています。それらのパッケージをダウンロードするには、[NuGet パッケージの復元] を使用します。詳細については、http://go.microsoft.com/fwlink/?LinkID=322105 を参照してください。見つからないファイルは {0} です。</ErrorText>
-    </PropertyGroup>
-    <Error Condition="!Exists('..\packages\Assimp_native_4.1_v142.4.1.0\build\native\Assimp_native_4.1_v142.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Assimp_native_4.1_v142.4.1.0\build\native\Assimp_native_4.1_v142.targets'))" />
-  </Target>
 </Project>

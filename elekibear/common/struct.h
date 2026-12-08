@@ -6,6 +6,7 @@
 #include <DirectXMath.h>
 #include <string>
 #include <vector>
+#include <unordered_map>
 
 using namespace DirectX;
 
@@ -39,21 +40,6 @@ struct BottonInfo {
     bool isClicked;
 };
 
-struct PMDHeader {
-    float version;
-    char modelName[20];
-    char comment[256];
-};
-
-struct PMDVertex {
-    XMFLOAT3 pos;
-    XMFLOAT3 normal;
-    XMFLOAT2 uv;
-    unsigned short boneIndex[2];
-    unsigned char boneWeight;
-    unsigned char edgeFlag;
-};
-
 //Load用
 struct Vertex {
 	XMFLOAT3 Position;
@@ -66,11 +52,17 @@ struct Vertex {
     float BoneWeights[4];
 };
 
+struct TextureData {
+	std::string hintPath;
+	std::vector<unsigned char> bytes;
+};
+
 struct Mesh {
     std::vector<Vertex> vertices;
 	std::vector<uint32_t> indices;
 	uint32_t materialIndex = 0;
     std::string DiffuseMap;    //テクスチャのファイルパス
+	int textureIndex = -1;       //テクスチャのインデックス
 };
 
 //骨格
@@ -96,6 +88,7 @@ struct Skeleton {
 struct ModelData {
     std::vector<Mesh> meshes;
 	Skeleton skeleton;
+	std::vector<TextureData> textures;
 };
 
 //アニメーション
@@ -122,12 +115,8 @@ struct Clip {
 	std::vector < Channel > channels;
 };
 
-struct ImportSettings
-{
-    const wchar_t* filename = nullptr;
-    std::vector<Mesh>& meshes;
-	bool inverseU = false;
-	bool inverseV = false;
+//衝突判定
+struct AABB {
+	XMFLOAT3 min;
+	XMFLOAT3 max;
 };
-
-
