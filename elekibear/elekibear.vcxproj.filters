@@ -66,6 +66,7 @@
     <Image Include="assets\imgs\img2.png" />
     <Image Include="assets\imgs\textest.png" />
     <Image Include="assets\textures\galvanized-steel01.jpg" />
+    <Image Include="assets\imgs\focus.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\img\textest.png" />
@@ -84,6 +85,8 @@
     <None Include="assets\model\pose\pose.vmd" />
     <None Include="assets\model\pose\swing.vmd" />
     <None Include="assets\model\pose\swing2.vmd" />
+    <None Include="assets\model\animations\Punch.fbx" />
+    <None Include="assets\model\3DModels\enemy.fbx" />
   </ItemGroup>
   <ItemGroup>
   </ItemGroup>

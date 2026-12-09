@@ -63,6 +63,7 @@ void Player::Init(FileMap::Character character) {
 		m = XMMatrixIdentity();
 	}
 	_bonePaletteBuffer = std::make_unique<ConstantBuffer>(sizeof(XMMATRIX) * bonePalette.size(), bonePalette.data());
+	
 	result = CreateVertexView();
 	if (FAILED(result)) {
 		assert(0);
@@ -78,7 +79,11 @@ void Player::Init(FileMap::Character character) {
 
 
 void Player::Update(float cameraYaw) {
-	float speed = 100.0f;
+	float speed = 100.0f; //Œã‚Åƒpƒ‰ƒ[ƒ^‰»
+
+	bool isRunning = false;
+	bool isPunching = false;
+
 	const auto now = std::chrono::steady_clock::now();
 	const float deltaTime = std::clamp(std::chrono::duration<float>(now - _previousUpdate).count(), 0.0f, 1.0f);
 	_previousUpdate = now;
@@ -87,8 +92,6 @@ void Player::Update(float cameraYaw) {
 	const XMVECTOR right = XMVectorSet(std::cos(cameraYaw), 0.0f, -std::sin(cameraYaw), 0.0f);
 
 	XMVECTOR move = XMVectorZero();
-	bool isRunning = false; 
-	bool isPunching = false;
 
 	if (GetAsyncKeyState('W') & 0x8000) { move = XMVectorAdd(move, forward); }
 	if (GetAsyncKeyState('S') & 0x8000) { move = XMVectorSubtract(move, forward); }
@@ -203,6 +206,26 @@ void Player::Draw() {
 	}
 	g_app->GetCmdList()->SetPipelineState(g_app->GetPipeline()->GetNormalPSO().Get());
 }
+
+//InitŠÖ”“à
+void Init_LoadModelAnim(); //36 ~ 40s‚Ìˆ—‚ğŠi”[‚·‚é
+void Init_LoadModel(FileMap::Character character); // 42 ~ 59s‚Ìˆ—‚ğŠi”[‚·‚é
+void Init_BonePallete();// 61 ~ 65s‚Ìˆ—‚ğŠi”[‚·‚é
+
+//UpdateŠÖ”“à
+
+void Update_InitFlag(); //84 ~ 85s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+float Update_DeltatimeCalc(); // 87 ~ 89s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+void Update_CameraVec(float cameraYaw); //91 ~ 92s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+void Update_Position(XMVECTOR move); // 103 ~ 117s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+void Update_PunchAnim(float deltaTime); //119 ~ 145s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+void Update_RunAnim(float deltaTime); // 146 ~153s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+void Update_WalkAnim(float deltaTime); // 154 ~ 161s–Ú‚Ìˆ—‚ğŠi”[‚·‚é 
+void Update_StandAnim(float deltaTime); // 162 ~ 169s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+void Update_Gravity(float deltaTime); // 173 ~ 183s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+
+//DrawŠÖ”“à
+void Draw_Model(); // 194 ~ 206s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
 
 
 

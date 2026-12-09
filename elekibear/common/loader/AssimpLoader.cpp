@@ -1,5 +1,4 @@
 #include "AssimpLoader.h"
-#include "AssimpLoader.h"
 #include "../TransformString.h"
 
 #include <assimp/Importer.hpp>

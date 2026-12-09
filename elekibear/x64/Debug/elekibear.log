@@ -1,2 +1,73 @@
-﻿  Focus.cpp
-  elekibear.vcxproj -> C:\work\directX\directx12\elekibear\x64\Debug\elekibear.exe
+﻿  compilation object save succeeded; see C:\work\directX\directX12\portfolio\x64\Debug\BasicPixelShader.cso
+  compilation object save succeeded; see C:\work\directX\directX12\portfolio\x64\Debug\BasicVertexShader.cso
+  Animator.cpp
+  FBXModel.cpp
+  Player.cpp
+  Enemy.cpp
+  Focus.cpp
+  Actor.cpp
+  Botton.cpp
+  Camera.cpp
+  Cube.cpp
+  Cylinder.cpp
+  Floor.cpp
+  Application.cpp
+  Pipeline.cpp
+  WinApplication.cpp
+C:\work\directX\directX12\portfolio\elekibear\app\WinApplication.cpp(195,30): warning C4838: 'unsigned int' から 'LONG' への変換には縮小変換が必要です
+C:\work\directX\directX12\portfolio\elekibear\app\WinApplication.cpp(195,45): warning C4838: 'unsigned int' から 'LONG' への変換には縮小変換が必要です
+  ConstantBuffer.cpp
+  IndexBuffer.cpp
+  VertexBuffer.cpp
+  DescriptorHeap.cpp
+  AssimpLoader.cpp
+C:\work\directX\directX12\portfolio\elekibear\common\loader\AssimpLoader.cpp(5,10): error C1083: include ファイルを開けません。'assimp/Importer.hpp':No such file or directory
+  BaseTex.cpp
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(4813,18): warning C4244: '=': 'wchar_t' から 'char' への変換です。データが失われる可能性があります。
+  (ソース ファイル 'common/tex/BaseTex.cpp' をコンパイルしています)
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xutility(4813,18):
+      テンプレートインスタンス化コンテキスト (最初に最も古いもの) は
+          C:\work\directX\directX12\portfolio\elekibear\common\tex\BaseTex.cpp(118,66):
+          コンパイル対象の関数 テンプレート インスタンス化 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string<std::_String_iterator<std::_String_val<std::_Simple_types<_Elem>>>,0>(_Iter,_Iter,const _Alloc &)' のリファレンスを確認してください
+          with
+          [
+              _Elem=wchar_t,
+              _Iter=std::_String_iterator<std::_String_val<std::_Simple_types<wchar_t>>>,
+              _Alloc=std::allocator<char>
+          ]
+              C:\work\directX\directX12\portfolio\elekibear\common\tex\BaseTex.cpp(118,19):
+              'BaseTex::LoadTextureData' の 'std::basic_string<char,std::char_traits<char>,std::allocator<char>>::basic_string' への最初の参照を参照してください
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xstring(812,17):
+          コンパイル対象の関数 テンプレート インスタンス化 'void std::basic_string<char,std::char_traits<char>,std::allocator<char>>::_Construct_from_iter<wchar_t*,wchar_t*,_Size_type>(_Iter,const _Sent,_Size)' のリファレンスを確認してください
+          with
+          [
+              _Size_type=unsigned __int64,
+              _Iter=wchar_t *,
+              _Sent=wchar_t *,
+              _Size=unsigned __int64
+          ]
+          C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xstring(968,18):
+          コンパイル対象の関数 テンプレート インスタンス化 '_OutIt *std::_Copy_n_unchecked4<wchar_t*,_Size,char*>(_InIt,_SizeTy,_OutIt)' のリファレンスを確認してください
+          with
+          [
+              _OutIt=char *,
+              _Size=unsigned __int64,
+              _InIt=wchar_t *,
+              _SizeTy=unsigned __int64
+          ]
+  
+  コードを生成中...
+  コンパイル中...
+  ColorTex.cpp
+  main.cpp
+  BattleScene.cpp
+  GameEndScene.cpp
+  GameStartScene.cpp
+  LoadingScene.cpp
+  Menu.cpp
+  MenuScene.cpp
+  Scene.cpp
+  SettingsScene.cpp
+  ResourceTable.cpp
+  TrasformString.cpp
+  コードを生成中...

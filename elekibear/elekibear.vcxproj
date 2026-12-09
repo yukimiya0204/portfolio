@@ -122,6 +122,7 @@
     <Image Include="assets\imgs\button_exit.png" />
     <Image Include="assets\imgs\button_settings.png" />
     <Image Include="assets\imgs\button_start.png" />
+    <Image Include="assets\imgs\focus.png" />
     <Image Include="assets\imgs\img1.png" />
     <Image Include="assets\imgs\img2.png" />
     <Image Include="assets\imgs\textest.png" />
@@ -241,7 +242,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\img\textest.png" />
+    <None Include="assets\model\3DModels\enemy.fbx" />
     <None Include="assets\model\3DModels\player.fbx" />
+    <None Include="assets\model\animations\Punch.fbx" />
     <None Include="assets\model\animations\Run.fbx" />
     <None Include="assets\model\animations\Stand.fbx" />
     <None Include="assets\model\animations\Walk.fbx" />
