@@ -19,6 +19,32 @@ private:
 
 	bool isTargeting = false;
 	Enemy* _targetEnemy = nullptr;
+
+	XMVECTOR _forward;
+	XMVECTOR _right;
+
+	//èÛë‘ÉtÉâÉO
+	bool isMoving;
+	bool isAttacking;
+
+	//ä÷êî
+	void Init_LoadModel(AssimpLoader& loader, FileMap::Character& character);
+	void Init_LoadModelAnim(AssimpLoader& loader);
+	void Init_BonePallete();
+
+	void Update_InitFlag();
+	float Update_DeltatimeCalc();
+	void Update_CameraVec(float cameraYaw);
+	void Update_Position(XMVECTOR move);
+	void Update_PunchAnim(float deltaTime);
+	void Update_RunAnim(float deltaTime);
+	void Update_WalkAnim(float deltaTime);
+	void Update_StandAnim(float deltaTime);
+	void Update_Gravity(float deltaTime);
+
+	void Draw_Model();
+
+
 public:
 	Player(FileMap::Character character);
 	~Player();

@@ -28,13 +28,13 @@ Enemy::~Enemy() {
 }
 
 void Enemy::Init(FileMap::Character character) {
+	AssimpLoader loader;
+
 	_position = XMFLOAT3(0.0f, 0.0f, 0.0f);
 	float _modelYawOffset = XM_PI; // ƒ‚ƒfƒ‹‚Ì‰ŠúŒü‚«‚ÌƒIƒtƒZƒbƒg
 
 	std::string modelFile = FileMap::GetFileName(character);
 	std::string modelPath = PathMap::GetPath(modelFile);
-
-	AssimpLoader loader;
 
 	loader.LoadModelData(modelPath, _modelData);
 
@@ -50,6 +50,7 @@ void Enemy::Init(FileMap::Character character) {
 		m = XMMatrixIdentity();
 	}
 	_bonePaletteBuffer = std::make_unique<ConstantBuffer>(sizeof(XMMATRIX) * bonePalette.size(), bonePalette.data());
+	
 	result = CreateVertexView();
 	if (FAILED(result)) {
 		assert(0);
@@ -65,6 +66,8 @@ void Enemy::Init(FileMap::Character character) {
 
 
 void Enemy::Update(float cameraYaw) {
+	isCombative = false;
+
 	const auto now = std::chrono::steady_clock::now();
 	const float deltaTime = std::clamp(std::chrono::duration<float>(now - _previousUpdate).count(), 0.0f, 1.0f);
 	_previousUpdate = now;
@@ -115,4 +118,15 @@ void Enemy::Draw() {
 }
 
 
+//ŠÖ”
+void Init_LoadModel(AssimpLoader& loader, FileMap::Character& character); //33 ~ 39s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+void Init_LoadModelAnim(AssimpLoader& loader); //41 ~ 42s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+void Init_BonePallete();//44 ~ 52s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
 
+void Update_InitFlag();//69s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+float Update_DeltatimeCalc();//71 ~ 73s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+void Update_CombativeAnim(float deltaTime);//76 ~ 80s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+void Update_StandAnim(float deltaTime);//Œã‚Å’Ç‰Á‚·‚é s‚Ìˆ—‚ğŠi”[‚·‚é
+void Update_Gravity(float deltaTime);//83 ~ 93s–Ú‚Ìˆ—‚ğŠi”[‚·‚é
+
+void Draw_Model();

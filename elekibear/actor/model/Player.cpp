@@ -33,13 +33,13 @@ Player::~Player() {
 }
 
 void Player::Init(FileMap::Character character) {
+	AssimpLoader loader;
+
 	_position = XMFLOAT3(0.0f, 0.0f, 0.0f);
 	float _modelYawOffset = XM_PI; // ƒ‚ƒfƒ‹‚Ì‰ŠúŒü‚«‚ÌƒIƒtƒZƒbƒg
 
 	std::string modelFile = FileMap::GetFileName(character);
 	const std::string modelPath = PathMap::GetPath(modelFile);
-
-	AssimpLoader loader;
 
 	loader.LoadModelData(modelPath, _modelData);
 	const std::string animationPath = PathMap::GetPath("Walk.fbx");
@@ -208,9 +208,9 @@ void Player::Draw() {
 }
 
 //InitŠÖ”“à
-void Init_LoadModelAnim(); //36 ~ 40s‚Ìˆ—‚ğŠi”[‚·‚é
-void Init_LoadModel(FileMap::Character character); // 42 ~ 59s‚Ìˆ—‚ğŠi”[‚·‚é
-void Init_BonePallete();// 61 ~ 65s‚Ìˆ—‚ğŠi”[‚·‚é
+void Init_LoadModel(AssimpLoader& loader, FileMap::Character& character); //38 ~ 44s‚Ìˆ—‚ğŠi”[‚·‚é 
+void Init_LoadModelAnim(AssimpLoader& loader); // 45 ~ 55s‚Ìˆ—‚ğŠi”[‚·‚é
+void Init_BonePallete();// 57 ~ 65s‚Ìˆ—‚ğŠi”[‚·‚é
 
 //UpdateŠÖ”“à
 
