@@ -1,26 +1,11 @@
 #pragma once
 #include "common/struct.h"
 
-#pragma once
-#include <Windows.h>
-#include <tchar.h>
-#include <d3d12.h>
-#include <d3dx12.h>
-#include <dxgi1_6.h>
 #include <DirectXMath.h>
-#include <vector>
-#include <map>
-#include <d3dcompiler.h>
 #include <DirectXTex.h>
-#include <wrl.h>
 #include <string>
 #include <memory>
 
-#pragma comment(lib, "d3d12.lib")
-#pragma comment(lib, "dxgi.lib")
-#pragma comment(lib, "d3dcompiler.lib")
-
-using Microsoft::WRL::ComPtr;
 using namespace DirectX;
 
 class Botton;
@@ -33,15 +18,18 @@ private:
 	BottonInfo startBotton;
 	BottonInfo settingBotton;
 	BottonInfo exitBotton;
+	BottonInfo titleImage;
 	float blankSpace = 30.0f; //ボタンの間隔
 
 
 	std::unique_ptr<Botton> _startBotton;
 	std::unique_ptr<Botton> _settingBotton;
 	std::unique_ptr<Botton> _exitBotton;
+	std::unique_ptr<Botton> _titleImage;
 
 	XMFLOAT2 mousePos; // マウスの座標
 
+	void LayoutBottons();
 public:
     Menu();
 	~Menu();

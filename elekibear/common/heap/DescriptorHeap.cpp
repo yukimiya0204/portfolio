@@ -8,8 +8,11 @@
 HRESULT DescriptorHeap::result = S_OK;
 
 DescriptorHeap::DescriptorHeap(UINT initDescriptors) : _initDescriptors(initDescriptors) {
-	Init();
+}
 
+DescriptorHeap::~DescriptorHeap() {
+	for (auto* h : _descriptorHandles) delete h;
+	_descriptorHandles.clear();
 }
 
 void DescriptorHeap::Init() {
@@ -100,6 +103,27 @@ DescriptorHandle* DescriptorHeap::Register(ColorTex* texture) {
 		&srvDesc,
 		handle->_cpuHandle);
 
+	return handle;
+}
+
+DescriptorHandle* DescriptorHeap::Allocate() {
+	if (!isInitialized) {
+		Init();
+	}
+	if (_numDescriptors >= _initDescriptors) {
+		return nullptr;
+	}
+
+	DescriptorHandle* handle = new DescriptorHandle();
+	handle->_cpuHandle = _descriptorHeap->GetCPUDescriptorHandleForHeapStart();
+	handle->_gpuHandle = _descriptorHeap->GetGPUDescriptorHandleForHeapStart();
+	
+	handle->_cpuHandle.ptr += _numDescriptors * _incrementSize;
+	handle->_gpuHandle.ptr += _numDescriptors * _incrementSize;
+	
+	_descriptorHandles.push_back(handle);
+	_numDescriptors++;
+	
 	return handle;
 }
 

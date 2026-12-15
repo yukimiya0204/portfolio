@@ -1,6 +1,6 @@
 #pragma once
 
-#pragma once
+#include "ResourceTable.h"
 
 #include <Windows.h>
 #include <DirectXMath.h>
@@ -10,6 +10,9 @@
 
 using namespace DirectX;
 
+#define MAX_ENEMY_PARTY 5
+#define MAX_PLAYER_PARTY 2
+
 struct Screen {
     unsigned int width;
     unsigned int height;
@@ -18,6 +21,12 @@ struct Screen {
 struct BaseVertex {
     XMFLOAT3 pos;
     XMFLOAT2 uv;
+};
+
+struct BaseVertexColor {
+    XMFLOAT3 pos;
+    XMFLOAT2 uv;
+    XMFLOAT4 color;
 };
 
 struct WorldData {
@@ -39,6 +48,41 @@ struct BottonInfo {
     bool isHovered;
     bool isClicked;
 };
+
+struct TexUIInfo {
+    RECT rect;
+	std::wstring path;
+};
+
+struct ColorUIInfo {
+    RECT rect;
+    XMFLOAT4 color;
+};
+
+struct BarUIInfo {
+    RECT rect;
+    XMFLOAT4 color;
+    XMFLOAT4 backGroundColor;
+};
+
+struct EnemyBarUIInfo {
+	RECT rect;
+	XMFLOAT4 color;
+	XMFLOAT4 backGroundColor;
+    const XMFLOAT3* position;
+	float height;
+	float offsetY = 10.0f;
+};
+
+
+struct PlayerStatusUIInfo {
+    ColorUIInfo backGround;
+	TexUIInfo avator;
+	BarUIInfo hpBar;
+    BarUIInfo epBar;
+};
+
+
 
 //Load用
 struct Vertex {
@@ -115,8 +159,110 @@ struct Clip {
 	std::vector < Channel > channels;
 };
 
-//衝突判定
-struct AABB {
-	XMFLOAT3 min;
-	XMFLOAT3 max;
+//ロード用
+struct PlayerCpuData {
+	ModelData modelData;
+    Clip stand;
+	Clip walk;
+	Clip run;
+	Clip punch;
 };
+
+//敵用
+struct EnemyCpuData {
+    ModelData modelData;
+    Clip stand;
+    Clip combative;
+};
+
+//戦闘用 プレイヤー
+struct SkillData {
+    std::string path;
+    float dmg;
+    Clip clip;
+};
+
+struct MagicData {
+    std::string path;
+    float dmg;
+	float epCost;
+    Clip clip;
+    //エフェクト入れる
+};
+
+struct Status {
+    float hp;
+    float maxHp;
+    float ep;
+    float maxEp;
+
+    float atk;
+    float def;
+    float spd;
+
+    void Init() {
+        hp = 100.0f;
+        maxHp = 100.0f;
+
+        ep = 100.0f;
+        maxEp = 100.0f;
+
+        atk = 10.0f;
+        def = 5.0f;
+        spd = 1.0f;
+    }
+
+    std::string standFile;
+	std::string emoteFile;
+	std::string skillName;
+	std::string magicName;
+
+    std::string avatorUIFileName;
+};
+
+
+struct PlayerBattleCpuData {
+    ModelData modelData;
+    Clip stand;
+    Clip emote;
+    SkillData skill;
+	MagicData magic;
+	Status status;
+	FileMap::Player id;
+};
+
+
+//敵用
+struct EnemyBattleCpuData {
+    ModelData modelData;
+    Clip stand;
+	SkillData skill;
+	Status status;
+    FileMap::Enemy id;
+};
+
+
+struct GameStartCpuData {
+    PlayerCpuData player;
+    EnemyCpuData enemy;
+};
+
+struct BattleCpuData {
+    std::vector<PlayerBattleCpuData> players;
+    std::vector<EnemyBattleCpuData> enemies;
+};
+
+//ターン用
+struct Turn {
+    bool isPlayer;
+    void* entity;
+    float speed;
+};
+
+typedef enum {
+	MENU_SCENE,
+	START_SCENE,
+	BATTLE_SCENE,
+	SCENE_MAX
+}SceneType;
+

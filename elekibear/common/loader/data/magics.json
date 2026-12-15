@@ -1,0 +1,14 @@
+{
+  "Player_Magic": {
+    "name": "player_magic",
+    "Clip": "Player_Magic.fbx",
+    "Dmg": 50,
+    "epCost": 20
+  },
+  "Player1_Magic": {
+    "name": "player1_magic",
+    "Clip": "Player1_Magic.fbx",
+    "Dmg": 50,
+    "epCost": 20
+  }
+}

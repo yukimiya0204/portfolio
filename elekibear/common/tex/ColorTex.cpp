@@ -4,7 +4,6 @@ HRESULT ColorTex::result = S_OK;
 
 
 ColorTex::ColorTex(const uint32_t colorCode) : _colorCode(colorCode) {
-	Init();
 }
 
 ColorTex::~ColorTex() {

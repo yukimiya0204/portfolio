@@ -1,0 +1,29 @@
+{
+  "Player_Punch": {
+    "name": "Punch",
+    "Clip": "Player_Skill.fbx",
+    "Dmg": 50
+  },
+  "Player1_Punch": {
+    "name": "Hook",
+    "Clip": "Player1_Skill.fbx",
+    "Dmg": 50
+  },
+  "Enemy_Skill": {
+    "name": "Elbow_Punch",
+    "Clip": "Enemy_Skill.fbx",
+    "Dmg": 10
+  },
+  "Enemy1_Skill": {
+    "name": "Zombie_Punch",
+    "Clip": "Enemy1_Skill.fbx",
+    "Dmg": 10
+  },
+  "Enemy2_Skill": {
+    "name": "Punch",
+    "Clip": "Enemy2_Skill.fbx",
+    "Dmg": 10
+  }
+}
+
+

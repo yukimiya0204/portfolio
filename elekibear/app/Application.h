@@ -11,6 +11,9 @@
 #include <DirectXTex.h>
 #include <wrl.h>
 #include <string>
+#include <memory>			
+
+
 #include "common/struct.h"
 
 #pragma comment(lib, "d3d12.lib")
@@ -22,6 +25,8 @@ using namespace DirectX;
 
 class Pipeline;
 class Enemy;
+class Player;
+class BattlePlayer;
 class Actor;
 
 class Application
@@ -29,6 +34,8 @@ class Application
 	
 private:
 	static HRESULT result;
+
+	bool isScreenResized = false;
 
 	HWND& _hwnd;
 
@@ -61,12 +68,15 @@ private:
 	CD3DX12_VIEWPORT _viewport;
 	CD3DX12_RECT _scissorRect;
 
+
 	//フェンス
 	ComPtr <ID3D12Fence> _fence;
 	UINT64 _fenceValue = 0;
 
 	//敵全体
 	std::vector<Enemy*> _enemies;
+    Player* _player = nullptr;
+	BattlePlayer* _battlePlayer = nullptr;
 	//オブジェクト
 	std::vector<Actor*> _actors;
 	//設定
@@ -91,6 +101,7 @@ private:
 	void SetScissorRect();
 
 	void CreateFence();
+
 	
 public:
 	bool Init();
@@ -102,6 +113,7 @@ public:
 	//後処理
 	void Terminate();
 	bool ResizeBackBuffer();
+	void WaitGpu();
 
 	Application(HWND& hwnd, Screen screen, std::wstring windowTitle);
 	~Application();
@@ -110,15 +122,30 @@ public:
 	ComPtr <IDXGISwapChain4> GetSwapChain() { return _swapChain; }
 	ComPtr<ID3D12Device> GetDevice() { return _device; }
 	ComPtr<ID3D12GraphicsCommandList> GetCmdList() { return _cmdList; }
+	ComPtr <ID3D12CommandQueue> GetCmdQueue() { return _cmdQueue; }
     unsigned int GetWindowWidth() const { return _screen.width; }
 	unsigned int GetWindowHeight() const { return _screen.height; }
+	CD3DX12_VIEWPORT& GetViewport() { return _viewport; }
 	Pipeline* GetPipeline() { return _pipeline.get(); }
 
-	void SetEnemy(Enemy* enemy) { _enemies.push_back(enemy); }
-	std::vector<Enemy*> GetEnemies() { return _enemies; }
+	void SetEnemy(Enemy* enemy);
+   std::vector<Enemy*>& GetEnemies() { return _enemies; }
+	void ClearEnemies() { _enemies.clear(); }
 
 	void SetActor(Actor* actor) { _actors.push_back(actor); }
-	std::vector<Actor*> GetActors() { return _actors; }
+ std::vector<Actor*>& GetActors() { return _actors; }
+	void ClearActors() { _actors.clear(); }
+	
+	void SetPlayer(Player* player) { _player = player; }
+	Player* GetPlayer() { return _player; }
+	void ClearPlayer() { _player = nullptr; }
+
+	void SetBattlePlayer(BattlePlayer* battlePlayer) { _battlePlayer = battlePlayer; }
+	BattlePlayer* GetBattlePlayer() { return _battlePlayer; }
+	void ClearBattlePlayer() { _battlePlayer = nullptr; }
+
+	bool GetIsScreenResized() const { return isScreenResized; }
+	bool InitIsScreenResized() { isScreenResized = false; return isScreenResized; }
 };
 
 extern Application* g_app; //グローバル変数

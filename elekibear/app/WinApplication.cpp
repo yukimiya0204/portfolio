@@ -2,7 +2,9 @@
 #include "Application.h"
 #include "Pipeline.h"
 #include "Camera.h"
+#include "Player.h"
 
+#include "SceneManager.h"
 #include "scene/menu/MenuScene.h"
 #include "scene/setting/SettingsScene.h"
 #include "scene/loading/LoadingScene.h"
@@ -10,36 +12,22 @@
 #include "scene/battle/BattleScene.h"
 #include "scene/gameEnd/GameEndScene.h"
 
+#include "CollisionManager.h"
 
 #include "common/ResourceTable.h"
 
 #include "Menu.h"
+#include "GameEnd.h"
 #include "Botton.h"
 
 #include <windowsx.h>
 
-typedef uint8_t  u8;
-typedef uint16_t u16;
-typedef uint32_t u32;
-typedef uint64_t u64;
-typedef int8_t   s8;
-typedef int16_t  s16;
-typedef int32_t  s32;
-typedef int64_t  s64;
-typedef float    f32; //floating 32
-typedef double   f64; //floating 64
+
 
 BOOL isRequestedFullscreen = false;
 BOOL isFullscreen = false;
-
-//メニュー画面
-//設定画面
-//ロード画面
-//ゲーム始まり画面
-//戦闘画面
-//ゲーム終了画面
-
-
+BOOL isRequestedResize = false;
+BOOL willBeGameStart = false;
 
 WinApplication::WinApplication() {
 }
@@ -51,13 +39,20 @@ WinApplication& WinApplication::GetInstance() {
 	return instance;
 }
 
-
-
-
 LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 	WinApplication& winApp = WinApplication::GetInstance();
-	//メニュー画面
-	if (winApp._isMenuSceneActive)
+	SceneManager* sceneManager = winApp.GetSceneManager();
+	if (!sceneManager) {
+		return DefWindowProc(hwnd, msg, wparam, lparam);
+	}
+	if (msg == WM_SIZE) {
+		if (wparam != SIZE_MINIMIZED) {     // 最小化は、幅と高さが 0 になるので、無視
+			isRequestedResize = true;
+		}
+		return 0;
+	}
+
+	if (sceneManager->IsMenuSceneActive())
 	{
 		switch (msg) {
 			case WM_DESTROY:
@@ -73,37 +68,37 @@ LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 				uint32_t VKCode = (uint32_t)wparam;
 				bool WasDown = (lparam & (1 << 30)) != 0;
 				bool IsDown = (lparam & (1 << 31)) == 0;
-				bool AltKeyWasDown = (lparam & (1 << 29)) != 0;
 				switch (VKCode) {
 					case 'F':
 					{
 						if (WasDown != 1 && WasDown != IsDown) {
-							winApp._isMenuSceneActive = FALSE;
-							winApp._isGameStartSceneActive = TRUE;
+								sceneManager->GetLoadingScene()->GameInit();
+								sceneManager->MoveToLoadingScene();
 						}
+						break;
 					}
 				}
+				break;
 			}
 			case WM_MOUSEMOVE:
 			{
-				float x = static_cast<float>(GET_X_LPARAM(lparam));   
+				float x = static_cast<float>(GET_X_LPARAM(lparam));
 				float y = static_cast<float>(GET_Y_LPARAM(lparam));
-				winApp.GetMenuScene().SetMousePos(XMFLOAT2{ x, y });
+				sceneManager->GetMenuScene()->SetMousePos(XMFLOAT2{ x, y });
 				break;
 			}
 			case WM_LBUTTONDOWN:
 			{
-				if(winApp.GetMenuScene().GetMenu().GetStartBotton().IsHovered())
+				if(sceneManager->GetMenuScene()->GetMenu().GetStartBotton().IsHovered())
 				{
-					winApp._isMenuSceneActive = FALSE;
-					winApp._isGameStartSceneActive = TRUE;
+                   sceneManager->GetLoadingScene()->GameInit();
+					sceneManager->MoveToLoadingScene();
 				}
-				else if(winApp.GetMenuScene().GetMenu().GetSettingBotton().IsHovered())
+				else if(sceneManager->GetMenuScene()->GetMenu().GetSettingBotton().IsHovered())
 				{
-					winApp._isMenuSceneActive = FALSE;
-					winApp._isSettingsSceneActive = TRUE;
+					sceneManager->MoveToSettingsScene();
 				}
-				else if (winApp.GetMenuScene().GetMenu().GetExitBotton().IsHovered())
+				else if (sceneManager->GetMenuScene()->GetMenu().GetExitBotton().IsHovered())
 				{
 					PostQuitMessage(0);
 					return 0;
@@ -111,74 +106,149 @@ LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 				break;
 			}
 		}
-	} 
-	else if(winApp._isGameStartSceneActive) {
+	}
+	else if(sceneManager->IsGameStartSceneActive()) {
 		switch (msg) {
-		case WM_DESTROY:
-		{
-			PostQuitMessage(0);
-			return 0;
-		}
-		case WM_SYSKEYDOWN:
-		case WM_SYSKEYUP:
-		case WM_KEYDOWN:
-		case WM_KEYUP:
-		{
-			uint32_t VKCode = (uint32_t)wparam;
-			bool WasDown = (lparam & (1 << 30)) != 0;
-			bool IsDown = (lparam & (1 << 31)) == 0;
-			bool AltKeyWasDown = (lparam & (1 << 29)) != 0;
-			switch (VKCode) {
-			case VK_UP:
-			{}
-			case VK_DOWN:
-			{}
-			case VK_LEFT:
-			{}
-			case VK_RIGHT:
-			{}
-			case 'F':
+			case WM_DESTROY:
 			{
-				if (WasDown != 1 && WasDown != IsDown) {
-					isRequestedFullscreen = true;
-				}
+				PostQuitMessage(0);
+				return 0;
 			}
-			}
-			break;
-		}
-
-		case WM_INPUT:
-		{
-			UINT dwSize = 0;
-			GetRawInputData((HRAWINPUT)lparam, RID_INPUT, nullptr, &dwSize,
-				sizeof(RAWINPUTHEADER));
-			if (dwSize == 0) break;
-
-			std::vector<BYTE> buffer(dwSize);
-
-			if (GetRawInputData((HRAWINPUT)lparam, RID_INPUT, buffer.data(), &dwSize,
-				sizeof(RAWINPUTHEADER)) != dwSize) {
-				break;                                    //失敗
-			}
-
-			const RAWINPUT* input = reinterpret_cast<const RAWINPUT*>(buffer.data());
-			if (input->header.dwType == RIM_TYPEMOUSE &&
-				!(input->data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE))
+			case WM_SYSKEYDOWN:
+			case WM_SYSKEYUP:
+			case WM_KEYDOWN:
+			case WM_KEYUP:
 			{
-				auto* camera = winApp.GetGameStartScene().GetCamera();
-				if (camera) {
-					camera->AddMouseDelta(
-						static_cast<float>(input->data.mouse.lLastX),
-						static_cast<float>(input->data.mouse.lLastY));
-				
+				uint32_t VKCode = (uint32_t)wparam;
+				bool WasDown = (lparam & (1 << 30)) != 0;
+				bool IsDown = (lparam & (1 << 31)) == 0;
+				switch (VKCode) {
+					case 'F':
+					{
+						if (WasDown != 1 && WasDown != IsDown) {
+						 isRequestedFullscreen = true;
+						}
+						break;
+					}
 				}
+				break;
 			}
-			break;   
+
+			case WM_INPUT:
+			{
+				UINT dwSize = 0;
+				GetRawInputData((HRAWINPUT)lparam, RID_INPUT, nullptr, &dwSize,
+					sizeof(RAWINPUTHEADER));
+				if (dwSize == 0) break;
+
+				std::vector<BYTE> buffer(dwSize);
+
+				if (GetRawInputData((HRAWINPUT)lparam, RID_INPUT, buffer.data(), &dwSize,
+					sizeof(RAWINPUTHEADER)) != dwSize) {
+					break;
+				}
+
+				const RAWINPUT* input = reinterpret_cast<const RAWINPUT*>(buffer.data());
+				if (input->header.dwType == RIM_TYPEMOUSE &&
+					!(input->data.mouse.usFlags & MOUSE_MOVE_ABSOLUTE))
+				{
+					auto* camera = sceneManager->GetGameStartScene()->GetCamera();
+					if (camera) {
+						camera->AddMouseDelta(
+							static_cast<float>(input->data.mouse.lLastX),
+							static_cast<float>(input->data.mouse.lLastY));
+					}
+				}
+				break;
+			}
 		}
 
+	}
+	else if(sceneManager->IsBattleSceneActive()) {
+		switch (msg) {
+			case WM_DESTROY:
+			{
+				PostQuitMessage(0);
+				return 0;
+			}
+			case WM_SYSKEYDOWN:
+			case WM_SYSKEYUP:
+			case WM_KEYDOWN:
+			case WM_KEYUP:
+			{
+				uint32_t VKCode = (uint32_t)wparam;
+				bool WasDown = (lparam & (1 << 30)) != 0;
+				bool IsDown = (lparam & (1 << 31)) == 0;
+				switch (VKCode) {
+					case VK_UP:
+					case VK_DOWN:
+					case VK_LEFT:
+					case VK_RIGHT:
+						break;
+					case 'F':
+					{
+						if (WasDown != 1 && WasDown != IsDown) {
+						 isRequestedFullscreen = true;
+						}
+						break;
+					}
+				}
+				break;
+			}
+		}
+	}else if (sceneManager->IsGameEndSceneActive())
+	{
+		switch (msg) {
+			case WM_DESTROY:
+			{
+				PostQuitMessage(0);
+				return 0;
+			}
+			case WM_SYSKEYDOWN:
+			case WM_SYSKEYUP:
+			case WM_KEYDOWN:
+			case WM_KEYUP:
+			{
+				uint32_t VKCode = (uint32_t)wparam;
+				bool WasDown = (lparam & (1 << 30)) != 0;
+				bool IsDown = (lparam & (1 << 31)) == 0;
+				switch (VKCode) {
+				case 'F':
+				{
+					if (WasDown != 1 && WasDown != IsDown) {
+						sceneManager->GetLoadingScene()->GameInit();
+						sceneManager->MoveToLoadingScene();
+					}
+					break;
+				}
+				}
+				break;
+			}
+			case WM_MOUSEMOVE:
+			{
+				float x = static_cast<float>(GET_X_LPARAM(lparam));
+				float y = static_cast<float>(GET_Y_LPARAM(lparam));
+				sceneManager->GetGameEndScene()->SetMousePos(XMFLOAT2{ x, y });
+				break;
+			}
+			case WM_LBUTTONDOWN:
+			{
+				if (sceneManager->GetGameEndScene()->GetGameEnd().GetRetryBotton().IsHovered())
+				{
+					sceneManager->MoveToMenuScene();
+					willBeGameStart = true;
+
+				}
+				else if (sceneManager->GetGameEndScene()->GetGameEnd().GetExitBotton().IsHovered())
+				{
+					PostQuitMessage(0);
+					return 0;
+				}
+				break;
+			}
 		}
 	}
-	
+
 	return DefWindowProc(hwnd, msg, wparam, lparam);
 }
 
@@ -209,10 +279,10 @@ void WinApplication::CreateGameWindow(HWND& hwnd, WNDCLASSEX& windowClass) {
 
 void WinApplication::InitMouse(HWND& hwnd) {
 	RAWINPUTDEVICE rid;
-	rid.usUsagePage = 0x01; 
-	rid.usUsage = 0x02;     
-	rid.dwFlags = 0;       
-	rid.hwndTarget = hwnd; 
+	rid.usUsagePage = 0x01;
+	rid.usUsage = 0x02;
+	rid.dwFlags = 0;
+	rid.hwndTarget = hwnd;
 	if (RegisterRawInputDevices(&rid, 1, sizeof(rid)) == FALSE) {
 		GetLastError();
 	}
@@ -223,6 +293,9 @@ bool WinApplication::Init() {
 	CreateGameWindow(_hwnd, _windowClass);
 	InitMouse(_hwnd);
 
+	_collisionManager = new CollisionManager();
+	g_collisionManager = _collisionManager;
+
 	_app = new Application(_hwnd, _screen, _windowTitle);
     g_app = _app;
 	if (!g_app->Init()) return false;
@@ -230,12 +303,9 @@ bool WinApplication::Init() {
 	PathMap::Init("elekibear", { "assets" });
 	FileMap::Init();
 
-	_menuScene = std::make_unique<MenuScene>();
-	_settingsScene = std::make_unique<SettingsScene>();
-	_loadingScene = std::make_unique<LoadingScene>();
-	_gameStartScene = std::make_unique<GameStartScene>();
-	_battleScene = std::make_unique<BattleScene>();
-	_gameEndScene = std::make_unique<GameEndScene>();
+	_sceneManager = new SceneManager();
+	g_sceneManager = _sceneManager;
+	_sceneManager->Init();
 
 	return true;
 }
@@ -261,29 +331,62 @@ void WinApplication::Run() {
 			auto swapChain = _app->GetSwapChain();
 			swapChain->GetFullscreenState(&isFullscreen, nullptr);
 			swapChain->SetFullscreenState(!isFullscreen, nullptr);
-			_app->ResizeBackBuffer();
+			isRequestedResize = true;
 		}
 
-		if(_isMenuSceneActive) {
-			_menuScene->Update();
-			_menuScene->Draw();
-		} else if(_isSettingsSceneActive) {
-			_settingsScene->Update();
-			_settingsScene->Draw();
-		} else if(_isLoadingSceneActive) {
-			_loadingScene->Update();
-			_loadingScene->Draw();
-		} else if(_isGameStartSceneActive) {
-			_gameStartScene->Update();
-			_gameStartScene->Draw();
-		} else if(_isBattleSceneActive) {
-			_battleScene->Update();
-			_battleScene->Draw();
-		} else if(_isGameEndSceneActive) {
-			_gameEndScene->Update();
-			_gameEndScene->Draw();
+		if(isRequestedResize) {
+			isRequestedResize = false;
+			if(!_app->ResizeBackBuffer()) assert(0);
 		}
-		
+
+		if (_sceneManager->IsMenuSceneActive()) {
+			_sceneManager->GetMenuScene()->Update();
+			_sceneManager->GetMenuScene()->Draw();
+		}
+		else if (_sceneManager->IsSettingsSceneActive()) {
+			_sceneManager->GetSettingsScene()->Update();
+			_sceneManager->GetSettingsScene()->Draw();
+		}
+		else if (_sceneManager->IsLoadingSceneActive()) {
+			_sceneManager->GetLoadingScene()->Update();
+			_sceneManager->GetLoadingScene()->Draw();
+		}
+		else if (_sceneManager->IsGameStartSceneActive()) {
+			_sceneManager->GetGameStartScene()->Update();
+
+			if (_sceneManager->GetGameStartScene()->GetPlayer()->GetIsAttackFinished() &&
+				_sceneManager->GetGameStartScene()->GetPlayer()->GetTargetEnemy() != nullptr)
+			{
+				_sceneManager->GetLoadingScene()->BattleInit();
+				_sceneManager->MoveToLoadingScene();
+				continue;
+			}
+
+			_sceneManager->GetGameStartScene()->Draw();
+		}
+		else if (_sceneManager->IsBattleSceneActive()) {
+			_sceneManager->GetBattleScene()->Update();
+			_sceneManager->GetBattleScene()->Draw();
+			if(_sceneManager->GetBattleScene()->GetIsSceneFinished()) {
+				bool isClear = _sceneManager->GetBattleScene()->GetIsClear();
+				_sceneManager->MoveToGameEndScene();
+				_sceneManager->GetGameEndScene()->GameEndInit(isClear);
+				continue;
+			}
+		}
+		else if (_sceneManager->IsGameEndSceneActive()) {
+			_sceneManager->GetGameEndScene()->Update();
+			_sceneManager->GetGameEndScene()->Draw();
+		}
+
+		if(g_app->GetIsScreenResized()) {
+			g_app->InitIsScreenResized();
+		}
+
+		if (willBeGameStart) {
+			_sceneManager->Terminate();
+			willBeGameStart = false;
+		}
 
 	}
 }

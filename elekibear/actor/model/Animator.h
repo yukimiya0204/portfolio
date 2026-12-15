@@ -23,5 +23,7 @@ public:
 	Animator();
 	~Animator();
 	void Init(Skeleton* skeleton);
-	std::array<XMMATRIX, MAX_BONES> Update(float deltaTime, const Clip& clip);
+	std::array<XMMATRIX, MAX_BONES> Update(float deltaTime, const Clip& clip, bool loop);
+	void Reset() { _time = 0.0f; }
+	bool IsFinished(const Clip& clip) const { return _time >= clip.duration; }
 };

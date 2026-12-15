@@ -5,11 +5,6 @@
 #include <memory>
 
 
-
-// @class ˆê”ÔÅ‰‚É•\¦‚³‚ê‚éƒV[ƒ“
-// @brief •ªŠòæ‚ÍSettingsScene‚©GameStartScene GameEndScene‚©
-// 
-
 class Menu;
 
 class MenuScene : public Scene

@@ -1,7 +1,9 @@
 #include "ResourceTable.h"
+#include "struct.h"
 
 #include <Windows.h>
 #include <algorithm>
+#include <cassert>
 #include <cstring>
 #include <unordered_map>
 
@@ -99,6 +101,7 @@ std::string PathMap::GetPath(const std::string& fileName) {
 	auto& table = fileNameToPath();
 	auto it = table.find(fileName);
 	if (it == table.end()) {
+		assert(0);
 		return "";
 	}
 	return it->second;
@@ -107,28 +110,53 @@ std::string PathMap::GetPath(const std::string& fileName) {
 
 // FileMap implementation
 namespace {
-	std::unordered_map<FileMap::Character, std::string>& characterToFilePath()
+  std::unordered_map<FileMap::Player, std::string>& playerToFilePath()
 	{
-		static std::unordered_map<FileMap::Character, std::string> map;
+     static std::unordered_map<FileMap::Player, std::string> map;
+		return map;
+	}
+
+	std::unordered_map<FileMap::Enemy, std::string>& enemyToFilePath()
+	{
+		static std::unordered_map<FileMap::Enemy, std::string> map;
 		return map;
 	}
 }
 
-void FileMap::BuildFileMap() {
-	auto& table = characterToFilePath();
+void FileMap::BuildPlayerFileMap() {
+	auto& table = playerToFilePath();
 	table.clear();
 
-	table[PLAYER] = ("player.fbx");
-	table[ENEMY] = ("enemy.fbx");
+	table[PLAYER] = ("Player.fbx");
+ 	table[PLAYER1] = ("Player1.fbx");
+}
+
+void FileMap::BuildEnemyFileMap() {
+	auto& table = enemyToFilePath();
+	table.clear();
+
+	table[ENEMY] = ("Enemy.fbx");
+	table[ENEMY1] = ("Enemy1.fbx");
+	table[ENEMY2] = ("Enemy2.fbx");
 }
 
 void FileMap::Init() {
-	BuildFileMap();
+ BuildPlayerFileMap();
+	BuildEnemyFileMap();
 }
 
-std::string FileMap::GetFileName(const Character character) {
-	auto& table = characterToFilePath();
-	auto it = table.find(character);
+std::string FileMap::GetFileName(const Player player) {
+	auto& table = playerToFilePath();
+	auto it = table.find(player);
+	if (it == table.end()) {
+		return "";
+	}
+	return it->second;
+}
+
+std::string FileMap::GetFileName(const Enemy enemy) {
+	auto& table = enemyToFilePath();
+	auto it = table.find(enemy);
 	if (it == table.end()) {
 		return "";
 	}
@@ -136,11 +164,47 @@ std::string FileMap::GetFileName(const Character character) {
 }
 
 void FileMap::Clear() {
-	auto& table = characterToFilePath();
-	table.clear();
+    auto& playerTable = playerToFilePath();
+	playerTable.clear();
+	auto& enemyTable = enemyToFilePath();
+	enemyTable.clear();
 }
 
 
+std::vector < FileMap::Enemy > FileMap::GetRandomEnemyParty(FileMap::Enemy enemy) {
+	std::vector<FileMap::Enemy> enemyParty;
+   const int maxUniqueEnemies = static_cast<int>(FileMap::ENEMY_MAX);
+	int enemyCount = RandomGen::getRandomInt(1, std::min(MAX_ENEMY_PARTY, maxUniqueEnemies));
+	
+	enemyParty.push_back(enemy); // ç≈èâÇÃìGÇí«â¡
+	enemyCount--; 
+	
+   for (size_t i = 0; i < static_cast<size_t>(enemyCount); ++i) {
+		FileMap::Enemy enemyType = static_cast<FileMap::Enemy>(RandomGen::getRandomInt(static_cast<int>(FileMap::ENEMY), static_cast<int>(FileMap::ENEMY_MAX - 1)));
+        if (std::find(enemyParty.begin(), enemyParty.end(), enemyType) != enemyParty.end()) {
+			--i;
+			continue;
+		}
+		enemyParty.push_back(enemyType);
+	}
+	return enemyParty;
+}
 
-
-
+std::vector < FileMap::Player > FileMap::GetRandomPlayerParty(FileMap::Player player) {
+	std::vector<FileMap::Player> playerParty;
+	const int maxUniquePlayers = static_cast<int>(FileMap::PLAYER_MAX);
+	int playerCount = RandomGen::getRandomInt(1, std::min(MAX_PLAYER_PARTY, maxUniquePlayers));
+	
+	playerParty.push_back(player); // ç≈èâÇÃÉvÉåÉCÉÑÅ[Çí«â¡
+	playerCount--; 
+	
+  for (size_t i = 0; i < static_cast<size_t>(playerCount); ++i) {
+		FileMap::Player playerType = static_cast<FileMap::Player>(RandomGen::getRandomInt(static_cast<int>(FileMap::PLAYER), static_cast<int>(FileMap::PLAYER_MAX - 1)));
+		if (std::find(playerParty.begin(), playerParty.end(), playerType) != playerParty.end()) {
+			--i;
+			continue;
+		}
+		playerParty.push_back(playerType);
+	}
+	return playerParty;
+}

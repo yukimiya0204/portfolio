@@ -41,12 +41,10 @@ HRESULT BaseTex::result = S_OK;
 
 BaseTex::BaseTex(const std::wstring& texPath) : _texPath(texPath)
 {
-	Init();
 }
 
 BaseTex::BaseTex(const std::string& texPath) : _texPath(StringToWideString(texPath))
 {
-	Init();
 }
 
 BaseTex::~BaseTex()

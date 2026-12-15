@@ -7,16 +7,17 @@
 MenuScene::MenuScene()
 	: Scene()
 {
-	Init();
 }
 
 MenuScene::~MenuScene() {};
 
 void MenuScene::Init() {
    _menu = std::make_unique<Menu>();
+	_menu->Init();
 
 }
 void MenuScene::Update() {
+    if (!_menu) return;
 	_menu->Update();
 }
 void MenuScene::Draw() {
@@ -34,14 +35,21 @@ void MenuScene::Draw() {
 
 	g_app->GetCmdList()->IASetPrimitiveTopology(D3D_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 	//•`‰æ
+  if (!_menu) {
+		g_app->runEnd();
+		return;
+	}
 	_menu->Draw();
 
 	//ŽŸ‚Ì•`‰æ€”õ
 	g_app->runEnd();
 }
-void MenuScene::Terminate() {}
+void MenuScene::Terminate() {
+	_menu.reset();
+}
 
 
 void MenuScene::SetMousePos(XMFLOAT2 mousePos) {
+   if (!_menu) return;
 	_menu->SetMousePos(mousePos);
 }

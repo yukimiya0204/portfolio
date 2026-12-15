@@ -1,0 +1,64 @@
+{
+
+  "PLAYER": {
+    "Hp": 100.0,
+    "EP": 100.0,
+    "Atk": 50.0,
+    "Def": 50.0,
+    "Spd": 54.0,
+
+    "StandFile": "Player_Combative.fbx",
+    "EmoteFile": "Player_Emote.fbx",
+    "SkillName": "Player_Punch",
+    "MagicName": "Player_Magic",
+
+    "AvatorUIFileName": "blade.png"
+  },
+  "PLAYER1": {
+    "Hp": 100.0,
+    "EP": 100.0,
+    "Atk": 50.0,
+    "Def": 50.0,
+    "Spd": 55.0,
+    "StandFile": "Player1_Combative.fbx",
+    "EmoteFile": "Player1_Emote.fbx",
+    "SkillName": "Player1_Punch",
+    "MagicName": "Player1_Magic",
+
+    "AvatorUIFileName": "blade.png"
+  },
+
+  "ENEMY": {
+    "Hp": 100.0,
+    "EP": 100.0,
+    "Atk": 50.0,
+    "Def": 50.0,
+    "Spd": 53.0,
+
+    "StandFile": "Enemy_Combative.fbx",
+    "SkillName": "Enemy_Skill"
+  },
+
+  "ENEMY1": {
+    "Hp": 100.0,
+    "EP": 100.0,
+    "Atk": 50.0,
+    "Def": 50.0,
+    "Spd": 52.0,
+
+    "StandFile": "Enemy1_Combative.fbx",
+    "SkillName": "Enemy1_Skill"
+  },
+
+  "ENEMY2": {
+    "Hp": 100.0,
+    "EP": 100.0,
+    "Atk": 50.0,
+    "Def": 50.0,
+    "Spd": 51.0,
+
+    "StandFile": "Enemy2_Combative.fbx",
+    "SkillName": "Enemy2_Skill"
+  }
+
+}

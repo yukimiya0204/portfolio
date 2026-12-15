@@ -29,10 +29,12 @@ private:
 
 public:
 	DescriptorHeap(UINT initDescriptors = 0);
+	~DescriptorHeap();
 	void Init();
 	ID3D12DescriptorHeap* GetDescriptorHeap() { return _descriptorHeap.Get(); }
 	std::vector<DescriptorHandle*>& GetDescriptorHandles() { return _descriptorHandles; }
 	DescriptorHandle* Register(BaseTex* texture);
 	DescriptorHandle* Register(ColorTex* texture);
+	DescriptorHandle* Allocate();
 };
 

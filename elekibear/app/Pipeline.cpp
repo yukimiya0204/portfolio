@@ -10,7 +10,6 @@ HRESULT Pipeline::result = S_OK;
 
 Pipeline::Pipeline()
 {
-	Init();
 }
 
 Pipeline::~Pipeline() {
@@ -48,6 +47,15 @@ void Pipeline::Init() {
 		_basicVSFile, _basicPSFile,
 		entryPointVS, entryPointPS,
 		_uiVSBlob, _uiPSBlob);
+	if (FAILED(result)) assert(0);
+
+ entryPointVS = "Color2DVS";
+	entryPointPS = "Color2DPS";
+
+	result = SetShader(
+		_basicVSFile, _basicPSFile,
+		entryPointVS, entryPointPS,
+        _color2DVSBlob, _color2DPSBlob);
 	if (FAILED(result)) assert(0);
 
 	result = CreateRootSignature();
@@ -108,6 +116,10 @@ void Pipeline::CreateInputLayout() {
 	_modelIL[4] = { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
 	_modelIL[5] = { "BONE_INDICES", 0, DXGI_FORMAT_R32G32B32A32_UINT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
 	_modelIL[6] = { "BONE_WEIGHTS", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
+
+ _color2DIL[0] = { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
+	_color2DIL[1] = { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
+	_color2DIL[2] = { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
 }	
 
 
@@ -200,7 +212,9 @@ void Pipeline::CreatePipelineState() {
 		||
 		!_modelVSBlob || !_modelPSBlob
 		||
-		!_uiVSBlob || !_uiPSBlob) return;
+       !_uiVSBlob || !_uiPSBlob
+		||
+     !_color2DVSBlob || !_color2DPSBlob) return;
 
 	D3D12_GRAPHICS_PIPELINE_STATE_DESC gpipeline = CreatePipelineDesc();
 	result = g_app->GetDevice()->CreateGraphicsPipelineState(&gpipeline, IID_PPV_ARGS(&_normalPSO));
@@ -210,12 +224,14 @@ void Pipeline::CreatePipelineState() {
 	}
 
 	gpipeline.DepthStencilState.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
+	gpipeline.DepthStencilState.DepthEnable = false;
 	result = g_app->GetDevice()->CreateGraphicsPipelineState(&gpipeline, IID_PPV_ARGS(&_focusPSO));
 	if (FAILED(result)) {
 		OutputDebugStringA("Failed to create focus graphics pipeline state.\n");
 	}
 
 	gpipeline.DepthStencilState.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ALL;
+	gpipeline.DepthStencilState.DepthEnable = true;
 	gpipeline.VS = CD3DX12_SHADER_BYTECODE(_uiVSBlob.Get());
 	gpipeline.PS = CD3DX12_SHADER_BYTECODE(_uiPSBlob.Get());
 	result = g_app->GetDevice()->CreateGraphicsPipelineState(&gpipeline, IID_PPV_ARGS(&_uiPSO));
@@ -230,6 +246,16 @@ void Pipeline::CreatePipelineState() {
 	result = g_app->GetDevice()->CreateGraphicsPipelineState(&gpipeline, IID_PPV_ARGS(&_modelPSO));
 	if(FAILED(result)) {
 		OutputDebugStringA("Failed to create model graphics pipeline state.\n");
+	}
+
+	gpipeline.DepthStencilState.DepthEnable = false;
+	gpipeline.DepthStencilState.DepthWriteMask = D3D12_DEPTH_WRITE_MASK_ZERO;
+   gpipeline.VS = CD3DX12_SHADER_BYTECODE(_color2DVSBlob.Get());
+	gpipeline.PS = CD3DX12_SHADER_BYTECODE(_color2DPSBlob.Get());
+	gpipeline.InputLayout = { _color2DIL, static_cast<UINT>(std::size(_color2DIL)) };
+	result = g_app->GetDevice()->CreateGraphicsPipelineState(&gpipeline, IID_PPV_ARGS(&_color2DPSO));
+	if (FAILED(result)) {
+      OutputDebugStringA("Failed to create Color2D graphics pipeline state.\n");
 	}
 
 	

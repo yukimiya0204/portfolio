@@ -6,6 +6,7 @@
 #include "DescriptorHeap.h"
 #include "common/ResourceTable.h"
 #include "common/TransformString.h"
+#include "CollisionManager.h"
 
 #include "Application.h"
 
@@ -13,7 +14,6 @@ HRESULT Floor::result = S_OK;
 
 Floor::Floor() : Actor()
 {
-	Init();
 }
 
 Floor::~Floor() {
@@ -25,6 +25,7 @@ void Floor::Init() {
 	CreateWorldView();
 
     _texture = std::make_unique<BaseTex>(TransformString::Utf8ToWide(PathMap::GetPath("galvanized-steel01.jpg")));
+   _texture->Init();
 	DescriptorHeapInit();
 }
 
@@ -60,8 +61,8 @@ void Floor::CreateVertexView()  {
 
 	_vertexBuffer = std::make_unique<VertexBuffer>(sizeof(floorVertices), sizeof(BaseVertex), floorVertices);
 	
-	_boundingBox.Center = XMFLOAT3(0.0f, -500.0f, 500.0f); //è∞ÇÃâ∫
-	_boundingBox.Extents = XMFLOAT3(1000.0f, 1000.0f, 1500.0f);
+	_boundingBox.Center = XMFLOAT3(0.0f, -500.0f, 500.0f); 
+	_boundingBox.Extents = XMFLOAT3(1000.0f, 500.0f, 1500.0f);
 }
 
 void Floor::CreateIndexView()  {
@@ -79,5 +80,6 @@ void Floor::CreateWorldView()  {
 
 void Floor::DescriptorHeapInit() {
 	_descriptorHeap = std::make_unique<DescriptorHeap>(_descriptorHeapNum);
+    _descriptorHeap->Init();
 	auto handle = _descriptorHeap->Register(_texture.get());
 }

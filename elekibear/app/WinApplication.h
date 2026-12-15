@@ -13,12 +13,9 @@ class Pipeline;
 class Actor;
 
 class Scene;
-class MenuScene;
-class SettingsScene;
-class LoadingScene;
-class GameStartScene;
-class BattleScene;
-class GameEndScene;
+class SceneManager;
+
+class CollisionManager;
 
 class WinApplication
 {
@@ -28,15 +25,12 @@ private:
 	RECT winRect;
 	
 	Application* _app;
-	std::unique_ptr<MenuScene> _menuScene;
-	std::unique_ptr<SettingsScene> _settingsScene;
-	std::unique_ptr<LoadingScene> _loadingScene;
-	std::unique_ptr<GameStartScene> _gameStartScene;
-	std::unique_ptr<BattleScene> _battleScene;
-	std::unique_ptr<GameEndScene> _gameEndScene;
+	SceneManager* _sceneManager;
+	CollisionManager* _collisionManager;
+
 
 	//ウィンドウサイズ・名前
-   Screen _screen{ 1280, 720 };
+	Screen _screen{ 1280, 720 };
 
 	std::wstring _windowTitle = L"Game";
 
@@ -47,7 +41,7 @@ private:
 
 	
 	WinApplication();
- ~WinApplication(); 
+	~WinApplication(); 
 	WinApplication(const WinApplication&) = delete;
 	void operator=(const WinApplication&) = delete;
 public:
@@ -61,18 +55,5 @@ public:
     unsigned int GetWindowWidth() const { return _screen.width; }
 	unsigned int GetWindowHeight() const { return _screen.height; }
 
-
-	MenuScene& GetMenuScene() { return *_menuScene; }
-	SettingsScene& GetSettingsScene() { return *_settingsScene; }
-	LoadingScene& GetLoadingScene() { return *_loadingScene; }
-	GameStartScene& GetGameStartScene() { return *_gameStartScene; }
-	BattleScene& GetBattleScene() { return *_battleScene; }
-	GameEndScene& GetGameEndScene() { return *_gameEndScene; }
-
-	BOOL _isMenuSceneActive = TRUE;
-	BOOL _isSettingsSceneActive = FALSE;
-	BOOL _isLoadingSceneActive = FALSE;
-	BOOL _isGameStartSceneActive = FALSE;
-	BOOL _isBattleSceneActive = FALSE;
-	BOOL _isGameEndSceneActive = FALSE;
+	SceneManager* GetSceneManager() { return _sceneManager; }
 };

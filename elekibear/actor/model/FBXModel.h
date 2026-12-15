@@ -9,6 +9,7 @@
 #include <vector>
 #include <string>
 #include <directXmath.h>
+#include <DirectXCollision.h>
 #include <d3dx12.h>
 #include <wrl.h>
 
@@ -46,6 +47,7 @@ protected:
 	ModelData _modelData;
 	Clip _clipStand;
 	std::unique_ptr<Animator> _animator;
+	BoundingBox _boundingBox;
 
 
 	//Actorクラスの仮想関数のオーバーライド
@@ -53,14 +55,16 @@ protected:
 	HRESULT CreateIndexView();
 	void CreateWorldView();
 	void DescriptorHeapInit();
+	void CreateBoundingBox();
 
 	float WrapAngle(float angle);
 
 public: 
 	FBXModel();
 	~FBXModel();
-	virtual void Init(FileMap::Character character);
+    virtual void Init(FileMap::Enemy character);
 	virtual void Update(float cameraYaw);
 	virtual void Draw();
 	const XMFLOAT3& GetPosition() const { return _position; }
+	const BoundingBox& GetBoundingBox() const { return _boundingBox; }
 };

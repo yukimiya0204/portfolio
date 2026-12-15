@@ -21,7 +21,7 @@ private:
 
 
 public:
- ColorTex(const uint32_t colorCode); // 単色テクスチャの作成
+	ColorTex(const uint32_t colorCode); // 単色テクスチャの作成
 	~ColorTex();
 
 	void Init() override;

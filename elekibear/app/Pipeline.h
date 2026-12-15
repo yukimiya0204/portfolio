@@ -17,7 +17,8 @@ private:
 	//パイプラインオブジェクト
 	ComPtr <ID3D12PipelineState> _normalPSO; //パイプラインステートオブジェクト
 	ComPtr<ID3D12PipelineState> _modelPSO;
-	ComPtr<ID3D12PipelineState> _focusPSO;
+  ComPtr<ID3D12PipelineState> _focusPSO;
+	ComPtr<ID3D12PipelineState> _color2DPSO;
 	//多分消す
 	ComPtr <ID3D12PipelineState> _uiPSO;
 	
@@ -42,10 +43,15 @@ private:
 	ComPtr<ID3DBlob> _uiVSBlob = nullptr;
 	ComPtr<ID3DBlob> _uiPSBlob = nullptr;
 
+    //color2DPSO
+	ComPtr<ID3DBlob> _color2DVSBlob = nullptr;
+	ComPtr<ID3DBlob> _color2DPSBlob = nullptr;
+
 
 	//入力レイアウト
 	D3D12_INPUT_ELEMENT_DESC _normalIL[2];
 	D3D12_INPUT_ELEMENT_DESC _modelIL[7];
+ D3D12_INPUT_ELEMENT_DESC _color2DIL[3];
 	
 	
 
@@ -67,6 +73,7 @@ public:
 	ComPtr<ID3D12PipelineState> GetModelPSO() const { return _modelPSO; }
 	ComPtr<ID3D12PipelineState> GetUiPSO() const { return _uiPSO; }
 	ComPtr<ID3D12PipelineState> GetFocusPSO() const { return _focusPSO; }
+   ComPtr<ID3D12PipelineState> GetColor2DPSO() const { return _color2DPSO; }
 
 	ComPtr<ID3D12RootSignature> GetRootSignature() { return _rootSignature; }
 

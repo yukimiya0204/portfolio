@@ -1,10 +1,10 @@
 #include "Application.h"
 #include "Camera.h"
-#include "Cylinder.h"
-#include "Cube.h"
 #include "Floor.h"
+#include "Enemy.h"
 
 #include "Pipeline.h"
+
 
 Application* g_app = nullptr;
 
@@ -43,9 +43,11 @@ bool Application::Init()
 	SetViewport(); //ビューポートの設定
 	SetScissorRect(); //シザー矩形の設定
 
-	CreateFence(); //フェンスの作成
+    CreateFence(); //フェンスの作成
 
-  _pipeline = std::make_unique<Pipeline>();
+	_pipeline = std::make_unique<Pipeline>();
+	_pipeline->Init();
+
 	return true;
 }
 
@@ -133,25 +135,22 @@ void Application::runEnd()
 
 bool Application::ResizeBackBuffer()
 {
-	const UINT64 fenceValue = ++_fenceValue;
-	if(FAILED(_cmdQueue->Signal(_fence.Get(), fenceValue)))
-	{
-		return false;
-	}
-	if (_fence->GetCompletedValue() < _fenceValue)
-	{
-		HANDLE event = CreateEvent(nullptr, FALSE, FALSE, nullptr);
-		if (!event) return false;
+	RECT rect{};
+	GetClientRect(_hwnd, &rect);
+	const UINT width = static_cast<UINT>(rect.right - rect.left);
+	const UINT height = static_cast<UINT>(rect.bottom - rect.top);
+	if (width == 0 || height == 0) return false;
+	if (width == _screen.width && height == _screen.height) return true;
 
-		const HRESULT hr = _fence->SetEventOnCompletion(fenceValue, event);
-		const DWORD waitResult = SUCCEEDED(hr) ? WaitForSingleObject(event, INFINITE) : 0;
+	WaitGpu();
 
-		CloseHandle(event);
-	}
 	for(auto& target : _renderTargets)
 	{
 		target.Reset();
 	}
+
+	_dsvBuffer.Reset();
+
 	if (FAILED(_swapChain->ResizeBuffers(0, 0, 0, DXGI_FORMAT_R8G8B8A8_UNORM, DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH))) return false;
 
 	DXGI_SWAP_CHAIN_DESC1 desc{};	
@@ -164,7 +163,23 @@ bool Application::ResizeBackBuffer()
 	SetViewport();
 	SetScissorRect();
 
+	isScreenResized = true;
+
 	return true;
+}
+
+void Application::WaitGpu()
+{
+	_cmdQueue->Signal(_fence.Get(), ++_fenceValue);
+	if (_fence->GetCompletedValue() < _fenceValue)
+	{
+		HANDLE event = CreateEvent(nullptr, FALSE, FALSE, nullptr);
+		if (!event) return;
+
+		_fence->SetEventOnCompletion(_fenceValue, event);
+		WaitForSingleObject(event, INFINITE);
+		CloseHandle(event);
+	}
 }
 
 
@@ -314,7 +329,7 @@ void Application::CreateDSV() {
 	D3D12_RESOURCE_DESC resDesc{};
 	resDesc.Dimension = D3D12_RESOURCE_DIMENSION_TEXTURE2D;
 	resDesc.Format = DXGI_FORMAT_D32_FLOAT;
-   resDesc.Width = _screen.width;
+	resDesc.Width = _screen.width;
 	resDesc.Height = _screen.height;
 	resDesc.DepthOrArraySize = 1;
 	resDesc.MipLevels = 1;
@@ -387,6 +402,14 @@ void Application::SetViewport() {
 void Application::SetScissorRect() {
 	_scissorRect.left = 0;
 	_scissorRect.top = 0;
-  _scissorRect.right = _scissorRect.left + _screen.width;
+	_scissorRect.right = _scissorRect.left + _screen.width;
 	_scissorRect.bottom = _scissorRect.top + _screen.height;
 }
+
+void Application::SetEnemy(Enemy* enemy) {
+	_enemies.push_back(enemy); 
+	enemy->SetIndex(static_cast<int>(_enemies.size() - 1)); 
+}
+
+
+

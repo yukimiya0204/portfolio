@@ -4,9 +4,8 @@
     <ClCompile Include="actor\model\Animator.cpp" />
     <ClCompile Include="actor\model\FBXModel.cpp" />
     <ClCompile Include="actor\object\Actor.cpp" />
-    <ClCompile Include="actor\object\Botton.cpp" />
-    <ClCompile Include="actor\object\Camera.cpp" />
-    <ClCompile Include="actor\object\Cube.cpp" />
+    <ClCompile Include="actor\ui\Botton.cpp" />
+    <ClCompile Include="actor\camera\Camera.cpp" />
     <ClCompile Include="actor\object\Floor.cpp" />
     <ClCompile Include="common\buffer\ConstantBuffer.cpp" />
     <ClCompile Include="common\buffer\IndexBuffer.cpp" />
@@ -26,17 +25,35 @@
     <ClCompile Include="common\TrasformString.cpp" />
     <ClCompile Include="actor\model\Player.cpp" />
     <ClCompile Include="actor\model\Enemy.cpp" />
-    <ClCompile Include="actor\model\Focus.cpp" />
-    <ClCompile Include="actor\object\Cylinder.cpp" />
+    <ClCompile Include="actor\camera\Focus.cpp" />
+    <ClCompile Include="actor\camera\BattleCamera.cpp" />
+    <ClCompile Include="actor\model\BattlePlayer.cpp" />
+    <ClCompile Include="scene\SceneManager.cpp" />
+    <ClCompile Include="actor\model\BattleEnemy.cpp" />
+    <ClCompile Include="actor\camera\BattleFocus.cpp" />
+    <ClCompile Include="actor\ui\uis\UI.cpp" />
+    <ClCompile Include="actor\ui\uis\BackGroundUI.cpp" />
+    <ClCompile Include="actor\ui\uis\AvatorUI.cpp" />
+    <ClCompile Include="actor\ui\uis\PlayerStatusUI.cpp" />
+    <ClCompile Include="actor\ui\uis\BarUI.cpp" />
+    <ClCompile Include="actor\ui\uis\EnemyStatusUI.cpp" />
+    <ClCompile Include="actor\ui\uis\EnemyBarUI.cpp" />
+    <ClCompile Include="common\Skill.cpp" />
+    <ClCompile Include="common\loader\CharacterLoader.cpp" />
+    <ClCompile Include="common\loader\JsonLoader.cpp" />
+    <ClCompile Include="common\Magic.cpp" />
+    <ClCompile Include="app\TurnManager.cpp" />
+    <ClCompile Include="actor\object\CollisionManager.cpp" />
+    <ClCompile Include="actor\ui\uis\OperationUI.cpp" />
+    <ClCompile Include="actor\ui\uis\OperatorUI.cpp" />
+    <ClCompile Include="scene\gameEnd\GameEnd.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="actor\model\Animator.h" />
     <ClInclude Include="actor\model\FBXModel.h" />
     <ClInclude Include="actor\object\Actor.h" />
-    <ClInclude Include="actor\object\Botton.h" />
-    <ClInclude Include="actor\object\Camera.h" />
-    <ClInclude Include="actor\object\Cube.h" />
-    <ClInclude Include="actor\object\Cylinder.h" />
+    <ClInclude Include="actor\ui\Botton.h" />
+    <ClInclude Include="actor\camera\Camera.h" />
     <ClInclude Include="actor\object\Floor.h" />
     <ClInclude Include="common\buffer\ConstantBuffer.h" />
     <ClInclude Include="common\buffer\IndexBuffer.h" />
@@ -56,7 +73,30 @@
     <ClInclude Include="common\TransformString.h" />
     <ClInclude Include="actor\model\Player.h" />
     <ClInclude Include="actor\model\Enemy.h" />
-    <ClInclude Include="actor\model\Focus.h" />
+    <ClInclude Include="actor\camera\Focus.h" />
+    <ClInclude Include="actor\camera\BattleCamera.h" />
+    <ClInclude Include="actor\model\BattlePlayer.h" />
+    <ClInclude Include="scene\SceneManager.h" />
+    <ClInclude Include="actor\model\BattleEnemy.h" />
+    <ClInclude Include="actor\camera\BattleFocus.h" />
+    <ClInclude Include="actor\ui\uis\UI.h" />
+    <ClInclude Include="actor\ui\uis\BackGroundUI.h" />
+    <ClInclude Include="actor\ui\uis\AvatorUI.h" />
+    <ClInclude Include="actor\ui\uis\PlayerStatusUI.h" />
+    <ClInclude Include="actor\ui\uis\BarUI.h" />
+    <ClInclude Include="actor\ui\uis\EnemyStatusUI.h" />
+    <ClInclude Include="actor\ui\uis\EnemyBarUI.h" />
+    <ClInclude Include="common\Skill.h" />
+    <ClInclude Include="common\loader\json.hpp" />
+    <ClInclude Include="common\loader\CharacterLoader.h" />
+    <ClInclude Include="common\loader\JsonLoader.h" />
+    <ClInclude Include="common\Magic.h" />
+    <ClInclude Include="app\TurnManager.h" />
+    <ClInclude Include="actor\object\CollisionManager.h" />
+    <ClInclude Include="actor\ui\uis\OperationUI.h" />
+    <ClInclude Include="actor\ui\uis\OperatorUI.h" />
+    <ClInclude Include="common\Timer.h" />
+    <ClInclude Include="scene\gameEnd\GameEnd.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="assets\imgs\button_exit.png" />
@@ -67,6 +107,10 @@
     <Image Include="assets\imgs\textest.png" />
     <Image Include="assets\textures\galvanized-steel01.jpg" />
     <Image Include="assets\imgs\focus.png" />
+    <Image Include="assets\imgs\blade.png" />
+    <Image Include="assets\imgs\botton_exit.png" />
+    <Image Include="assets\imgs\botton_settings.png" />
+    <Image Include="assets\imgs\botton_start.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\img\textest.png" />
@@ -87,8 +131,9 @@
     <None Include="assets\model\pose\swing2.vmd" />
     <None Include="assets\model\animations\Punch.fbx" />
     <None Include="assets\model\3DModels\enemy.fbx" />
-  </ItemGroup>
-  <ItemGroup>
+    <None Include="common\loader\data\status.json" />
+    <None Include="common\loader\data\magics.json" />
+    <None Include="common\loader\data\skills.json" />
   </ItemGroup>
   <ItemGroup>
   </ItemGroup>
@@ -156,6 +201,5 @@
     <None Include="shader\Common.hlsli">
       <Filter>shader</Filter>
     </None>
-    <None Include="関数 意味 このプログラムでの使い方.txt" />
   </ItemGroup>
 </Project>

@@ -11,6 +11,7 @@
 #include "Focus.h"
 #include "Enemy.h"
 #include "common/ResourceTable.h"
+#include "CollisionManager.h"
 
 #include <algorithm>
 #include <array>
@@ -19,51 +20,31 @@
 
 namespace fs = std::filesystem;
 
-
-
 HRESULT Player::result = S_OK;
 
 
 
-Player::Player(FileMap::Character character) {
-	Init(character);
+Player::Player(FileMap::Player character, PlayerCpuData cpuData) : _characterId(character) {
 }
 
 Player::~Player() {
 }
 
-void Player::Init(FileMap::Character character) {
-	AssimpLoader loader;
 
+void Player::Init(FileMap::Player character, PlayerCpuData cpuData) {
 	_position = XMFLOAT3(0.0f, 0.0f, 0.0f);
-	float _modelYawOffset = XM_PI; // モデルの初期向きのオフセット
+	_previousPos = _position;
 
-	std::string modelFile = FileMap::GetFileName(character);
-	const std::string modelPath = PathMap::GetPath(modelFile);
-
-	loader.LoadModelData(modelPath, _modelData);
-	const std::string animationPath = PathMap::GetPath("Walk.fbx");
-	loader.LoadClipData(animationPath, _clipWalk, _modelData.skeleton);
-
-	const std::string animationPath1 = PathMap::GetPath("Run.fbx");
-	loader.LoadClipData(animationPath1, _clipRun, _modelData.skeleton);
-
-	const std::string animationPath2 = PathMap::GetPath("Stand.fbx");
-	loader.LoadClipData(animationPath2, _clipStand, _modelData.skeleton);
-	
-	const std::string animationPath3 = PathMap::GetPath("Punch.fbx");
-	loader.LoadClipData(animationPath3, _clipPunch, _modelData.skeleton);
+	_modelData = cpuData.modelData;
+	_clipWalk = cpuData.walk;
+	_clipRun = cpuData.run;
+	_clipStand = cpuData.stand;
+	_clipPunch = cpuData.punch;
 
 	_animator = std::make_unique<Animator>();
-
 	_animator->Init(&_modelData.skeleton);
+	Init_BonePallete();
 
-	std::array<XMMATRIX, MAX_BONES> bonePalette{};
-	for (auto& m : bonePalette) {
-		m = XMMatrixIdentity();
-	}
-	_bonePaletteBuffer = std::make_unique<ConstantBuffer>(sizeof(XMMATRIX) * bonePalette.size(), bonePalette.data());
-	
 	result = CreateVertexView();
 	if (FAILED(result)) {
 		assert(0);
@@ -75,35 +56,125 @@ void Player::Init(FileMap::Character character) {
 	}
 	CreateWorldView();
 	DescriptorHeapInit();
+	CreateBoundingBox();
+	g_collisionManager->SetBoundingBox(&_boundingBox);
 }
 
 
 void Player::Update(float cameraYaw) {
 	float speed = 100.0f; //後でパラメータ化
+	_previousPos = _position;
 
-	bool isRunning = false;
-	bool isPunching = false;
-
-	const auto now = std::chrono::steady_clock::now();
-	const float deltaTime = std::clamp(std::chrono::duration<float>(now - _previousUpdate).count(), 0.0f, 1.0f);
-	_previousUpdate = now;
-
-	const XMVECTOR forward = XMVectorSet(std::sin(cameraYaw), 0.0f, std::cos(cameraYaw), 0.0f);
-	const XMVECTOR right = XMVectorSet(std::cos(cameraYaw), 0.0f, -std::sin(cameraYaw), 0.0f);
+	Update_InitFlag();
+	const float deltaTime = Update_DeltatimeCalc();
+	Update_CameraVec(cameraYaw);
 
 	XMVECTOR move = XMVectorZero();
 
-	if (GetAsyncKeyState('W') & 0x8000) { move = XMVectorAdd(move, forward); }
-	if (GetAsyncKeyState('S') & 0x8000) { move = XMVectorSubtract(move, forward); }
-	if (GetAsyncKeyState('D') & 0x8000) { move = XMVectorAdd(move, right); }
-	if (GetAsyncKeyState('A') & 0x8000) { move = XMVectorSubtract(move, right); }
+	if (GetAsyncKeyState('W') & 0x8000) { move = XMVectorAdd(move, _forward); }
+	if (GetAsyncKeyState('S') & 0x8000) { move = XMVectorSubtract(move, _forward); }
+	if (GetAsyncKeyState('D') & 0x8000) { move = XMVectorAdd(move, _right); }
+	if (GetAsyncKeyState('A') & 0x8000) { move = XMVectorSubtract(move, _right); }
 	if (GetAsyncKeyState(VK_SHIFT) & 0x8000) { isRunning = true; }
-	if (GetAsyncKeyState(VK_SPACE) & 0x8000) { isPunching = true; }
+	const bool isSpaceDown = GetAsyncKeyState(VK_SPACE) & 0x8000;
 
-	bool isMoving = XMVectorGetX(XMVector3LengthSq(move)) > 0.0f;
+	
+	if (isSpaceDown && !wasSpaceDown && !isPunching)
+	{
+		isPunching = true;
+		isAttackFinished = false;
+		_animator->Reset();
+	}
+
+	wasSpaceDown = isSpaceDown;
+
+	isMoving = XMVectorGetX(XMVector3LengthSq(move)) > 0.0f && !isPunching;
 
 	if (isRunning) speed *= 4.0f;
-	//移動
+	Update_Position(move, speed, deltaTime);
+
+	if(isPunching)
+	{
+		Update_PunchAnim(deltaTime);
+	}
+	else if(isMoving && isRunning)
+	{
+		Update_RunAnim(deltaTime);
+	}
+	else if (isMoving)
+	{
+		Update_WalkAnim(deltaTime);
+	}
+	else
+	{
+		Update_StandAnim(deltaTime);
+	}
+
+	Update_Gravity(deltaTime);
+
+	XMFLOAT3 _nextPos = _position;
+	float centerY = _nextPos.y + _boundingBox.Center.y; 
+
+	_boundingBox.Center = XMFLOAT3(_nextPos.x, centerY, _previousPos.z);
+	if (g_collisionManager->CheckCollision(&_boundingBox)) _position.x = _previousPos.x;
+	
+	_boundingBox.Center = XMFLOAT3(_position.x, centerY, _nextPos.z);
+	if (g_collisionManager->CheckCollision(&_boundingBox)) _position.z = _previousPos.z;
+	_boundingBox.Center = XMFLOAT3(_position.x, centerY, _position.z);
+
+	*_worldBuffer->GetPtr<XMMATRIX>() = 
+		XMMatrixRotationY(_yaw + _modelYawOffset) * 
+		XMMatrixTranslation(_position.x, _position.y, _position.z);
+
+	
+}
+
+void Player::Draw() {
+	g_app->GetCmdList()->SetPipelineState(g_app->GetPipeline()->GetModelPSO().Get());
+	//座標変換の設定
+	g_app->GetCmdList()->SetGraphicsRootConstantBufferView(1, _worldBuffer->GetGPUAddress());
+	//ボーン行列の設定
+	g_app->GetCmdList()->SetGraphicsRootConstantBufferView(3, _bonePaletteBuffer->GetGPUAddress());
+	Draw_Model();
+	g_app->GetCmdList()->SetPipelineState(g_app->GetPipeline()->GetNormalPSO().Get());
+}
+
+void Player::Init_LoadModel(AssimpLoader& loader, FileMap::Player& character) {
+	float _modelYawOffset = XM_PI; // モデルの初期向きのオフセット
+
+	std::string modelFile = FileMap::GetFileName(character);
+	const std::string modelPath = PathMap::GetPath(modelFile);
+
+	loader.LoadModelData(modelPath, _modelData);
+}
+
+
+void Player::Init_BonePallete() {
+	std::array<XMMATRIX, MAX_BONES> bonePalette{};
+	for (auto& m : bonePalette) {
+		m = XMMatrixIdentity();
+	}
+	_bonePaletteBuffer = std::make_unique<ConstantBuffer>(sizeof(XMMATRIX) * bonePalette.size(), bonePalette.data());
+}
+
+void Player::Update_InitFlag() {
+	isMoving = false;
+	isRunning = false;
+}
+
+float Player::Update_DeltatimeCalc() {
+	const auto now = std::chrono::steady_clock::now();
+	const float deltaTime = std::clamp(std::chrono::duration<float>(now - _previousUpdate).count(), 0.0f, 0.05f);
+	_previousUpdate = now;
+	return deltaTime;
+}
+
+void Player::Update_CameraVec(float cameraYaw) {
+	_forward = XMVectorSet(std::sin(cameraYaw), 0.0f, std::cos(cameraYaw), 0.0f);
+	_right = XMVectorSet(std::cos(cameraYaw), 0.0f, -std::sin(cameraYaw), 0.0f);
+}
+
+void Player::Update_Position(XMVECTOR move, float speed, float deltaTime) {
 	if (isMoving && !isPunching) {
 		const XMVECTOR dir = XMVector3Normalize(move);
 
@@ -115,61 +186,67 @@ void Player::Update(float cameraYaw) {
 		const float maxYawChange = 12.0f * deltaTime;
 		_yaw = WrapAngle(_yaw + std::clamp(yawDiff, -maxYawChange, maxYawChange));
 	}
+}
 
-	if(isPunching)
+void Player::Update_PunchAnim(float deltaTime) {
+	if (isTargeting)
 	{
-		if (isTargeting)
-		{
-			XMVECTOR playerPosVec = XMLoadFloat3(&_position);
-			XMVECTOR enemyPosVec = XMLoadFloat3(&_targetEnemy->GetPosition());
+		XMVECTOR playerPosVec = XMLoadFloat3(&_position);
+		XMVECTOR enemyPosVec = XMLoadFloat3(&_targetEnemy->GetPosition());
 
-			XMVECTOR targetDir = XMVector3Normalize(XMVectorSubtract(enemyPosVec, playerPosVec));
-			float offset = 75.0f; // 目標位置のオフセット距離
-			XMVECTOR newPos = XMVectorSubtract(enemyPosVec, XMVectorScale(targetDir, offset));
-			XMFLOAT3 out;
-			XMStoreFloat3(&out, newPos);
-			_position.x = out.x;
-			_position.z = out.z;
+		XMVECTOR targetDir = XMVector3Normalize(XMVectorSubtract(enemyPosVec, playerPosVec));
+		float offset = 75.0f; // 目標位置のオフセット距離
+		XMVECTOR newPos = XMVectorSubtract(enemyPosVec, XMVectorScale(targetDir, offset));
+		XMFLOAT3 out;
+		XMStoreFloat3(&out, newPos);
+		_position.x = out.x;
+		_position.z = out.z;
 
-			const float targetYaw = std::atan2(XMVectorGetX(targetDir), XMVectorGetZ(targetDir));
-			const float yawDiff = WrapAngle(targetYaw - _yaw);
-			_yaw = WrapAngle(_yaw + yawDiff);
-		}
-		
-
-		auto bonePalette = _animator->Update(deltaTime, _clipPunch);
-		std::memcpy(
-			_bonePaletteBuffer->GetPtr<XMMATRIX>(),
-			bonePalette.data(),
-			sizeof(XMMATRIX) * bonePalette.size());
+		const float targetYaw = std::atan2(XMVectorGetX(targetDir), XMVectorGetZ(targetDir));
+		const float yawDiff = WrapAngle(targetYaw - _yaw);
+		_yaw = WrapAngle(_yaw + yawDiff);
 	}
-	else if(isMoving && isRunning)
+	
+
+	auto bonePalette = _animator->Update(deltaTime, _clipPunch, false);
+	std::memcpy(
+		_bonePaletteBuffer->GetPtr<XMMATRIX>(),
+		bonePalette.data(),
+		sizeof(XMMATRIX) * bonePalette.size());
+
+	if (_animator->IsFinished(_clipPunch))
 	{
-		auto bonePalette = _animator->Update(deltaTime, _clipRun);
-		std::memcpy(
-			_bonePaletteBuffer->GetPtr<XMMATRIX>(),
-			bonePalette.data(),
-			sizeof(XMMATRIX) * bonePalette.size());
+		isPunching = false;
+		isAttackFinished = true;
+		_animator->Reset();
 	}
-	else if (isMoving)
-	{
-		auto bonePalette = _animator->Update(deltaTime, _clipWalk);
-		std::memcpy(
-			_bonePaletteBuffer->GetPtr<XMMATRIX>(),
-			bonePalette.data(),
-			sizeof(XMMATRIX) * bonePalette.size());
-	}
-	else
-	{
-		auto bonePalette = _animator->Update(deltaTime, _clipStand);
-		std::memcpy(
-			_bonePaletteBuffer->GetPtr<XMMATRIX>(),
-			bonePalette.data(),
-			sizeof(XMMATRIX) * bonePalette.size());
-	}
+}
 
+void Player::Update_RunAnim(float deltaTime) {
+	auto bonePalette = _animator->Update(deltaTime, _clipRun, true);
+	std::memcpy(
+		_bonePaletteBuffer->GetPtr<XMMATRIX>(),
+		bonePalette.data(),
+		sizeof(XMMATRIX) * bonePalette.size());
+}
 
+void Player::Update_WalkAnim(float deltaTime) {
+	auto bonePalette = _animator->Update(deltaTime, _clipWalk, true);
+	std::memcpy(
+		_bonePaletteBuffer->GetPtr<XMMATRIX>(),
+		bonePalette.data(),
+		sizeof(XMMATRIX) * bonePalette.size());
+}
 
+void Player::Update_StandAnim(float deltaTime) {
+	auto bonePalette = _animator->Update(deltaTime, _clipStand, true);
+	std::memcpy(
+		_bonePaletteBuffer->GetPtr<XMMATRIX>(),
+		bonePalette.data(),
+		sizeof(XMMATRIX) * bonePalette.size());
+}
+
+void Player::Update_Gravity(float deltaTime) {
 	constexpr float floorHalfSize = 2000.0f;
 	const bool aboveFloor = std::abs(_position.x) <= floorHalfSize && std::abs(_position.z) <= floorHalfSize;
 	_verticalSpeed -= 9.8f * deltaTime;
@@ -181,16 +258,9 @@ void Player::Update(float cameraYaw) {
 	else {
 		_position.y = nextY;
 	}
-
-	*_worldBuffer->GetPtr<XMMATRIX>() = XMMatrixRotationY(_yaw + _modelYawOffset) * XMMatrixTranslation(_position.x, _position.y, _position.z);
 }
 
-void Player::Draw() {
-	g_app->GetCmdList()->SetPipelineState(g_app->GetPipeline()->GetModelPSO().Get());
-	//座標変換の設定
-	g_app->GetCmdList()->SetGraphicsRootConstantBufferView(1, _worldBuffer->GetGPUAddress());
-	//ボーン行列の設定
-	g_app->GetCmdList()->SetGraphicsRootConstantBufferView(3, _bonePaletteBuffer->GetGPUAddress());
+void Player::Draw_Model() {
 	for (size_t i = 0; i < _modelData.meshes.size(); ++i) {
 		//頂点バッファビューの設定
 		g_app->GetCmdList()->IASetVertexBuffers(0, 1, &_vertexBuffers[i]->GetVertexBufferView());
@@ -204,28 +274,7 @@ void Player::Draw() {
 		//描画コマンド
 		g_app->GetCmdList()->DrawIndexedInstanced(_indexBuffers[i]->GetIndexCount(), 1, 0, 0, 0);
 	}
-	g_app->GetCmdList()->SetPipelineState(g_app->GetPipeline()->GetNormalPSO().Get());
 }
-
-//Init関数内
-void Init_LoadModel(AssimpLoader& loader, FileMap::Character& character); //38 ~ 44行の処理を格納する 
-void Init_LoadModelAnim(AssimpLoader& loader); // 45 ~ 55行の処理を格納する
-void Init_BonePallete();// 57 ~ 65行の処理を格納する
-
-//Update関数内
-
-void Update_InitFlag(); //84 ~ 85行目の処理を格納する
-float Update_DeltatimeCalc(); // 87 ~ 89行目の処理を格納する
-void Update_CameraVec(float cameraYaw); //91 ~ 92行目の処理を格納する
-void Update_Position(XMVECTOR move); // 103 ~ 117行目の処理を格納する
-void Update_PunchAnim(float deltaTime); //119 ~ 145行目の処理を格納する
-void Update_RunAnim(float deltaTime); // 146 ~153行目の処理を格納する
-void Update_WalkAnim(float deltaTime); // 154 ~ 161行目の処理を格納する 
-void Update_StandAnim(float deltaTime); // 162 ~ 169行目の処理を格納する
-void Update_Gravity(float deltaTime); // 173 ~ 183行目の処理を格納する
-
-//Draw関数内
-void Draw_Model(); // 194 ~ 206行目の処理を格納する
 
 
 

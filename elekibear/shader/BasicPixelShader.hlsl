@@ -21,3 +21,8 @@ float4 ModelPS(OutputModel input) : SV_TARGET
     return tex0.Sample(smp0, input.uv);
 }
 
+float4 Color2DPS(OutputColor2D input) : SV_TARGET
+{
+    return input.color;
+}
+

@@ -77,3 +77,21 @@ float4 boneWeights : BONE_WEIGHTS
     
     return output;
 }
+
+
+OutputColor2D Color2DVS(
+float4 pos : POSITION,
+float2 uv : TEXCOORD0,
+float4 color : COLOR
+)
+{
+    OutputColor2D output;
+    output.pos.x = (pos.x / screenW) * 2.0f - 1.0f;
+    output.pos.y = (pos.y / screenH) * (-2.0f) + 1.0f;
+    output.pos.z = pos.z;
+    output.pos.w = 1.0f;
+    output.uv = uv;
+    output.color = color;
+    return output;
+}
+

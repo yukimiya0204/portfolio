@@ -42,23 +42,24 @@ void Animator::Init(Skeleton* skeleton) {
 	}
 }
 
-std::array<XMMATRIX, MAX_BONES> Animator::Update(float deltaTime, const Clip& clip) {
+std::array<XMMATRIX, MAX_BONES> Animator::Update(float deltaTime, const Clip& clip, bool loop) {
 
 	const size_t nodeCount = _skeleton->nodes.size();
 
 	std::vector<TRS> pose = _bind; // 初期姿勢をコピー
 
 
-	// アニメーションの時間を更新
-	_time += deltaTime * static_cast<float>(clip.ticksPerSecond) / 4.0f;
-	if (clip.duration > 0.0f) {
-		_time = std::fmod(_time, static_cast<float>(clip.duration));
-	}
-
-	// ② play が true のときだけ、時間を進めて、動きを当てる
+	// play が true のときだけ、時間を進めて、動きを当てる
 	if (clip.duration > 0.0) {
-		_time += deltaTime * static_cast<float>(clip.ticksPerSecond);          // tick 単位
-		_time = std::fmod(_time, static_cast<float>(clip.duration));           // ループ
+		_time += deltaTime * static_cast<float>(clip.ticksPerSecond) ;// tick 単位
+		if (loop)
+		{
+			_time = std::fmod(_time, static_cast<float>(clip.duration)); // ループ
+		}
+		else
+		{
+			_time = std::min(_time, static_cast<float>(clip.duration));
+		}   
 
 		for (const auto& channel : clip.channels) {
 			const int i = channel.nodeIndex;
@@ -80,7 +81,7 @@ std::array<XMMATRIX, MAX_BONES> Animator::Update(float deltaTime, const Clip& cl
 		}
 	}
 	else {
-		_time = 0.0f;      // 止まったら、次に再生するとき、最初から始める（T ポーズのまま）
+		Reset();
 	}
 
 	// ③ ローカル → グローバル（親が先）
