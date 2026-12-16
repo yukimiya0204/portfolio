@@ -22,11 +22,12 @@ private:
 	XMFLOAT2 topBottom;
 	
 	SceneData* _sceneData = nullptr;
+	Status* _status = nullptr;
 
 	HRESULT CreateVertexView() override;
 	HRESULT CreateIndexView() override;
-	
-	Status* _status = nullptr;
+	void Update_Rect() override;
+
 
 public:
 	EnemyBarUI(EnemyBarUIInfo info, float* current, float* max, SceneData* sceneData);

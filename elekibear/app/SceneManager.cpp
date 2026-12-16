@@ -1,7 +1,6 @@
 #include "SceneManager.h"
 
 #include "MenuScene.h"
-#include "SettingsScene.h"
 #include "LoadingScene.h"
 #include "GameStartScene.h"
 #include "GameEndScene.h"
@@ -21,15 +20,15 @@ void SceneManager::Init() {
     _isGameEndSceneActive = false;
     _isLoadingSceneActive = false;
     _isMenuSceneActive = false;
-    _isSettingsSceneActive = false;
+
 
     _isMenuSceneActive = true;
 
     _menuScene = std::make_unique<MenuScene>();
     _menuScene->Init();
-    _settingsScene = std::make_unique<SettingsScene>();
     _loadingScene = std::make_unique<LoadingScene>();
     _gameStartScene = std::make_unique<GameStartScene>();
+	_gameStartScene->Init();
     _battleScene = std::make_unique<BattleScene>();
     _gameEndScene = std::make_unique<GameEndScene>();
 }
@@ -40,7 +39,6 @@ bool* SceneManager::GetActiveSceneFlag() {
     if (_isGameEndSceneActive) return &_isGameEndSceneActive;
     if (_isLoadingSceneActive) return &_isLoadingSceneActive;
     if (_isMenuSceneActive) return &_isMenuSceneActive;
-    if (_isSettingsSceneActive) return &_isSettingsSceneActive;
     return nullptr;
 }
 
@@ -51,13 +49,18 @@ void SceneManager::SwitchScene(bool& nextSceneFlag) {
     nextSceneFlag = true;
 }
 
-void SceneManager::MoveToBattleScene() {
-    SwitchScene(_isBattleSceneActive);
+void SceneManager::MoveToMenuScene() {
+    SwitchScene(_isMenuSceneActive);
 }
 
 void SceneManager::MoveToGameStartScene() {
     SwitchScene(_isGameStartSceneActive);
 }
+
+void SceneManager::MoveToBattleScene() {
+    SwitchScene(_isBattleSceneActive);
+}
+
 
 void SceneManager::MoveToGameEndScene() {
     SwitchScene(_isGameEndSceneActive);
@@ -67,17 +70,7 @@ void SceneManager::MoveToLoadingScene() {
     SwitchScene(_isLoadingSceneActive);
 }
 
-void SceneManager::MoveToMenuScene() {
-    SwitchScene(_isMenuSceneActive);
-}
-
-void SceneManager::MoveToSettingsScene() {
-    SwitchScene(_isSettingsSceneActive);
-}
-
 void SceneManager::Terminate() {
-    if (_menuScene) _menuScene->Terminate();
-    if (_settingsScene) _settingsScene->Terminate();
     if (_loadingScene) _loadingScene->Terminate();
     if (_gameStartScene) _gameStartScene->Terminate();
     if (_battleScene) _battleScene->Terminate();

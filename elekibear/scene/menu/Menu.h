@@ -16,14 +16,12 @@ private:
 	static HRESULT result;
 	
 	BottonInfo startBotton;
-	BottonInfo settingBotton;
 	BottonInfo exitBotton;
 	BottonInfo titleImage;
 	float blankSpace = 30.0f; //ƒ{ƒ^ƒ“‚ÌŠÔŠu
 
 
 	std::unique_ptr<Botton> _startBotton;
-	std::unique_ptr<Botton> _settingBotton;
 	std::unique_ptr<Botton> _exitBotton;
 	std::unique_ptr<Botton> _titleImage;
 
@@ -40,7 +38,6 @@ public:
 	static HRESULT GetResult() { return result; }
 
 	Botton& GetStartBotton() { return *_startBotton; }
-	Botton& GetSettingBotton() { return *_settingBotton; }
 	Botton& GetExitBotton() { return *_exitBotton; }
 
 	void SetMousePos(XMFLOAT2 mousePos);

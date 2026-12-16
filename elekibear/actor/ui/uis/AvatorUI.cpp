@@ -31,16 +31,7 @@ void AvatorUI::Init() {
 
 void AvatorUI::Update() {
 	if (!g_app->GetIsScreenResized()) return;
-	float windowWidth = g_app->GetWindowWidth();
-	float windowHeight = g_app->GetWindowHeight();
-
-	//avator
-	avatorSize = { windowWidth / 16.0f, windowHeight / 8.0f };
-
-	avatorRect.left = windowWidth / 2.0f + (_backGroundUI->GetBackGroundSize().x - avatorSize.x) - _backGroundUI->GetOffsetX() + _backGroundUI->GetMoveX() * _index;
-	avatorRect.top = (windowHeight * 4.0f / 5.0f) + (_backGroundUI->GetBackGroundSize().y - avatorSize.y);
-	avatorRect.right = avatorRect.left + avatorSize.x;
-	avatorRect.bottom = avatorRect.top + avatorSize.y;
+	Update_Rect();
 
 	//頂点データの定義
 	BaseVertexColor vertices[] = {
@@ -69,7 +60,19 @@ void AvatorUI::Terminate() {
 }
 
 HRESULT AvatorUI::CreateVertexView() {
+	Update_Rect();
+	//頂点データの定義
+	BaseVertexColor vertices[] = {
+		{ {static_cast<float>(avatorRect.left), static_cast<float>(avatorRect.top), 0.0f}, {0.0f, 0.0f} },		// 左上
+		{ {static_cast<float>(avatorRect.left), static_cast<float>(avatorRect.bottom), 0.0f}, {0.0f, 1.0f}},	// 左下
+		{ {static_cast<float>(avatorRect.right), static_cast<float>(avatorRect.top), 0.0f}, {1.0f, 0.0f}},		// 右上
+		{ {static_cast<float>(avatorRect.right), static_cast<float>(avatorRect.bottom), 0.0f}, {1.0f, 1.0f}}	// 右下
+	};
+	_vertexBuffer = std::make_unique<VertexBuffer>(sizeof(vertices), sizeof(BaseVertexColor), vertices, true);
+	return result;
+}
 
+void AvatorUI::Update_Rect() {
 	float windowWidth = g_app->GetWindowWidth();
 	float windowHeight = g_app->GetWindowHeight();
 
@@ -81,16 +84,8 @@ HRESULT AvatorUI::CreateVertexView() {
 	avatorRect.right = avatorRect.left + avatorSize.x;
 	avatorRect.bottom = avatorRect.top + avatorSize.y;
 
-	//頂点データの定義
-	BaseVertexColor vertices[] = {
-		{ {static_cast<float>(avatorRect.left), static_cast<float>(avatorRect.top), 0.0f}, {0.0f, 0.0f} },		// 左上
-		{ {static_cast<float>(avatorRect.left), static_cast<float>(avatorRect.bottom), 0.0f}, {0.0f, 1.0f}},	// 左下
-		{ {static_cast<float>(avatorRect.right), static_cast<float>(avatorRect.top), 0.0f}, {1.0f, 0.0f}},		// 右上
-		{ {static_cast<float>(avatorRect.right), static_cast<float>(avatorRect.bottom), 0.0f}, {1.0f, 1.0f}}	// 右下
-	};
-	_vertexBuffer = std::make_unique<VertexBuffer>(sizeof(vertices), sizeof(BaseVertexColor), vertices, true);
-	return result;
 }
+
 
 
 

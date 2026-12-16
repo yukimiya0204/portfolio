@@ -17,6 +17,8 @@ private:
 	BackGroundUI* _backGroundUI;
 
 	HRESULT CreateVertexView() override;
+	void Update_Rect()override;
+
 public:
 	AvatorUI(int index, std::string fileName, BackGroundUI* backGroundUI);
 	~AvatorUI();

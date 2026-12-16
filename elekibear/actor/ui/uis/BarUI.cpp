@@ -26,30 +26,7 @@ void BarUI::Init() {
 void BarUI::Update() {
 	_percentage = std::clamp(*_current / *_max, 0.0f, 1.0f);
 
-	float windowWidth = g_app->GetWindowWidth();
-	float windowHeight = g_app->GetWindowHeight();
-	XMFLOAT2 barSize = { windowWidth / 12.0f, windowHeight / 80.0f };
-
-	if (_isHp) {
-		_rect.left = (windowWidth / 2.0f - _backGroundUI->GetOffsetX()) + (_backGroundUI->GetBackGroundSize().x - barSize.x) + _backGroundUI->GetMoveX() * _index;
-		_rect.top = _backGroundUI->GetBackGroundRect().top + _backGroundUI->GetBackGroundSize().y / 2.0f;
-		_rect.right = _rect.left + barSize.x;
-		_rect.bottom = _rect.top + barSize.y;
-
-		_color = { 0.1f, 0.8f, 0.2f, 1.0f };
-		_backGroundColor = { 0.25f, 0.25f, 0.25f, 1.0f };
-	}
-	else {
-		const float epBarOffsetY = windowHeight / 80.0f;
-
-		_rect.left = (windowWidth / 2.0f - _backGroundUI->GetOffsetX()) + (_backGroundUI->GetBackGroundSize().x - barSize.x) + _backGroundUI->GetMoveX() * _index;
-		_rect.top = _backGroundUI->GetBackGroundRect().top + _backGroundUI->GetBackGroundSize().y / 2.0f + epBarOffsetY;
-		_rect.right = _rect.left + barSize.x;
-		_rect.bottom = _rect.top + barSize.y;
-
-		_color = { 0.1f, 0.1f, 0.8f, 1.0f };
-		_backGroundColor = { 0.25f, 0.25f, 0.25f, 1.0f };
-	}
+	Update_Rect();
 
 	//頂点データの定義
 	BaseVertexColor vertices[] = {
@@ -79,34 +56,8 @@ void BarUI::Terminate() {
 }
 
 HRESULT BarUI::CreateVertexView() {
-	float windowWidth = g_app->GetWindowWidth();
-	float windowHeight = g_app->GetWindowHeight();
-	XMFLOAT2 barSize = { windowWidth / 12.0f, windowHeight / 80.0f };
-
-	if (_isHp) {
-		_rect.left = (windowWidth / 2.0f - _backGroundUI->GetOffsetX()) + (_backGroundUI->GetBackGroundSize().x - barSize.x) + _backGroundUI->GetMoveX() * _index;
-		_rect.top = _backGroundUI->GetBackGroundRect().top + _backGroundUI->GetBackGroundSize().y / 2.0f;
-		_rect.right = _rect.left + barSize.x;
-		_rect.bottom = _rect.top + barSize.y;
-
-		_color = { 0.1f, 0.8f, 0.2f, 1.0f };
-		_backGroundColor = { 0.25f, 0.25f, 0.25f, 1.0f };
-	}
-	else {
-		const float epBarOffsetY = windowHeight / 80.0f;
-
-		_rect.left = (windowWidth / 2.0f - _backGroundUI->GetOffsetX()) + (_backGroundUI->GetBackGroundSize().x - barSize.x) + _backGroundUI->GetMoveX() * _index;
-		_rect.left = (windowWidth / 2.0f - _backGroundUI->GetOffsetX()) + (_backGroundUI->GetBackGroundSize().x - barSize.x) ;
-		_rect.top = _backGroundUI->GetBackGroundRect().top + _backGroundUI->GetBackGroundSize().y / 2.0f + epBarOffsetY;
-		_rect.right = _rect.left + barSize.x;
-		_rect.bottom = _rect.top + barSize.y;
-
-		_color = { 0.1f, 0.1f, 0.8f, 1.0f };
-		_backGroundColor = { 0.25f, 0.25f, 0.25f, 1.0f };
-	}
-
-
-
+	Update_Rect();
+	
 	//頂点データの定義
 	BaseVertexColor vertices[] = {
 		{{static_cast<float>(_rect.left), static_cast<float>(_rect.top), 0.0f}, {0.0f, 0.0f}, {_color}},
@@ -135,4 +86,33 @@ HRESULT BarUI::CreateIndexView() {
 	};
 	_indexBuffer = std::make_unique<IndexBuffer>(sizeof(indices), indices, DXGI_FORMAT_R16_UINT);
 	return result;
+}
+
+void BarUI::Update_Rect()
+{
+	float windowWidth = g_app->GetWindowWidth();
+	float windowHeight = g_app->GetWindowHeight();
+	XMFLOAT2 barSize = { windowWidth / 12.0f, windowHeight / 80.0f };
+
+	if (_isHp) {
+		_rect.left = (windowWidth / 2.0f - _backGroundUI->GetOffsetX()) + (_backGroundUI->GetBackGroundSize().x - barSize.x) + _backGroundUI->GetMoveX() * _index;
+		_rect.top = _backGroundUI->GetBackGroundRect().top + _backGroundUI->GetBackGroundSize().y / 2.0f;
+		_rect.right = _rect.left + barSize.x;
+		_rect.bottom = _rect.top + barSize.y;
+
+		_color = { 0.1f, 0.8f, 0.2f, 1.0f };
+		_backGroundColor = { 0.25f, 0.25f, 0.25f, 1.0f };
+	}
+	else {
+		const float epBarOffsetY = windowHeight / 80.0f;
+
+		_rect.left = (windowWidth / 2.0f - _backGroundUI->GetOffsetX()) + (_backGroundUI->GetBackGroundSize().x - barSize.x) + _backGroundUI->GetMoveX() * _index;
+		_rect.left = (windowWidth / 2.0f - _backGroundUI->GetOffsetX()) + (_backGroundUI->GetBackGroundSize().x - barSize.x);
+		_rect.top = _backGroundUI->GetBackGroundRect().top + _backGroundUI->GetBackGroundSize().y / 2.0f + epBarOffsetY;
+		_rect.right = _rect.left + barSize.x;
+		_rect.bottom = _rect.top + barSize.y;
+
+		_color = { 0.1f, 0.1f, 0.8f, 1.0f };
+		_backGroundColor = { 0.25f, 0.25f, 0.25f, 1.0f };
+	}
 }

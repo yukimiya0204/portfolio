@@ -33,49 +33,15 @@ void Focus::Init() {
 
 void Focus::Update() {
 	Targeting = false;
-	float maxDistance = 500.0f; // 最大距離の設定
-	std::vector<Enemy*>& enemies = g_app->GetEnemies();
 
-	for (auto& enemy : enemies) {
-		XMFLOAT3 playerPos = _player.GetPosition();
-		XMFLOAT3 enemyPos = enemy->GetPosition();
-		if (maxDistance > XMVectorGetX(XMVector3Length(XMVectorSubtract(XMLoadFloat3(&playerPos), XMLoadFloat3(&enemyPos))))) {
-			_targetEnemy = enemy;
-			Targeting = true;
-		}
-		else
-		{
-			enemy->SetTargeting(false);
-		}
-	}
+	Update_IsTargetingEnemy();
 
 	if (Targeting == false) {
 		_player.SetTargetEnemy(nullptr);
 		_player.SetTargeting(false);
 	}
 	else {
-		_player.SetTargeting(true);
-		_player.SetTargetEnemy(_targetEnemy);
-		_targetEnemy->SetTargeting(true);
-		
-
-		float dx = _camera.GetEyePos().x - _targetEnemy->GetPosition().x;
-		float dy = _camera.GetEyePos().y - _targetEnemy->GetPosition().y;
-		float dz = _camera.GetEyePos().z - _targetEnemy->GetPosition().z;
-		float yaw = std::atan2(dx, dz);
-		float pitch = std::atan2(dy, std::sqrt(dx * dx + dz * dz));
-
-		XMVECTOR cameraPosVec = XMLoadFloat3(&_camera.GetEyePos());
-		XMVECTOR enemyPosVec = XMLoadFloat3(&_targetEnemy->GetPosition());
-		_targetDirection = XMVector3Normalize(XMVectorSubtract(cameraPosVec, enemyPosVec));
-		float offset = 50.0f; // 目標位置のオフセット距離
-		XMFLOAT3 moveXandZ;
-		XMStoreFloat3(&moveXandZ, _targetDirection * offset);
-
-		XMMATRIX rotatoin = XMMatrixRotationY(yaw) * XMMatrixRotationX(pitch);
-		*_worldBuffer->GetPtr<XMMATRIX>() =
-			rotatoin *
-			XMMatrixTranslation(_targetEnemy->GetPosition().x + moveXandZ.x, _targetEnemy->GetPosition().y + 120.0f, _targetEnemy->GetPosition().z + moveXandZ.z);
+		Update_SetFocusImage();
 	}
 }
 
@@ -99,12 +65,10 @@ void Focus::Draw() {
 }
 
 void Focus::CreateVertexView() {
-	//頂点座標の設定 [キューブ]
 	BaseVertex vertices[] = {
-		//前面
 		{{-20.0f, 20.0f, 1.0f}, {0.0f, 0.0f}},	// 左上
 		{{-20.0f, -20.0f, 1.0f}, {0.0f, 1.0f}},	// 左下
-		{{20.0f, 20.0f, 1.0f}, {1.0f, 0.0f}},		// 右上
+		{{20.0f, 20.0f, 1.0f}, {1.0f, 0.0f}},	// 右上
 		{{20.0f, -20.0f, 1.0f}, {1.0f, 1.0f}},	// 右下
 	};
 
@@ -112,9 +76,8 @@ void Focus::CreateVertexView() {
 }
 
 void Focus::CreateIndexView() {
-	//インデックスの設定 [キューブ]
 	unsigned short indices[] = {
-		0, 1, 2, 2, 1, 3, // 前面
+		0, 1, 2, 2, 1, 3, 
 	};
 
 	_indexBuffer = std::make_unique<IndexBuffer>(sizeof(indices), indices, DXGI_FORMAT_R16_UINT);
@@ -134,5 +97,46 @@ void Focus::DescriptorHeapInit() {
 }
 
 
+void Focus::Update_IsTargetingEnemy() {
+	std::vector<Enemy*>& enemies = g_app->GetEnemies();
 
+	for (auto& enemy : enemies) {
+		XMFLOAT3 playerPos = _player.GetPosition();
+		XMFLOAT3 enemyPos = enemy->GetPosition();
+		if (maxDistance > XMVectorGetX(XMVector3Length(XMVectorSubtract(XMLoadFloat3(&playerPos), XMLoadFloat3(&enemyPos))))) {
+			_targetEnemy = enemy;
+			Targeting = true;
+		}
+		else
+		{
+			enemy->SetTargeting(false);
+		}
+	}
+}
+
+void Focus::Update_SetFocusImage()
+{
+	_player.SetTargeting(true);
+	_player.SetTargetEnemy(_targetEnemy);
+	_targetEnemy->SetTargeting(true);
+
+
+	float dx = _camera.GetEyePos().x - _targetEnemy->GetPosition().x;
+	float dy = _camera.GetEyePos().y - _targetEnemy->GetPosition().y;
+	float dz = _camera.GetEyePos().z - _targetEnemy->GetPosition().z;
+	float yaw = std::atan2(dx, dz);
+	float pitch = std::atan2(dy, std::sqrt(dx * dx + dz * dz));
+
+	XMVECTOR cameraPosVec = XMLoadFloat3(&_camera.GetEyePos());
+	XMVECTOR enemyPosVec = XMLoadFloat3(&_targetEnemy->GetPosition());
+	_targetDirection = XMVector3Normalize(XMVectorSubtract(cameraPosVec, enemyPosVec));
+	float offset = 50.0f; // 目標位置のオフセット距離
+	XMFLOAT3 moveXandZ;
+	XMStoreFloat3(&moveXandZ, _targetDirection * offset);
+
+	XMMATRIX rotatoin = XMMatrixRotationY(yaw) * XMMatrixRotationX(pitch);
+	*_worldBuffer->GetPtr<XMMATRIX>() =
+		rotatoin *
+		XMMatrixTranslation(_targetEnemy->GetPosition().x + moveXandZ.x, _targetEnemy->GetPosition().y + 120.0f, _targetEnemy->GetPosition().z + moveXandZ.z);
+}
 

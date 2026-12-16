@@ -31,7 +31,6 @@ void OperationUI::Init() {
 }
 
 void OperationUI::Update() {
-	
 	const float screenWidth = static_cast<float>(g_app->GetWindowWidth());
 	const float screenHeight = static_cast<float>(g_app->GetWindowHeight());
 	blank = screenWidth / 100.0f;
@@ -39,6 +38,7 @@ void OperationUI::Update() {
 	XMFLOAT2 leftTop = { (screenWidth / 12.0f) * (_index + 1) + blank * (_index), screenHeight * 9.0f / 10.0f };
 	_opWidth = screenWidth / 12.0f;
 	_opHeight = screenHeight / 12.0f;
+
 
 	BaseVertex vertices[] = {
 		{ {leftTop.x, leftTop.y, 0.0f}, {0.0f, 0.0f} },		// ç∂è„
@@ -70,9 +70,10 @@ HRESULT OperationUI::CreateVertexView() {
 	const float screenHeight = static_cast<float>(g_app->GetWindowHeight());
 	blank = screenWidth / 100.0f;
 
-	XMFLOAT2 leftTop = { (screenWidth / 12.0f) * (_index + 1) + blank * (_index), screenHeight * 9.0f / 10.0f};
+	XMFLOAT2 leftTop = { (screenWidth / 12.0f) * (_index + 1) + blank * (_index), screenHeight * 9.0f / 10.0f };
 	_opWidth = screenWidth / 12.0f;
 	_opHeight = screenHeight / 12.0f;
+
 
 	BaseVertex vertices[] = {
 		{ {leftTop.x, leftTop.y, 0.0f}, {0.0f, 0.0f} },		// ç∂è„
@@ -84,3 +85,4 @@ HRESULT OperationUI::CreateVertexView() {
 	_vertexBuffer = std::make_unique<VertexBuffer>(sizeof(vertices), sizeof(BaseVertex), vertices, true);
 	return result;
 }
+

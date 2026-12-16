@@ -259,10 +259,14 @@ struct Turn {
     float speed;
 };
 
+
+//enum
+
 typedef enum {
 	MENU_SCENE,
 	START_SCENE,
 	BATTLE_SCENE,
 	SCENE_MAX
 }SceneType;
+
 

@@ -26,6 +26,7 @@ protected:
 	virtual HRESULT CreateVertexView();
 	virtual HRESULT CreateIndexView();
 	virtual void DescriptorHeapInit();
+	virtual void Update_Rect();
 
 public:
 	UI();

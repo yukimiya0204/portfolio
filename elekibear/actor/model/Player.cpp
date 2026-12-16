@@ -62,7 +62,6 @@ void Player::Init(FileMap::Player character, PlayerCpuData cpuData) {
 
 
 void Player::Update(float cameraYaw) {
-	float speed = 100.0f; //後でパラメータ化
 	_previousPos = _position;
 
 	Update_InitFlag();
@@ -78,49 +77,15 @@ void Player::Update(float cameraYaw) {
 	if (GetAsyncKeyState(VK_SHIFT) & 0x8000) { isRunning = true; }
 	const bool isSpaceDown = GetAsyncKeyState(VK_SPACE) & 0x8000;
 
+	Update_PunchReservation(isSpaceDown);
 	
-	if (isSpaceDown && !wasSpaceDown && !isPunching)
-	{
-		isPunching = true;
-		isAttackFinished = false;
-		_animator->Reset();
-	}
-
-	wasSpaceDown = isSpaceDown;
-
 	isMoving = XMVectorGetX(XMVector3LengthSq(move)) > 0.0f && !isPunching;
 
-	if (isRunning) speed *= 4.0f;
-	Update_Position(move, speed, deltaTime);
-
-	if(isPunching)
-	{
-		Update_PunchAnim(deltaTime);
-	}
-	else if(isMoving && isRunning)
-	{
-		Update_RunAnim(deltaTime);
-	}
-	else if (isMoving)
-	{
-		Update_WalkAnim(deltaTime);
-	}
-	else
-	{
-		Update_StandAnim(deltaTime);
-	}
+	Update_DecideAnimation(deltaTime, move);
 
 	Update_Gravity(deltaTime);
 
-	XMFLOAT3 _nextPos = _position;
-	float centerY = _nextPos.y + _boundingBox.Center.y; 
-
-	_boundingBox.Center = XMFLOAT3(_nextPos.x, centerY, _previousPos.z);
-	if (g_collisionManager->CheckCollision(&_boundingBox)) _position.x = _previousPos.x;
-	
-	_boundingBox.Center = XMFLOAT3(_position.x, centerY, _nextPos.z);
-	if (g_collisionManager->CheckCollision(&_boundingBox)) _position.z = _previousPos.z;
-	_boundingBox.Center = XMFLOAT3(_position.x, centerY, _position.z);
+	Update_CheckXZCollision();
 
 	*_worldBuffer->GetPtr<XMMATRIX>() = 
 		XMMatrixRotationY(_yaw + _modelYawOffset) * 
@@ -188,6 +153,29 @@ void Player::Update_Position(XMVECTOR move, float speed, float deltaTime) {
 	}
 }
 
+void Player::Update_DecideAnimation(float deltaTime, XMVECTOR move)
+{
+	float nowSpeed = isMoving : speed * 4.0f ? speed;
+	Update_Position(move, nowSpeed, deltaTime);
+
+	if (isPunching)
+	{
+		Update_PunchAnim(deltaTime);
+	}
+	else if (isMoving && isRunning)
+	{
+		Update_RunAnim(deltaTime);
+	}
+	else if (isMoving)
+	{
+		Update_WalkAnim(deltaTime);
+	}
+	else
+	{
+		Update_StandAnim(deltaTime);
+	}
+}
+
 void Player::Update_PunchAnim(float deltaTime) {
 	if (isTargeting)
 	{
@@ -220,6 +208,18 @@ void Player::Update_PunchAnim(float deltaTime) {
 		isAttackFinished = true;
 		_animator->Reset();
 	}
+}
+
+void Player::Update_PunchReservation(bool isSpaceDown){
+	if (isSpaceDown && !wasSpaceDown && !isPunching)
+	{
+		isPunching = true;
+		isAttackFinished = false;
+		_animator->Reset();
+	}
+
+	wasSpaceDown = isSpaceDown;
+
 }
 
 void Player::Update_RunAnim(float deltaTime) {
@@ -260,6 +260,19 @@ void Player::Update_Gravity(float deltaTime) {
 	}
 }
 
+void Player::Update_CheckXZCollision()
+{
+	XMFLOAT3 _nextPos = _position;
+	float centerY = _nextPos.y + _boundingBox.Center.y;
+
+	_boundingBox.Center = XMFLOAT3(_nextPos.x, centerY, _previousPos.z);
+	if (g_collisionManager->CheckCollision(&_boundingBox)) _position.x = _previousPos.x;
+
+	_boundingBox.Center = XMFLOAT3(_position.x, centerY, _nextPos.z);
+	if (g_collisionManager->CheckCollision(&_boundingBox)) _position.z = _previousPos.z;
+	_boundingBox.Center = XMFLOAT3(_position.x, centerY, _position.z);
+}
+
 void Player::Draw_Model() {
 	for (size_t i = 0; i < _modelData.meshes.size(); ++i) {
 		//頂点バッファビューの設定
@@ -275,6 +288,8 @@ void Player::Draw_Model() {
 		g_app->GetCmdList()->DrawIndexedInstanced(_indexBuffers[i]->GetIndexCount(), 1, 0, 0, 0);
 	}
 }
+
+void Update_CheckCollision(); //115 ~ 123
 
 
 

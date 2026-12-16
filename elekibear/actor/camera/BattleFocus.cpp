@@ -82,12 +82,10 @@ void BattleFocus::Draw() {
 }
 
 void BattleFocus::CreateVertexView() {
-	//頂点座標の設定 [キューブ]
 	BaseVertex vertices[] = {
-		//前面
 		{{-20.0f, 20.0f, 1.0f}, {0.0f, 0.0f}},	// 左上
 		{{-20.0f, -20.0f, 1.0f}, {0.0f, 1.0f}},	// 左下
-		{{20.0f, 20.0f, 1.0f}, {1.0f, 0.0f}},		// 右上
+		{{20.0f, 20.0f, 1.0f}, {1.0f, 0.0f}},	// 右上
 		{{20.0f, -20.0f, 1.0f}, {1.0f, 1.0f}},	// 右下
 	};
 
@@ -95,9 +93,8 @@ void BattleFocus::CreateVertexView() {
 }
 
 void BattleFocus::CreateIndexView() {
-	//インデックスの設定 [キューブ]
 	unsigned short indices[] = {
-		0, 1, 2, 2, 1, 3, // 前面
+		0, 1, 2, 2, 1, 3, 
 	};
 
 	_indexBuffer = std::make_unique<IndexBuffer>(sizeof(indices), indices, DXGI_FORMAT_R16_UINT);

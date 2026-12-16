@@ -73,7 +73,7 @@ void BattlePlayer::Init(FileMap::Player character, PlayerBattleCpuData cpuData, 
 	CreateWorldView();
 	DescriptorHeapInit();
 
-	_timer = new Timer(2.0f);
+	_timer = new Timer(1.5f);
 }
 
 
@@ -112,6 +112,7 @@ void BattlePlayer::Update() {
 	bool isEDown = (GetAsyncKeyState('E') & 0x8000) != 0;
 	bool isQDown = (GetAsyncKeyState('Q') & 0x8000) != 0;
 	if (!isEmoting && canAct && g_sceneManager->GetBattleScene()->GetCamera()->GetIsDefault()) {
+		// 予約
 		if (isEDown && !wasEDown && !isEAttacking)
 		{
 			canDamage = true;
@@ -139,6 +140,7 @@ void BattlePlayer::Update() {
 			}
 		}
 		_targetEnemy = g_sceneManager->GetBattleScene()->GetEnemies()[_targetEnemyIndex];
+
 		if (isEAttacking)
 		{
 			Update_Skill(deltaTime);
@@ -214,7 +216,8 @@ void BattlePlayer::Update_RotToTarget() {
 		XMVECTOR targetPos = XMLoadFloat3(&_targetEnemy->GetPosition());
 		XMVECTOR playerPos = XMLoadFloat3(&_position);
 		XMVECTOR targetDir = XMVectorSubtract(targetPos, playerPos);
-		targetDir = XMVectorSetY(targetDir, 0.0f); // Y軸方向の回転は無視
+
+		targetDir = XMVectorSetY(targetDir, 0.0f); 
 		targetDir = XMVector3Normalize(targetDir);
 		const float targetYaw = std::atan2(XMVectorGetX(targetDir), XMVectorGetZ(targetDir));
 		const float yawDiff = WrapAngle(targetYaw - _yaw);
@@ -294,21 +297,12 @@ void BattlePlayer::Update_Skill(float deltaTime) {
 }
 
 void BattlePlayer::Update_Magic(float deltaTime) {
-
-		XMVECTOR playerPosVec = XMLoadFloat3(&_position);
-		XMVECTOR enemyPosVec = XMLoadFloat3(&_targetEnemy->GetPosition());
-
-		XMVECTOR targetDir = XMVector3Normalize(XMVectorSubtract(enemyPosVec, playerPosVec));
-
-		const float targetYaw = std::atan2(XMVectorGetX(targetDir), XMVectorGetZ(targetDir));
-		const float yawDiff = WrapAngle(targetYaw - _yaw);
-		_yaw = WrapAngle(_yaw + yawDiff);
-
-		auto bonePalette = _animator->Update(deltaTime, _magic->GetClip(), false);
-		std::memcpy(
-			_bonePaletteBuffer->GetPtr<XMMATRIX>(),
-			bonePalette.data(),
-			sizeof(XMMATRIX) * bonePalette.size());
+	Update_RotToTarget();
+	auto bonePalette = _animator->Update(deltaTime, _magic->GetClip(), false);
+	std::memcpy(
+		_bonePaletteBuffer->GetPtr<XMMATRIX>(),
+		bonePalette.data(),
+		sizeof(XMMATRIX) * bonePalette.size());
 
 	if (_animator->IsFinished(_magic->GetClip()))
 	{
@@ -388,4 +382,14 @@ void BattlePlayer::Draw_Model() {
 
 
 
+void BattlePlayer::Update_SkillFinished(){
 
+} //277 ~ 294
+void BattlePlayer::Update_MagicFinished(); //317 ~ 349
+void BattlePlayer::Update_TargetDead(); //333 ~ 347
+void BattlePlayer::Update_RotToTargetAndMove(); //253 ~ 267
+
+void BattlePlayer::Update_StatusAndTargetEnemy(); //133 ~ 142 バックエンド
+void BattlePlayer::Update_ActAnimation(); //144 ~ 153 アニメーション実行
+void BattlePlayer::Update_ActReservation(bool isADonw, bool isDDown); //116  ~ 128
+void BattlePlayer::Update_Emote(float deltTime); //84 ~ 96

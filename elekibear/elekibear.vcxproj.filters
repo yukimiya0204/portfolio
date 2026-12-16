@@ -20,7 +20,6 @@
     <ClCompile Include="scene\loading\LoadingScene.cpp" />
     <ClCompile Include="scene\menu\Menu.cpp" />
     <ClCompile Include="scene\menu\MenuScene.cpp" />
-    <ClCompile Include="scene\setting\SettingsScene.cpp" />
     <ClCompile Include="common\ResourceTable.cpp" />
     <ClCompile Include="common\TrasformString.cpp" />
     <ClCompile Include="actor\model\Player.cpp" />
@@ -28,7 +27,7 @@
     <ClCompile Include="actor\camera\Focus.cpp" />
     <ClCompile Include="actor\camera\BattleCamera.cpp" />
     <ClCompile Include="actor\model\BattlePlayer.cpp" />
-    <ClCompile Include="scene\SceneManager.cpp" />
+    <ClCompile Include="app\SceneManager.cpp" />
     <ClCompile Include="actor\model\BattleEnemy.cpp" />
     <ClCompile Include="actor\camera\BattleFocus.cpp" />
     <ClCompile Include="actor\ui\uis\UI.cpp" />
@@ -68,7 +67,6 @@
     <ClInclude Include="scene\loading\LoadingScene.h" />
     <ClInclude Include="scene\menu\Menu.h" />
     <ClInclude Include="scene\menu\MenuScene.h" />
-    <ClInclude Include="scene\setting\SettingsScene.h" />
     <ClInclude Include="common\ResourceTable.h" />
     <ClInclude Include="common\TransformString.h" />
     <ClInclude Include="actor\model\Player.h" />
@@ -76,7 +74,7 @@
     <ClInclude Include="actor\camera\Focus.h" />
     <ClInclude Include="actor\camera\BattleCamera.h" />
     <ClInclude Include="actor\model\BattlePlayer.h" />
-    <ClInclude Include="scene\SceneManager.h" />
+    <ClInclude Include="app\SceneManager.h" />
     <ClInclude Include="actor\model\BattleEnemy.h" />
     <ClInclude Include="actor\camera\BattleFocus.h" />
     <ClInclude Include="actor\ui\uis\UI.h" />

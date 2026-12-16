@@ -16,11 +16,15 @@ private:
 	XMVECTOR _targetDirection = XMVectorZero();
 
 	bool Targeting = false;
+	const float maxDistance = 500.0f;
 
 	void CreateVertexView() override;
 	void CreateIndexView() override;
 	void CreateWorldView() override;
 	void DescriptorHeapInit() override;
+
+	void Update_IsTargetingEnemy();
+	void Update_SetFocusImage();
 
 public:
 	Focus(Player& player, Camera& camera);

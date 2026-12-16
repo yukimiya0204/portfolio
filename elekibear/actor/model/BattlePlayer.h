@@ -64,10 +64,18 @@ private:
 	void Update_Gravity(float deltaTime);
 
 	void Update_Emote(float deltaTime);
-
 	void Update_Skill(float deltaTime);
 	void Update_Magic(float deltaTime);
-	void Update_RefreshTarget();
+
+	void Update_SkillFinished(); //277 ~ 294
+	void Update_MagicFinished(); //317 ~ 349
+	void Update_TargetDead(); //333 ~ 347
+	void Update_RotToTargetAndMove(); //253 ~ 267
+
+	void Update_StatusAndTargetEnemy(); //133 ~ 142 バックエンド
+	void Update_ActAnimation(); //144 ~ 153 アニメーション実行
+	void Update_ActReservation(bool isADonw, bool isDDown); //116  ~ 128
+	void Update_Emote(float deltTime); //84 ~ 96
 	
 	void Draw_Model();
 

@@ -17,6 +17,9 @@ private:
     FileMap::Player _characterId;
 	float _yaw = 0.0f;
 
+	const float speed = 100.0f; 
+	const float speedMulti = 4.0f;
+
 	Clip _clipWalk;
 	Clip _clipRun;
 	Clip _clipPunch;
@@ -46,11 +49,14 @@ private:
 	float Update_DeltatimeCalc();
 	void Update_CameraVec(float cameraYaw);
 	void Update_Position(XMVECTOR move, float speed, float deltaTime);
+	void Update_DecideAnimation(float deltaTime, XMVECTOR move);
 	void Update_PunchAnim(float deltaTime);
+	void Update_PunchReservation(bool isSpaceDown);
 	void Update_RunAnim(float deltaTime);
 	void Update_WalkAnim(float deltaTime);
 	void Update_StandAnim(float deltaTime);
 	void Update_Gravity(float deltaTime);
+	void Update_CheckXZCollision();
 
 	void Draw_Model();
 

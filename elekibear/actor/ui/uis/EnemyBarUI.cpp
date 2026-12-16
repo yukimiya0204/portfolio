@@ -28,30 +28,8 @@ void EnemyBarUI::Init() {
 }
 
 void EnemyBarUI::Update() {
-	const float windowWidth = static_cast<float>(g_app->GetWindowWidth());
-	const float windowHeight = static_cast<float>(g_app->GetWindowHeight());
-
-    const XMFLOAT2 hpBarSize = { windowWidth / 12.0f, windowHeight / 80.0f };
-	_sizeX = hpBarSize.x;
-	_sizeY = hpBarSize.y;
-
-	const XMFLOAT3 enemyPos = *_info.position;
-	const XMFLOAT3 head = XMFLOAT3{ enemyPos.x, enemyPos.y + _info.height, enemyPos.z };
-	const XMVECTOR s = XMVector3Project(
-		XMLoadFloat3(&head),
-		0.0f, 0.0f,
-		windowWidth, windowHeight,
-		0.0f, 1.0f,
-		_sceneData->proj, _sceneData->view,
-		XMMatrixIdentity());
-
-	const float sx = XMVectorGetX(s);
-	const float sy = XMVectorGetY(s);
-
-	leftRight = { sx - hpBarSize.x * 0.5f, sx + hpBarSize.x * 0.5f };
-	topBottom = { sy - _info.offsetY - hpBarSize.y, sy - _info.offsetY };
-
 	_percentage = std::clamp(*_current / *_max, 0.0f, 1.0f);
+	Update_Rect();
 
 	//頂点データの定義
 	BaseVertexColor vertices[] = {
@@ -112,4 +90,30 @@ HRESULT EnemyBarUI::CreateIndexView() {
 	};
 	_indexBuffer = std::make_unique<IndexBuffer>(sizeof(indices), indices, DXGI_FORMAT_R16_UINT);
 	return result;
+}
+
+void EnemyBarUI::Update_Rect()
+{
+	const float windowWidth = static_cast<float>(g_app->GetWindowWidth());
+	const float windowHeight = static_cast<float>(g_app->GetWindowHeight());
+
+	const XMFLOAT2 hpBarSize = { windowWidth / 12.0f, windowHeight / 80.0f };
+	_sizeX = hpBarSize.x;
+	_sizeY = hpBarSize.y;
+
+	const XMFLOAT3 enemyPos = *_info.position;
+	const XMFLOAT3 head = XMFLOAT3{ enemyPos.x, enemyPos.y + _info.height, enemyPos.z };
+	const XMVECTOR s = XMVector3Project(
+		XMLoadFloat3(&head),
+		0.0f, 0.0f,
+		windowWidth, windowHeight,
+		0.0f, 1.0f,
+		_sceneData->proj, _sceneData->view,
+		XMMatrixIdentity());
+
+	const float sx = XMVectorGetX(s);
+	const float sy = XMVectorGetY(s);
+
+	leftRight = { sx - hpBarSize.x * 0.5f, sx + hpBarSize.x * 0.5f };
+	topBottom = { sy - _info.offsetY - hpBarSize.y, sy - _info.offsetY };
 }

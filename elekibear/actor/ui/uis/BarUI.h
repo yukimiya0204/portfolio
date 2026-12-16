@@ -26,10 +26,11 @@ private:
 	XMFLOAT4 _color = { 0.0f, 0.0f, 0.0f, 1.0f };
 	XMFLOAT4 _backGroundColor = { 0.0f, 0.0f, 0.0f, 1.0f };
 
+	Status* _status = nullptr;
+
 	HRESULT CreateVertexView() override;
 	HRESULT CreateIndexView() override;
-
-	Status* _status = nullptr;
+	void Update_Rect() override;
 
 public:
 	BarUI(int index, float* current, float* max, bool isHp, BackGroundUI* backGroundUI);

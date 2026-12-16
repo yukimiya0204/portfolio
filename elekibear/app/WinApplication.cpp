@@ -6,7 +6,6 @@
 
 #include "SceneManager.h"
 #include "scene/menu/MenuScene.h"
-#include "scene/setting/SettingsScene.h"
 #include "scene/loading/LoadingScene.h"
 #include "scene/gameStart/GameStartScene.h"
 #include "scene/battle/BattleScene.h"
@@ -93,10 +92,6 @@ LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 				{
                    sceneManager->GetLoadingScene()->GameInit();
 					sceneManager->MoveToLoadingScene();
-				}
-				else if(sceneManager->GetMenuScene()->GetMenu().GetSettingBotton().IsHovered())
-				{
-					sceneManager->MoveToSettingsScene();
 				}
 				else if (sceneManager->GetMenuScene()->GetMenu().GetExitBotton().IsHovered())
 				{
@@ -342,12 +337,7 @@ void WinApplication::Run() {
 		if (_sceneManager->IsMenuSceneActive()) {
 			_sceneManager->GetMenuScene()->Update();
 			_sceneManager->GetMenuScene()->Draw();
-		}
-		else if (_sceneManager->IsSettingsSceneActive()) {
-			_sceneManager->GetSettingsScene()->Update();
-			_sceneManager->GetSettingsScene()->Draw();
-		}
-		else if (_sceneManager->IsLoadingSceneActive()) {
+		}else if (_sceneManager->IsLoadingSceneActive()) {
 			_sceneManager->GetLoadingScene()->Update();
 			_sceneManager->GetLoadingScene()->Draw();
 		}

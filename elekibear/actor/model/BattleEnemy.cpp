@@ -86,22 +86,7 @@ void BattleEnemy::Init(FileMap::Enemy character) {
 void BattleEnemy::Update(float cameraYaw) {
     const float deltaTime = Update_DeltatimeCalc();
 
-    if(isAttackFinished)
-    {
-		_yaw = _homeYaw;
-		_position = _homePosition;
-		isAttackFinished = false;
-        canAct = false;
-        g_sceneManager->GetBattleScene()->SetTurnFinished();
-		g_sceneManager->GetBattleScene()->SetIsTurning(false);
-	}
-
-    if (canAct && g_sceneManager->GetBattleScene()->GetCamera()->GetIsDefault()) {
-        canAct = false;
-		canDamage = true;
-        isAttacking = true;
-		_animator->Reset();
-    }
+    Update_ActReservation();
 
     if(isAttacking)
     {
@@ -204,3 +189,24 @@ void BattleEnemy::Draw_Model() {
         g_app->GetCmdList()->DrawIndexedInstanced(_indexBuffers[i]->GetIndexCount(), 1, 0, 0, 0);
     }
 }
+
+
+void BattleEnemy::Update_ActReservation()
+{
+    if (isAttackFinished)
+    {
+        _yaw = _homeYaw;
+        _position = _homePosition;
+        isAttackFinished = false;
+        canAct = false;
+        g_sceneManager->GetBattleScene()->SetTurnFinished();
+        g_sceneManager->GetBattleScene()->SetIsTurning(false);
+    }
+
+    if (canAct && g_sceneManager->GetBattleScene()->GetCamera()->GetIsDefault()) {
+        canAct = false;
+        canDamage = true;
+        isAttacking = true;
+        _animator->Reset();
+    }
+} // 89 ~ 104

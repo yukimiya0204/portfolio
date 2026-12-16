@@ -20,6 +20,7 @@ private:
 
 	HRESULT CreateVertexView() override;
 	HRESULT CreateIndexView() override;
+	void Update_Rect() override;
 public:
 	BackGroundUI(int index);
 	~BackGroundUI();

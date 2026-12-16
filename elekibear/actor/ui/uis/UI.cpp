@@ -74,3 +74,12 @@ void UI::DescriptorHeapInit() {
 	_descriptorHeap->Init();
 	_descriptorHeap->Register(_texture.get());
 }
+
+void UI::Update_Rect() {
+
+}
+
+std::vector<BaseVertex> UI::Update_Vertex()
+{
+
+}

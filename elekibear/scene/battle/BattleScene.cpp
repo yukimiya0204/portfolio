@@ -63,6 +63,7 @@ void BattleScene::Init() {
 		_playerStatusUI.push_back(std::make_unique<PlayerStatusUI>(i, &_battlePlayers[i]->GetStatus()));
 		_playerStatusUI.back()->Init();
 	}
+
     SetupEnemyUIInfo();
 	_operatorUI = std::make_unique<OperatorUI>();
 	_operatorUI->Init(BATTLE_SCENE);

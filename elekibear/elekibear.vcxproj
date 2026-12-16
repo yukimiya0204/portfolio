@@ -202,10 +202,9 @@
     <ClCompile Include="scene\menu\Menu.cpp" />
     <ClCompile Include="scene\menu\MenuScene.cpp" />
     <ClCompile Include="scene\Scene.cpp" />
-    <ClCompile Include="scene\setting\SettingsScene.cpp" />
     <ClCompile Include="common\ResourceTable.cpp" />
     <ClCompile Include="common\TrasformString.cpp" />
-    <ClCompile Include="scene\SceneManager.cpp" />
+    <ClCompile Include="app\SceneManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="actor\model\Animator.h" />
@@ -260,10 +259,9 @@
     <ClInclude Include="scene\menu\Menu.h" />
     <ClInclude Include="scene\menu\MenuScene.h" />
     <ClInclude Include="scene\Scene.h" />
-    <ClInclude Include="scene\setting\SettingsScene.h" />
     <ClInclude Include="common\ResourceTable.h" />
     <ClInclude Include="common\TransformString.h" />
-    <ClInclude Include="scene\SceneManager.h" />
+    <ClInclude Include="app\SceneManager.h" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="shader\BasicPixelShader.hlsl">

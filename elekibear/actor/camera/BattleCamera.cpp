@@ -54,25 +54,22 @@ void BattleCamera::BattleStartUpdate(BattlePlayer& player) {
 	const float cosPitch = std::cos(_startPitch);
 	const XMVECTOR forward = XMVectorSet(cosPitch * std::sin(_startYaw), std::sin(_startPitch), cosPitch * std::cos(_startYaw), 0.0f);
 	const XMVECTOR eye = XMVectorSubtract(target, XMVectorScale(forward, distance));
+
 	XMStoreFloat3(&_sceneData->eye, eye);
 	_boundingSphere.Center = XMFLOAT3{ _sceneData->eye.x, _sceneData->eye.y, _sceneData->eye.z };
 	
-	_sceneData->view = XMMatrixLookAtLH(XMLoadFloat3(&_sceneData->eye), target, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-	const auto width = g_app->GetWindowWidth();
-	const auto height = g_app->GetWindowHeight();
-	const float aspect = width && height ? static_cast<float>(width) / height : 1.0f;
-	_sceneData->proj = XMMatrixPerspectiveFovLH(XM_PIDIV2, aspect, 0.1f, 10000.0f);
+	UpdateViewProj(target);
 }
 
 void BattleCamera::UpdateRotation()
 {
 	constexpr float addYaw = 0.01f; // 回転速度の調整
-	constexpr float maxYaw = -XM_2PI; // 2πラジアン（360度）
+	constexpr float maxYaw = -XM_2PI; 
 	_startYaw -= addYaw;
 	if (_startYaw <= maxYaw) {
 		isRotated = true;
 		_startToDefaultPos = _sceneData->eye;
-		constexpr float distance = 150.0f; // カメラとモデルの距離 パラメーター
+		constexpr float distance = 150.0f; // カメラとモデルの距離
 		const XMVECTOR forward = XMVectorSet(std::cos(_defaultPitch) * std::sin(_defaultYaw), std::sin(_defaultPitch), std::cos(_defaultPitch) * std::cos(_defaultYaw), 0.0f);
 		XMVECTOR eye = XMVectorSubtract(XMLoadFloat3(&_sceneData->eye), XMVectorScale(forward, distance));
 		XMVectorAdd(eye, XMVectorSet(150.0f, 0.0f, 0.0f, 0.0f)); //手動で位置を右側に調整
@@ -98,12 +95,8 @@ void BattleCamera::ToDefaultPos(BattlePlayer& player) {
 
 	XMStoreFloat3(&_sceneData->eye, eye);
 	_boundingSphere.Center = _sceneData->eye;
-	_sceneData->view = XMMatrixLookAtLH(eye, target, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
 
-	const auto width = g_app->GetWindowWidth();
-	const auto height = g_app->GetWindowHeight();
-	const float aspect = width && height ? static_cast<float>(width) / height : 1.0f;
-	_sceneData->proj = XMMatrixPerspectiveFovLH(XM_PIDIV2, aspect, 0.1f, 10000.0f);
+	UpdateViewProj(target);
 
 	if (_currentTransitionTime >= 1.0f) {
 		isDefault = true;
@@ -123,13 +116,7 @@ void BattleCamera::DefaultUpdate(BattlePlayer& player) {
 	XMVECTOR target = XMVectorAdd(eye, _forward);
 
 	_boundingSphere.Center = _sceneData->eye;
-	_sceneData->view = XMMatrixLookAtLH(XMLoadFloat3(&_sceneData->eye), target, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-
-	const auto width = g_app->GetWindowWidth();
-	const auto height = g_app->GetWindowHeight();
-	const float aspect = width && height ? static_cast<float>(width) / height : 1.0f;
-	_sceneData->proj = XMMatrixPerspectiveFovLH(XM_PIDIV2, aspect, 0.1f, 10000.0f);
-	
+	UpdateViewProj();
 }
 
 void BattleCamera::UpdateForPlayer(BattlePlayer& player) {
@@ -155,6 +142,12 @@ void BattleCamera::UpdateForEnemy(BattleEnemy& enemy) {
 	XMVECTOR target = XMVectorAdd(eye, _forward);
 
 	_boundingSphere.Center = _sceneData->eye;
+	UpdateViewProj(target);
+}
+
+
+void BattleCamera::UpdateViewProj(XMVECTOR target)
+{
 	_sceneData->view = XMMatrixLookAtLH(XMLoadFloat3(&_sceneData->eye), target, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
 
 	const auto width = g_app->GetWindowWidth();
@@ -173,3 +166,4 @@ float BattleCamera::Update_DeltaTimeCalc() {
 void BattleCamera::Draw() {
 	g_app->GetCmdList()->SetGraphicsRootConstantBufferView(2, _sceneBuffer->GetGPUVirtualAddress());
 }
+

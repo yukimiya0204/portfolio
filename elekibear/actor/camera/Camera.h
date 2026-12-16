@@ -42,6 +42,8 @@ public:
     void Follow(const Player& player);
     void Draw() const;
     float GetYaw() const { return _yaw; }
+    virtual void UpdateViewProj(XMVECTOR target);
+
 
 	XMFLOAT3& GetEyePos() const { return _sceneData->eye; }
 	XMMATRIX& GetViewMatrix() const { return _sceneData->view; }

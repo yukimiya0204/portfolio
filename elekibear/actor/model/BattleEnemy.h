@@ -38,6 +38,7 @@ private:
 	void Update_Skill(float deltaTime);
 	void Update_StandAnim(float deltaTime);
 	void Update_Gravity(float deltaTime);
+	void Update_ActReservation();
 	void Draw_Model();
 
 public:

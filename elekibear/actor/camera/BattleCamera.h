@@ -45,6 +45,9 @@ public:
 
 	void UpdateForPlayer(BattlePlayer& player);
 	void UpdateForEnemy(BattleEnemy& enemy);
+
+	void UpdateViewProj(XMVECTOR target) override;
+
 	void Draw();
 
 	bool GetIsDefault() const { return isDefault; }

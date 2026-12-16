@@ -33,7 +33,7 @@ void Animator::Init(Skeleton* skeleton) {
 	_bind.resize(_skeleton->nodes.size());
 
 	for (size_t i = 0; i < skeleton->nodes.size(); ++i) {
-		XMMATRIX rowLocal = XMMatrixTranspose(XMLoadFloat4x4(&skeleton->nodes[i].local)); // Decompose は行ベクトル用
+		XMMATRIX rowLocal = XMMatrixTranspose(XMLoadFloat4x4(&skeleton->nodes[i].local)); 
 		XMVECTOR s, r, t;
 		XMMatrixDecompose(&s, &r, &t, rowLocal);
 		XMStoreFloat3(&_bind[i].scale, s);
@@ -46,15 +46,15 @@ std::array<XMMATRIX, MAX_BONES> Animator::Update(float deltaTime, const Clip& cl
 
 	const size_t nodeCount = _skeleton->nodes.size();
 
-	std::vector<TRS> pose = _bind; // 初期姿勢をコピー
+	std::vector<TRS> pose = _bind; 
 
 
 	// play が true のときだけ、時間を進めて、動きを当てる
 	if (clip.duration > 0.0) {
-		_time += deltaTime * static_cast<float>(clip.ticksPerSecond) ;// tick 単位
+		_time += deltaTime * static_cast<float>(clip.ticksPerSecond) ;
 		if (loop)
 		{
-			_time = std::fmod(_time, static_cast<float>(clip.duration)); // ループ
+			_time = std::fmod(_time, static_cast<float>(clip.duration)); 
 		}
 		else
 		{
@@ -84,10 +84,10 @@ std::array<XMMATRIX, MAX_BONES> Animator::Update(float deltaTime, const Clip& cl
 		Reset();
 	}
 
-	// ③ ローカル → グローバル（親が先）
+	// ローカル → グローバル（親が先）
 	std::vector<XMMATRIX> global(nodeCount);
 	for (size_t i = 0; i < nodeCount; ++i) {
-		// 行ベクトル用で、拡縮 → 回転 → 移動 を作って、転置して、列ベクトル用にする
+		// 行ベクトル用で、拡縮 -> 回転 -> 移動 を作って、転置して、列ベクトル用にする
 		XMMATRIX rowLocal =
 			XMMatrixScalingFromVector(XMLoadFloat3(&pose[i].scale)) *
 			XMMatrixRotationQuaternion(XMLoadFloat4(&pose[i].rotation)) *
@@ -95,10 +95,10 @@ std::array<XMMATRIX, MAX_BONES> Animator::Update(float deltaTime, const Clip& cl
 		XMMATRIX local = XMMatrixTranspose(rowLocal);
 
 		const int p = _skeleton->nodes[i].parentIndex;
-		global[i] = (p >= 0) ? XMMatrixMultiply(global[p], local) : local;   // 根は、local をそのまま使う
+		global[i] = (p >= 0) ? XMMatrixMultiply(global[p], local) : local;  
 	}
 
-	// ④ パレット ＝ 転置（グローバル × offset）
+	// パレット ＝ 転置（グローバル × offset）
 	std::array<XMMATRIX, MAX_BONES> bonePalette{};
 	for (auto& m : bonePalette) m = XMMatrixIdentity();
 

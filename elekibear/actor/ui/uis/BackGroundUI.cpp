@@ -23,18 +23,7 @@ void BackGroundUI::Init() {
 
 void BackGroundUI::Update() {
 	if (!g_app->GetIsScreenResized()) return;
-	float windowWidth = g_app->GetWindowWidth();
-	float windowHeight = g_app->GetWindowHeight();
-	// backGroud
-	backGroundSize = { windowWidth / 8.0f, windowHeight / 10.0f };
-
-	offsetX = windowWidth / 10.0f;
-	moveX = backGroundSize.x + windowWidth / 40.0f;
-
-	backGroundRect.left = (windowWidth / 2.0f - offsetX) + moveX * _index;
-	backGroundRect.top = (windowHeight * 5.0f / 6.0f);
-	backGroundRect.right = (backGroundRect.left + backGroundSize.x);
-	backGroundRect.bottom = (backGroundRect.top + backGroundSize.y);
+	Update_Rect();
 
 	//頂点データの定義
 	BaseVertexColor vertices[] = {
@@ -59,18 +48,7 @@ void BackGroundUI::Terminate() {
 }
 
 HRESULT BackGroundUI::CreateVertexView() {
-	float windowWidth = g_app->GetWindowWidth();
-	float windowHeight = g_app->GetWindowHeight();
-	// backGroud
-	backGroundSize = { windowWidth / 8.0f, windowHeight / 10.0f };
-
-	offsetX = windowWidth / 10.0f;
-	moveX = backGroundSize.x + windowWidth / 40.0f;
-
-	backGroundRect.left = (windowWidth / 2.0f - offsetX) + moveX * _index;
-	backGroundRect.top = (windowHeight * 5.0f / 6.0f);
-	backGroundRect.right = (backGroundRect.left + backGroundSize.x);
-	backGroundRect.bottom = (backGroundRect.top + backGroundSize.y);
+	Update_Rect();
 
 	//頂点データの定義
 	BaseVertexColor vertices[] = {
@@ -93,4 +71,19 @@ HRESULT BackGroundUI::CreateIndexView() {
 	return result;
 }
 
+
+void BackGroundUI::Update_Rect() {
+	float windowWidth = g_app->GetWindowWidth();
+	float windowHeight = g_app->GetWindowHeight();
+	// backGroud
+	backGroundSize = { windowWidth / 8.0f, windowHeight / 10.0f };
+
+	offsetX = windowWidth / 10.0f;
+	moveX = backGroundSize.x + windowWidth / 40.0f;
+
+	backGroundRect.left = (windowWidth / 2.0f - offsetX) + moveX * _index;
+	backGroundRect.top = (windowHeight * 5.0f / 6.0f);
+	backGroundRect.right = (backGroundRect.left + backGroundSize.x);
+	backGroundRect.bottom = (backGroundRect.top + backGroundSize.y);
+}
 

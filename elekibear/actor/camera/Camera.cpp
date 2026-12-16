@@ -55,6 +55,16 @@ void Camera::UpdateRotation()
     _dx = _dy = 0.0f;
 }
 
+void Camera::UpdateViewProj(XMVECTOR target)
+{
+    _sceneData->view = XMMatrixLookAtLH(XMLoadFloat3(&_sceneData->eye), target, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
+
+    const auto width = g_app->GetWindowWidth();
+    const auto height = g_app->GetWindowHeight();
+    const float aspect = width && height ? static_cast<float>(width) / height : 1.0f;
+    _sceneData->proj = XMMatrixPerspectiveFovLH(XM_PIDIV2, aspect, 0.1f, 10000.0f);
+}
+
 
 void Camera::Follow(const Player& fbxModel)
 {
