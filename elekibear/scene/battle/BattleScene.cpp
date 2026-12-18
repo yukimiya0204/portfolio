@@ -134,13 +134,15 @@ void BattleScene::Update() {
 		else if (isEnemyTurn) {
 			_currentTurnEnemy = static_cast<BattleEnemy*>(_currentTurnPtr->entity);
 			_currentTurnEnemy->SetCanAct(true);
-			BattlePlayer* targetPlayer = nullptr;
-			//ƒ‰ƒ“ƒ_ƒ€‘I‘ð
-			while (targetPlayer == nullptr)
-			{
-				size_t randomIndex = RandomGen::getRandomInt(0, g_sceneManager->GetBattleScene()->GetPlayers().size() - 1);
-				targetPlayer = g_sceneManager->GetBattleScene()->GetPlayers()[randomIndex];
+
+			std::vector <BattlePlayer*> alivePlayers;
+			for (auto& player : _battlePlayers) {
+				if (player->GetIsAlive()) {
+					alivePlayers.push_back(player.get());
+				}
 			}
+			BattlePlayer* targetPlayer = alivePlayers[RandomGen::getRandomInt(0, alivePlayers.size() - 1)];
+
 			_currentTurnEnemy->SetTargetPlayer(targetPlayer);
 		}
 	}
@@ -148,7 +150,7 @@ void BattleScene::Update() {
 	_turnManager->Update();
 
 	for(auto& player : _battlePlayers) {
-		if(player->GetIsAlive()) player->Update();
+		player->Update();
 	}
 	for (auto& enemy : _enemies) {
 		if(enemy->GetIsAlive()) enemy->Update(_camera->GetYaw());
@@ -204,7 +206,7 @@ void BattleScene::Draw() {
 		{
 			_focus->Draw();
 		}
-		if(player->GetIsAlive()) player->Draw();
+		player->Draw();
 	}
 
 

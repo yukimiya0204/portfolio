@@ -67,6 +67,7 @@ BattleCpuData LoadingScene::LoadBattleCpuData(std::atomic<float>& progress) {
 		std::string name = CharacterLoader::playerToString(player);													    step();
 		playerOut.status = CharacterLoader::loadStatus(name);															step();
 		playerOut.stand = CharacterLoader::loadAnimationData(playerOut.status.standFile, loader, playerOut.modelData);	step();
+		playerOut.dead = CharacterLoader::loadAnimationData(playerOut.status.deadFile, loader, playerOut.modelData);	step();
 		playerOut.emote = CharacterLoader::loadAnimationData(playerOut.status.emoteFile, loader, playerOut.modelData);	step();
 		playerOut.skill = CharacterLoader::loadSkillData(playerOut.status.skillName, loader, playerOut.modelData);		step();
 		playerOut.skill.clip = CharacterLoader::loadAnimationData(playerOut.skill.path, loader, playerOut.modelData);	step();

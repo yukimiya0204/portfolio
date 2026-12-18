@@ -8,6 +8,7 @@
     "Spd": 54.0,
 
     "StandFile": "Ninja_Combative.fbx",
+    "DeadFile": "Ninja_Dead.fbx",
     "EmoteFile": "Ninja_Emote.fbx",
     "SkillName": "Ninja_Punch",
     "MagicName": "Ninja_Magic",
@@ -20,6 +21,7 @@
     "Def": 50.0,
     "Spd": 55.0,
     "StandFile": "Girl_Combative.fbx",
+    "DeadFile": "Girl_Dead.fbx",
     "EmoteFile": "Girl_Emote.fbx",
     "SkillName": "Girl_Punch",
     "MagicName": "Girl_Magic",

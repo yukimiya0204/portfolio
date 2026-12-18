@@ -50,6 +50,7 @@ void BattlePlayer::Init(FileMap::Player character, PlayerBattleCpuData cpuData, 
 	_modelData = cpuData.modelData;
 	_status = cpuData.status;
 	_clipStand = cpuData.stand;
+	_clipDead = cpuData.dead;
 	_clipEmote = cpuData.emote;
 
 	_skill = new Skill();
@@ -81,7 +82,17 @@ void BattlePlayer::Init(FileMap::Player character, PlayerBattleCpuData cpuData, 
 void BattlePlayer::Update() {
 	Update_RefreshTarget();
 	const float deltaTime = Update_DeltatimeCalc();
-
+	
+	if(!isAlive)
+	{
+		if(!isDeadStarted)
+		{
+			isDeadStarted = true;
+			_animator->Reset();
+		}
+		Update_DeadAnim(deltaTime);
+		return;
+	}
 
 	if (!g_sceneManager->GetBattleScene()->GetCamera()->GetIsDefault() && canEmote)
 	{
@@ -233,6 +244,14 @@ void BattlePlayer::Update_RotToTarget() {
 
 void BattlePlayer::Update_StandAnim(float deltaTime) {
 	auto bonePalette = _animator->Update(deltaTime, _clipStand, true);
+	std::memcpy(
+		_bonePaletteBuffer->GetPtr<XMMATRIX>(),
+		bonePalette.data(),
+		sizeof(XMMATRIX) * bonePalette.size());
+}
+
+void BattlePlayer::Update_DeadAnim(float deltaTime) {
+	auto bonePalette = _animator->Update(deltaTime, _clipDead, true);
 	std::memcpy(
 		_bonePaletteBuffer->GetPtr<XMMATRIX>(),
 		bonePalette.data(),

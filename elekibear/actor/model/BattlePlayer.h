@@ -30,6 +30,7 @@ private:
 	Clip _clipDead;
 	size_t _emoteCount = 2;  //後でパラメータ
 	//状態フラグ
+	bool isDeadStarted = false;
 	bool isAlive = true;
 	bool canEmote = true;
 	bool isEmoting = false;
@@ -63,6 +64,7 @@ private:
 	void Update_CameraVec(float cameraYaw);
 	void Update_RotToTarget();
 	void Update_Position(XMVECTOR move, float speed, float deltaTime);
+	void Update_DeadAnim(float deltaTime);
 	void Update_StandAnim(float deltaTime);
 	void Update_Gravity(float deltaTime);
 

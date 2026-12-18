@@ -33,6 +33,7 @@ Status CharacterLoader::loadStatus(const std::string& name) {
 	s.spd = data.value("Spd", 0.0f);
 
     s.standFile = data.value("StandFile", "");
+	s.deadFile = data.value("DeadFile", "");
 	s.emoteFile = data.value("EmoteFile", "");
 	s.skillName = data.value("SkillName", ""); 
 	s.magicName = data.value("MagicName", "");
