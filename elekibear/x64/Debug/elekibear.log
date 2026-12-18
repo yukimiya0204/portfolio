@@ -1,6 +1,1 @@
-﻿  WinApplication.cpp
-C:\work\directX\directx12\elekibear\elekibear\app\WinApplication.cpp(265,30): warning C4838: 'unsigned int' から 'LONG' への変換には縮小変換が必要です
-C:\work\directX\directx12\elekibear\elekibear\app\WinApplication.cpp(265,45): warning C4838: 'unsigned int' から 'LONG' への変換には縮小変換が必要です
-  SceneManager.cpp
-  コードを生成中...
-  elekibear.vcxproj -> C:\work\directX\directx12\elekibear\x64\Debug\elekibear.exe
+﻿  elekibear.vcxproj -> C:\work\directX\directx12\elekibear\x64\Debug\elekibear.exe

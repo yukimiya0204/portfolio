@@ -15,7 +15,6 @@ float4 UIPS(BasicType input) : SV_TARGET
 	return tex0.Sample(smp0, input.uv);
 }
 
-
 float4 ModelPS(OutputModel input) : SV_TARGET
 {
     return tex0.Sample(smp0, input.uv);

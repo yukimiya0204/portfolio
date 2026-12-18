@@ -28,6 +28,7 @@ private:
 	static GameStartCpuData LoadGameStartCpuData(std::atomic<float>& progress);
     static BattleCpuData LoadBattleCpuData(std::atomic<float>& progress);
     void DrawProgressBar(float _progress);
+	void UpdateBarSetting();
 
 	void CreateIndexView();
 
@@ -39,6 +40,9 @@ private:
 	std::future<BattleCpuData> _battleFuture;
     std::chrono::steady_clock::time_point _loadingStart;
     float _minLoadingSeconds = 0.5f;
+    constexpr static float _gameLoadSize = 8.0f;
+    constexpr static float _playerBattleLoadSize = 10.0f;
+    constexpr static float _enemyBattleLoadSize = 7.0f;
 
     struct BarVertex {
         DirectX::XMFLOAT3 position;

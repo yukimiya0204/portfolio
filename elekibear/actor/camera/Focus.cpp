@@ -19,6 +19,7 @@ Focus::Focus(Player& player, Camera& camera) : _player(player), _camera(camera) 
 }
 
 Focus::~Focus() {
+
 }
 
 void Focus::Init() {

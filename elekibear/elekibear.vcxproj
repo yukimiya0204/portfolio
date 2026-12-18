@@ -72,68 +72,86 @@
   <PropertyGroup Label="UserMacros" />
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);$(ProjectDir)actor\camera;$(ProjectDir)actor\ui;$(ProjectDir)actor\ui\uis;C:\dev\VCPKG\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);$(ProjectDir)actor\camera;$(ProjectDir)actor\ui;$(ProjectDir)actor\ui\uis;$(ProjectDir)common\forCharacter;$(ProjectDir)common\tool;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\dev\VCPKG\vcpkg\installed\x64-windows\debug\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug</AdditionalLibraryDirectories>
       <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);$(ProjectDir)actor\camera;$(ProjectDir)actor\ui;$(ProjectDir)actor\ui\uis;C:\dev\VCPKG\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);$(ProjectDir)actor\camera;$(ProjectDir)actor\ui;$(ProjectDir)actor\ui\uis;$(ProjectDir)common\forCharacter;$(ProjectDir)common\tool;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\dev\VCPKG\vcpkg\installed\x64-windows\debug\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug</AdditionalLibraryDirectories>
       <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);$(ProjectDir)actor\camera;$(ProjectDir)actor\ui;$(ProjectDir)actor\ui\uis;C:\dev\VCPKG\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);$(ProjectDir)actor\camera;$(ProjectDir)actor\ui;$(ProjectDir)actor\ui\uis;$(ProjectDir)common\forCharacter;$(ProjectDir)common\tool;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\dev\VCPKG\vcpkg\installed\x64-windows\debug\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug</AdditionalLibraryDirectories>
       <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
-      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);$(ProjectDir)actor\camera;$(ProjectDir)actor\ui;$(ProjectDir)actor\ui\uis;C:\dev\VCPKG\vcpkg\installed\x64-windows\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)app;$(ProjectDir)actor\model;$(ProjectDir)actor\object;$(ProjectDir)common;$(ProjectDir)common\buffer;$(ProjectDir)common\heap;$(ProjectDir)common\loader;$(ProjectDir)common\tex;$(ProjectDir)scene;$(ProjectDir)scene\battle;$(ProjectDir)scene\gameEnd;$(ProjectDir)scene\gameStart;$(ProjectDir)scene\loading;$(ProjectDir)scene\menu;$(ProjectDir)scene\setting;$(ProjectDir)shader;$(DXTEX_DIR)\\..\\Common;$(DXTEX_DIR);$(ProjectDir)actor\camera;$(ProjectDir)actor\ui;$(ProjectDir)actor\ui\uis;$(ProjectDir)common\forCharacter;$(ProjectDir)common\tool;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug;C:\dev\VCPKG\vcpkg\installed\x64-windows\debug\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(DXTEX_DIR)\Bin\Desktop_2022_Win10\x64\Debug</AdditionalLibraryDirectories>
       <AdditionalDependencies>%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <Image Include="assets\imgs\battlescene_ADkey.png" />
+    <Image Include="assets\imgs\battlescene_Ekey.png" />
+    <Image Include="assets\imgs\battlescene_Qkey.png" />
     <Image Include="assets\imgs\blade.png" />
     <Image Include="assets\imgs\botton_exit.png" />
+    <Image Include="assets\imgs\botton_retry.png" />
     <Image Include="assets\imgs\botton_settings.png" />
     <Image Include="assets\imgs\botton_start.png" />
     <Image Include="assets\imgs\button_exit.png" />
     <Image Include="assets\imgs\button_settings.png" />
     <Image Include="assets\imgs\button_start.png" />
+    <Image Include="assets\imgs\clear.png" />
     <Image Include="assets\imgs\focus.png" />
+    <Image Include="assets\imgs\gameover.png" />
+    <Image Include="assets\imgs\gamescene_shift.png" />
+    <Image Include="assets\imgs\gamescene_space.png" />
     <Image Include="assets\imgs\img1.png" />
     <Image Include="assets\imgs\img2.png" />
     <Image Include="assets\imgs\textest.png" />
+    <Image Include="assets\imgs\title.png" />
+    <Image Include="assets\imgs\title1.png" />
+    <Image Include="assets\model\3DModels\embedded_bear_diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch24_1001_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch35_1001_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch35_1002_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch35_1003_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch44_1001_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch44_1002_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Mutant_diffuse.png" />
     <Image Include="assets\textures\galvanized-steel01.jpg" />
   </ItemGroup>
   <ItemGroup>
@@ -163,7 +181,7 @@
     <ClCompile Include="actor\model\BattlePlayer.cpp" />
     <ClCompile Include="actor\model\BattleEnemy.cpp" />
     <ClCompile Include="actor\camera\BattleFocus.cpp" />
-    <ClCompile Include="actor\object\CollisionManager.cpp" />
+    <ClCompile Include="app\CollisionManager.cpp" />
     <ClCompile Include="actor\ui\uis\OperationUI.cpp" />
     <ClCompile Include="actor\ui\uis\OperatorUI.cpp" />
     <ClCompile Include="actor\ui\uis\UI.cpp" />
@@ -185,14 +203,15 @@
     <ClCompile Include="common\buffer\ConstantBuffer.cpp" />
     <ClCompile Include="common\buffer\IndexBuffer.cpp" />
     <ClCompile Include="common\buffer\VertexBuffer.cpp" />
+    <ClCompile Include="common\forCharacter\Magic.cpp" />
+    <ClCompile Include="common\forCharacter\Skill.cpp" />
     <ClCompile Include="common\heap\DescriptorHeap.cpp" />
     <ClCompile Include="common\loader\AssimpLoader.cpp" />
     <ClCompile Include="common\loader\CharacterLoader.cpp" />
     <ClCompile Include="common\loader\JsonLoader.cpp" />
     <ClCompile Include="common\tex\BaseTex.cpp" />
     <ClCompile Include="common\tex\ColorTex.cpp" />
-    <ClCompile Include="common\Skill.cpp" />
-    <ClCompile Include="common\Magic.cpp" />
+    <ClCompile Include="common\tool\TrasformString.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="scene\battle\BattleScene.cpp" />
     <ClCompile Include="scene\gameEnd\GameEndScene.cpp" />
@@ -203,7 +222,6 @@
     <ClCompile Include="scene\menu\MenuScene.cpp" />
     <ClCompile Include="scene\Scene.cpp" />
     <ClCompile Include="common\ResourceTable.cpp" />
-    <ClCompile Include="common\TrasformString.cpp" />
     <ClCompile Include="app\SceneManager.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -215,7 +233,7 @@
     <ClInclude Include="actor\model\BattlePlayer.h" />
     <ClInclude Include="actor\model\BattleEnemy.h" />
     <ClInclude Include="actor\camera\BattleFocus.h" />
-    <ClInclude Include="actor\object\CollisionManager.h" />
+    <ClInclude Include="app\CollisionManager.h" />
     <ClInclude Include="actor\ui\uis\OperationUI.h" />
     <ClInclude Include="actor\ui\uis\OperatorUI.h" />
     <ClInclude Include="actor\ui\uis\UI.h" />
@@ -237,8 +255,31 @@
     <ClInclude Include="common\buffer\ConstantBuffer.h" />
     <ClInclude Include="common\buffer\IndexBuffer.h" />
     <ClInclude Include="common\buffer\VertexBuffer.h" />
+    <ClInclude Include="common\forCharacter\Magic.h" />
+    <ClInclude Include="common\forCharacter\Skill.h" />
     <ClInclude Include="common\heap\DescriptorHeap.h" />
     <ClInclude Include="common\loader\AssimpLoader.h" />
+    <None Include="assets\model\3DModels\Enemy1.fbx" />
+    <None Include="assets\model\3DModels\Enemy2.fbx" />
+    <None Include="assets\model\animations\Enemy1_Combative.fbx" />
+    <None Include="assets\model\animations\Enemy1_Skill.fbx" />
+    <None Include="assets\model\animations\Enemy2_Combative.fbx" />
+    <None Include="assets\model\animations\Enemy2_Skill.fbx" />
+    <None Include="assets\model\animations\Enemy_Combative.fbx" />
+    <None Include="assets\model\animations\Enemy_Skill.fbx" />
+    <None Include="assets\model\animations\Enemy_Stand.fbx" />
+    <None Include="assets\model\animations\Player1_Combative.fbx" />
+    <None Include="assets\model\animations\Player1_Emote.fbx" />
+    <None Include="assets\model\animations\Player1_Magic.fbx" />
+    <None Include="assets\model\animations\Player1_Skill.fbx" />
+    <None Include="assets\model\animations\Player_Combative.fbx" />
+    <None Include="assets\model\animations\Player_Emote.fbx" />
+    <None Include="assets\model\animations\Player_Magic.fbx" />
+    <None Include="assets\model\animations\Player_Punch.fbx" />
+    <None Include="assets\model\animations\Player_Run.fbx" />
+    <None Include="assets\model\animations\Player_Skill.fbx" />
+    <None Include="assets\model\animations\Player_Stand.fbx" />
+    <None Include="assets\model\animations\Player_Walk.fbx" />
     <None Include="common\loader\data\magics.json">
       <FileType>Document</FileType>
     </None>
@@ -248,9 +289,8 @@
     <ClInclude Include="common\struct.h" />
     <ClInclude Include="common\tex\BaseTex.h" />
     <ClInclude Include="common\tex\ColorTex.h" />
-    <ClInclude Include="common\Skill.h" />
-    <ClInclude Include="common\Magic.h" />
-    <ClInclude Include="common\Timer.h" />
+    <ClInclude Include="common\tool\Timer.h" />
+    <ClInclude Include="common\tool\TransformString.h" />
     <ClInclude Include="scene\battle\BattleScene.h" />
     <ClInclude Include="scene\gameEnd\GameEndScene.h" />
     <ClInclude Include="scene\gameEnd\GameEnd.h" />
@@ -260,7 +300,6 @@
     <ClInclude Include="scene\menu\MenuScene.h" />
     <ClInclude Include="scene\Scene.h" />
     <ClInclude Include="common\ResourceTable.h" />
-    <ClInclude Include="common\TransformString.h" />
     <ClInclude Include="app\SceneManager.h" />
   </ItemGroup>
   <ItemGroup>

@@ -26,7 +26,7 @@
 BOOL isRequestedFullscreen = false;
 BOOL isFullscreen = false;
 BOOL isRequestedResize = false;
-BOOL willBeGameStart = false;
+BOOL resize = false;
 
 WinApplication::WinApplication() {
 }
@@ -56,6 +56,7 @@ LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 		switch (msg) {
 			case WM_DESTROY:
 			{
+				g_sceneManager->Terminate();
 				PostQuitMessage(0);
 				return 0;
 			}
@@ -71,8 +72,7 @@ LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 					case 'F':
 					{
 						if (WasDown != 1 && WasDown != IsDown) {
-								sceneManager->GetLoadingScene()->GameInit();
-								sceneManager->MoveToLoadingScene();
+							isRequestedFullscreen = true;
 						}
 						break;
 					}
@@ -90,7 +90,7 @@ LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 			{
 				if(sceneManager->GetMenuScene()->GetMenu().GetStartBotton().IsHovered())
 				{
-                   sceneManager->GetLoadingScene()->GameInit();
+					sceneManager->GetLoadingScene()->GameInit();
 					sceneManager->MoveToLoadingScene();
 				}
 				else if (sceneManager->GetMenuScene()->GetMenu().GetExitBotton().IsHovered())
@@ -102,10 +102,40 @@ LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 			}
 		}
 	}
+	else if (sceneManager->IsLoadingSceneActive()) {
+		switch (msg) {
+			case WM_DESTROY:
+			{
+				g_sceneManager->Terminate();
+				PostQuitMessage(0);
+				return 0;
+			}
+			case WM_SYSKEYDOWN:
+			case WM_SYSKEYUP:
+			case WM_KEYDOWN:
+			case WM_KEYUP:
+			{
+				uint32_t VKCode = (uint32_t)wparam;
+				bool WasDown = (lparam & (1 << 30)) != 0;
+				bool IsDown = (lparam & (1 << 31)) == 0;
+				switch (VKCode) {
+				case 'F':
+				{
+					if (WasDown != 1 && WasDown != IsDown) {
+						isRequestedFullscreen = true;
+					}
+					break;
+				}
+				}
+				break;
+			}
+		}
+	}
 	else if(sceneManager->IsGameStartSceneActive()) {
 		switch (msg) {
 			case WM_DESTROY:
 			{
+				g_sceneManager->Terminate();
 				PostQuitMessage(0);
 				return 0;
 			}
@@ -163,6 +193,7 @@ LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 		switch (msg) {
 			case WM_DESTROY:
 			{
+				g_sceneManager->Terminate();
 				PostQuitMessage(0);
 				return 0;
 			}
@@ -196,6 +227,7 @@ LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 		switch (msg) {
 			case WM_DESTROY:
 			{
+				g_sceneManager->Terminate();
 				PostQuitMessage(0);
 				return 0;
 			}
@@ -211,8 +243,7 @@ LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 				case 'F':
 				{
 					if (WasDown != 1 && WasDown != IsDown) {
-						sceneManager->GetLoadingScene()->GameInit();
-						sceneManager->MoveToLoadingScene();
+						isRequestedFullscreen = true;
 					}
 					break;
 				}
@@ -230,12 +261,13 @@ LRESULT WindowProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM lparam) {
 			{
 				if (sceneManager->GetGameEndScene()->GetGameEnd().GetRetryBotton().IsHovered())
 				{
-					sceneManager->MoveToMenuScene();
-					willBeGameStart = true;
+					g_sceneManager->ResetScenes();
+					g_sceneManager->MoveToMenuScene();
 
 				}
 				else if (sceneManager->GetGameEndScene()->GetGameEnd().GetExitBotton().IsHovered())
 				{
+					g_sceneManager->Terminate();
 					PostQuitMessage(0);
 					return 0;
 				}
@@ -321,17 +353,21 @@ void WinApplication::Run() {
 			DispatchMessage(&msg);
 		}
 
+		resize = false;
+
 		if(isRequestedFullscreen) {
 			isRequestedFullscreen = false;
+			g_app->WaitGPU();
 			auto swapChain = _app->GetSwapChain();
 			swapChain->GetFullscreenState(&isFullscreen, nullptr);
 			swapChain->SetFullscreenState(!isFullscreen, nullptr);
 			isRequestedResize = true;
+			resize = true;
 		}
 
 		if(isRequestedResize) {
 			isRequestedResize = false;
-			if(!_app->ResizeBackBuffer()) assert(0);
+			if(!_app->ResizeBackBuffer(resize)) assert(0);
 		}
 
 		if (_sceneManager->IsMenuSceneActive()) {
@@ -356,13 +392,14 @@ void WinApplication::Run() {
 		}
 		else if (_sceneManager->IsBattleSceneActive()) {
 			_sceneManager->GetBattleScene()->Update();
-			_sceneManager->GetBattleScene()->Draw();
+		
 			if(_sceneManager->GetBattleScene()->GetIsSceneFinished()) {
-				bool isClear = _sceneManager->GetBattleScene()->GetIsClear();
+				bool isClear = _sceneManager->GetBattleScene()->GetDidWin();
 				_sceneManager->MoveToGameEndScene();
 				_sceneManager->GetGameEndScene()->GameEndInit(isClear);
 				continue;
 			}
+			_sceneManager->GetBattleScene()->Draw();
 		}
 		else if (_sceneManager->IsGameEndSceneActive()) {
 			_sceneManager->GetGameEndScene()->Update();
@@ -372,12 +409,6 @@ void WinApplication::Run() {
 		if(g_app->GetIsScreenResized()) {
 			g_app->InitIsScreenResized();
 		}
-
-		if (willBeGameStart) {
-			_sceneManager->Terminate();
-			willBeGameStart = false;
-		}
-
 	}
 }
 

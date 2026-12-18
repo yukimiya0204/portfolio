@@ -12,13 +12,11 @@ GameEndScene::GameEndScene()
 GameEndScene::~GameEndScene() {};
 
 void GameEndScene::GameEndInit(bool isClear) {
- Terminate();
-
 	_gameEnd = std::make_unique<GameEnd>();
 	_gameEnd->Init(isClear);
 }
 void GameEndScene::Update() {
- if (!_gameEnd) return;
+	if (!_gameEnd) return;
 	_gameEnd->Update();
 }
 void GameEndScene::Draw() {
@@ -43,7 +41,6 @@ void GameEndScene::Draw() {
 	g_app->runEnd();
 }
 void GameEndScene::Terminate() {
-	_gameEnd.reset();
 }
 
 

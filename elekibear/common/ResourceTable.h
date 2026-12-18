@@ -16,8 +16,8 @@ namespace PathMap {
 
 namespace FileMap {
   typedef enum {
-        PLAYER,
-		PLAYER1,
+        NINJA,
+		GIRL,
         PLAYER_MAX
     }Player;
 

@@ -1,5 +1,5 @@
 #include "AssimpLoader.h"
-#include "../TransformString.h"
+#include "TransformString.h"
 
 #include <assimp/Importer.hpp>
 #include <assimp/scene.h>
@@ -189,7 +189,7 @@ void AssimpLoader::LoadModelData(const std::string& path, ModelData& modelData) 
 			else { vertex.BoneWeights[0] = 1.0f; } //骨なし
 		}
 
-		//追加: 骨ウェイトのチェック
+		//骨ウェイトのチェック
 		for (size_t v = 0; v < mesh.vertices.size(); ++v) {
 			const Vertex& vertex = mesh.vertices[v];
 			const float w0 = vertex.BoneWeights[0];
@@ -251,8 +251,8 @@ void AssimpLoader::LoadModelData(const std::string& path, ModelData& modelData) 
 				}
 
 				// 埋め込みテクスチャをファイルへ書き出し
-                if (embeddedTex != nullptr) {
-				   std::string f = TransformString::GetFileName(mesh.DiffuseMap);
+				if (embeddedTex != nullptr) {
+					std::string f = TransformString::GetFileName(mesh.DiffuseMap);
 
 					// FBXファイルと同じフォルダに書き出す
 					fs::path outDir = fs::path(path).parent_path();
@@ -314,7 +314,6 @@ void AssimpLoader::LoadModelData(const std::string& path, ModelData& modelData) 
 						outData.textures.push_back(std::move(td));
 					}
 				}
-				// 埋め込みが無ければ mesh.DiffuseMap は外部参照パスのまま
 			}
 		}
 		else

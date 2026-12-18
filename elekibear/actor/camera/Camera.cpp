@@ -9,6 +9,10 @@
 
 using namespace DirectX;
 
+static bool IsFinite3(const XMFLOAT3& v) {
+    return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z);
+}
+
 Camera::Camera()
 {
     const auto heap = CD3DX12_HEAP_PROPERTIES(D3D12_HEAP_TYPE_UPLOAD);
@@ -96,14 +100,20 @@ void Camera::Follow_CameraPosCalc(const Player& player, XMVECTOR& target) {
     XMStoreFloat3(&_sceneData->eye, eye);
 
     _boundingSphere.Center = XMFLOAT3{ _sceneData->eye.x, _sceneData->eye.y, _sceneData->eye.z };
-	OutputDebugStringA("Camera position updated pos = \n");
-        char buffer[256];
-        sprintf_s(buffer, "(%.2f, %.2f, %.2f)\n", _sceneData->eye.x, _sceneData->eye.y, _sceneData->eye.z);
-        OutputDebugStringA(buffer);
 }
 
 void Camera::Follow_CameraCollisionCheck() {
     for (auto actor : g_app->GetActors()) {
+
+        const BoundingBox& box = actor->GetBoundingBox();
+
+        if (!IsFinite3(box.Center) || !IsFinite3(box.Extents)) {
+            char buf[64];
+            sprintf_s(buf, "[WARN] actor has NaN BoundingBox\n");
+            OutputDebugStringA(buf);
+            continue;                      // 壊れた box は、使わない
+        }
+
         if (_boundingSphere.Intersects(actor->GetBoundingBox())) {
             const XMFLOAT3 push = GetPushCameraPoint(actor->GetBoundingBox(), 0.0f);
             _sceneData->eye.x += push.x;
@@ -118,16 +128,20 @@ void Camera::Follow_CameraCollisionCheck() {
 XMFLOAT3 Camera::GetPushCameraPoint(const BoundingBox& actor, float offset) {
 
     const XMVECTOR cameraCenter = XMLoadFloat3(&_boundingSphere.Center);
-    const XMVECTOR min = XMLoadFloat3(&actor.Center) - XMLoadFloat3(&actor.Extents);
-    const XMVECTOR max = XMLoadFloat3(&actor.Center) + XMLoadFloat3(&actor.Extents);
 
+	const XMVECTOR actorRadius = XMVectorAbs(XMLoadFloat3(&actor.Extents));
+
+    const XMVECTOR min = XMLoadFloat3(&actor.Center) - actorRadius;
+    const XMVECTOR max = XMLoadFloat3(&actor.Center) + actorRadius;
+
+	//カメラの中心点とactorのAABBの最も近い点を求める
     const XMVECTOR closestPoint = XMVectorClamp(cameraCenter, min, max);
 
     //最短距離を計算
     XMVECTOR diff = cameraCenter - closestPoint;
     float distance = XMVectorGetX(XMVector3Length(diff));
 
-    if (_boundingSphere.Radius <= distance) return { 0.0f, 0.0f, 0.0f };
+    if (!(distance < _boundingSphere.Radius)) return { 0.0f, 0.0f, 0.0f };
     const float pushDistance = _boundingSphere.Radius - distance + offset;
 
     const XMVECTOR pushVector = XMVector3Normalize(diff) * pushDistance;

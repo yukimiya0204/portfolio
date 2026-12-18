@@ -12,6 +12,7 @@ class BackGroundUI;
 class BarUI : public UI
 {
 private:
+	XMFLOAT2 _barSize = { 0.0f, 0.0f };
 	float _percentage = 1.0f;
 	float* _current;
 	float* _max;
@@ -19,7 +20,7 @@ private:
 	bool _isHp; // true: HPバー, false: EPバー
 	int _index;
 
-	std::unique_ptr <BackGroundUI> _backGroundUI;
+	BackGroundUI* _backGroundUI = nullptr;
 
 	RECT _rect = { 0, 0, 0, 0 };
 

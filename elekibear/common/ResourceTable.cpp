@@ -101,6 +101,8 @@ std::string PathMap::GetPath(const std::string& fileName) {
 	auto& table = fileNameToPath();
 	auto it = table.find(fileName);
 	if (it == table.end()) {
+
+		OutputDebugStringA(("PathMap::GetPath: File not found: " + fileName + "\n").c_str());
 		assert(0);
 		return "";
 	}
@@ -127,8 +129,8 @@ void FileMap::BuildPlayerFileMap() {
 	auto& table = playerToFilePath();
 	table.clear();
 
-	table[PLAYER] = ("Player.fbx");
- 	table[PLAYER1] = ("Player1.fbx");
+	table[NINJA] = ("Ninja.fbx");
+ 	table[GIRL] = ("Girl.fbx");
 }
 
 void FileMap::BuildEnemyFileMap() {
@@ -193,13 +195,14 @@ std::vector < FileMap::Enemy > FileMap::GetRandomEnemyParty(FileMap::Enemy enemy
 std::vector < FileMap::Player > FileMap::GetRandomPlayerParty(FileMap::Player player) {
 	std::vector<FileMap::Player> playerParty;
 	const int maxUniquePlayers = static_cast<int>(FileMap::PLAYER_MAX);
-	int playerCount = RandomGen::getRandomInt(1, std::min(MAX_PLAYER_PARTY, maxUniquePlayers));
+	int playerCount = 2;
+		RandomGen::getRandomInt(1, std::min(MAX_PLAYER_PARTY, maxUniquePlayers));
 	
 	playerParty.push_back(player); // ç≈èâÇÃÉvÉåÉCÉÑÅ[Çí«â¡
 	playerCount--; 
 	
   for (size_t i = 0; i < static_cast<size_t>(playerCount); ++i) {
-		FileMap::Player playerType = static_cast<FileMap::Player>(RandomGen::getRandomInt(static_cast<int>(FileMap::PLAYER), static_cast<int>(FileMap::PLAYER_MAX - 1)));
+		FileMap::Player playerType = static_cast<FileMap::Player>(RandomGen::getRandomInt(static_cast<int>(FileMap::NINJA), static_cast<int>(FileMap::PLAYER_MAX - 1)));
 		if (std::find(playerParty.begin(), playerParty.end(), playerType) != playerParty.end()) {
 			--i;
 			continue;

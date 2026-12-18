@@ -18,20 +18,20 @@ GameStartScene::GameStartScene()
 }
 
 GameStartScene::~GameStartScene() {
-
+	
 }
 
 void GameStartScene::Init() {
   Terminate();
 
-	_player = std::make_unique<Player>(FileMap::PLAYER, _cpuData.player);
-	_player->Init(FileMap::PLAYER, _cpuData.player);
+	_player = std::make_unique<Player>(FileMap::NINJA, _cpuData.player);
+	_player->Init(FileMap::NINJA, _cpuData.player);
 	_enemy = std::make_unique<Enemy>(FileMap::ENEMY, _cpuData.enemy);
 	_enemy->Init(FileMap::ENEMY, _cpuData.enemy);
 	_camera = std::make_unique<Camera>();
 	_actorFloor = std::make_unique<Floor>();
 	_actorFloor->Init();
-   _focus = std::make_unique<Focus>(*_player, *_camera);
+	_focus = std::make_unique<Focus>(*_player, *_camera);
 	_focus->Init();
 
     g_app->SetEnemy(_enemy.get());
@@ -40,10 +40,10 @@ void GameStartScene::Init() {
 	g_app->SetActor(_actorFloor.get());
 
 	//Ž‹“_À•W‚ÌÝ’è
-   _camera->Follow(*_player);
+	_camera->Follow(*_player);
 
-   _operatorUI = std::make_unique<OperatorUI>();
-   _operatorUI->Init(START_SCENE);	
+	_operatorUI = std::make_unique<OperatorUI>();
+	_operatorUI->Init(START_SCENE);	
 }
 
 void GameStartScene::Update() {
@@ -87,15 +87,6 @@ void GameStartScene::Draw() {
 
 }
 void GameStartScene::Terminate() {
-	g_app->WaitGpu();
-	
-	_player.reset();
-	_enemy.reset();
-	_camera.reset();
-	_actorFloor.reset();
-	_focus.reset();
-	_operatorUI.reset();
-
 	_BattlePlayer = nullptr;
 }
 

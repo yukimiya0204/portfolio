@@ -1,5 +1,8 @@
 #include "SceneManager.h"
 
+#include "Application.h"
+#include "CollisionManager.h"
+
 #include "MenuScene.h"
 #include "LoadingScene.h"
 #include "GameStartScene.h"
@@ -26,9 +29,13 @@ void SceneManager::Init() {
 
     _menuScene = std::make_unique<MenuScene>();
     _menuScene->Init();
+	CreateAgainScenes();
+}
+
+void SceneManager::CreateAgainScenes() {
     _loadingScene = std::make_unique<LoadingScene>();
     _gameStartScene = std::make_unique<GameStartScene>();
-	_gameStartScene->Init();
+    _gameStartScene->Init();
     _battleScene = std::make_unique<BattleScene>();
     _gameEndScene = std::make_unique<GameEndScene>();
 }
@@ -70,9 +77,26 @@ void SceneManager::MoveToLoadingScene() {
     SwitchScene(_isLoadingSceneActive);
 }
 
+void SceneManager::ReleaseScenes() {
+	g_app->WaitGPU();
+
+	g_collisionManager->Clear_vector();
+	g_app->ClearActors();
+	g_app->ClearEnemies();
+	g_app->ClearPlayer();
+
+    _gameEndScene.reset();
+	_battleScene.reset();
+	_gameStartScene.reset();
+	_loadingScene.reset();
+}
+
 void SceneManager::Terminate() {
-    if (_loadingScene) _loadingScene->Terminate();
-    if (_gameStartScene) _gameStartScene->Terminate();
-    if (_battleScene) _battleScene->Terminate();
-    if (_gameEndScene) _gameEndScene->Terminate();
+	ReleaseScenes();
+	_menuScene.reset();
+}
+
+void SceneManager::ResetScenes() {
+    ReleaseScenes();
+    CreateAgainScenes();
 }

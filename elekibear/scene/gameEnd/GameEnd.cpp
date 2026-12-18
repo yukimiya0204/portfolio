@@ -4,8 +4,8 @@
 #include "SceneManager.h"
 #include "Pipeline.h"
 #include "Botton.h"
-#include "common/ResourceTable.h"
-#include "common/TransformString.h"
+#include "ResourceTable.h"
+#include "TransformString.h"
 
 GameEnd::GameEnd() {
     LayoutButtons();   // 以前のレイアウト計算をここに移す

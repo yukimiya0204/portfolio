@@ -22,18 +22,19 @@ BattleScene::BattleScene()
 {
 }
 
-BattleScene::~BattleScene() = default;
+BattleScene::~BattleScene()
+{
+
+}
 
 void BattleScene::Init() {
-  Terminate();
-
-   _turnManager = std::make_unique<TurnManager>();
+	_turnManager = std::make_unique<TurnManager>();
 	_actorFloor = std::make_unique<Floor>();
 	_actorFloor->Init();
 
 	for (int i = 0; i < static_cast<int>(_cpuData.enemies.size()); ++i) {
 		auto& enemyData = _cpuData.enemies[i];
-     auto enemy = std::make_unique<BattleEnemy>();
+		auto enemy = std::make_unique<BattleEnemy>();
 		enemy->Init(enemyData.id, enemyData, i);
 		_turnManager->AddEnemy(enemy.get());
 		_enemies.push_back(std::move(enemy));
@@ -117,7 +118,6 @@ void BattleScene::Update() {
 	{
 		_turnManager->NextTurn();
 		_currentTurnPtr = _turnManager->GetCurrentTurn();
-		SetNotTurnFinished();
 		willTurn = true;
 		isTurnFinished = false;
 	}
@@ -148,10 +148,10 @@ void BattleScene::Update() {
 	_turnManager->Update();
 
 	for(auto& player : _battlePlayers) {
-		player->Update();
+		if(player->GetIsAlive()) player->Update();
 	}
 	for (auto& enemy : _enemies) {
-		enemy->Update(_camera->GetYaw());
+		if(enemy->GetIsAlive()) enemy->Update(_camera->GetYaw());
 	}
 	_actorFloor->Update();
 
@@ -171,7 +171,7 @@ void BattleScene::Update() {
 		statusUI->Update();
 	}	
 	for (auto& enemyStatusUI : _enemyStatusUI) {
-		enemyStatusUI->Update();	
+		enemyStatusUI->Update();
 	}
 
 	_operatorUI->Update();
@@ -195,15 +195,16 @@ void BattleScene::Draw() {
 	_actorFloor->Draw();
 	
 	for(auto& enemy : _enemies) {
-		enemy->Draw();
+		if(enemy->GetIsAlive()) enemy->Draw();
 	}
 	
 	for (auto& player : _battlePlayers) {
-		if (!player->GetIsAttacking() && !isEnemyTurn)
+		if (!player->GetIsAttacking() && !isEnemyTurn && 
+			(player->GetId() == _currentTurnPlayer->GetId()) && (_camera->GetIsDefault()) )
 		{
 			_focus->Draw();
 		}
-		player->Draw();
+		if(player->GetIsAlive()) player->Draw();
 	}
 
 
@@ -226,9 +227,6 @@ void BattleScene::Draw() {
 }
 
 void BattleScene::Terminate() {
-	_turnManager.reset();
-
-	_actorFloor.reset();
 	_currentTurnPtr = nullptr;
 	_currentTurnPlayer = nullptr;
 	_currentTurnEnemy = nullptr;
@@ -236,17 +234,8 @@ void BattleScene::Terminate() {
 	_battlePlayers.clear();
 	_enemies.clear();
 
-	_camera.reset();
-	_focus.reset();
-	for(auto& statusUI : _playerStatusUI) {
-		statusUI.reset();
-	}
-	for(auto& statusUI : _enemyStatusUI) {
-		statusUI.reset();
-	}
 	_playerStatusUI.clear();
 	_enemyStatusUI.clear();
-	_operatorUI.reset();
 }
 
 void BattleScene::RemoveEnemy(int index) {
@@ -259,6 +248,26 @@ void BattleScene::RemoveEnemy(int index) {
 		_enemyStatusUI.erase(_enemyStatusUI.begin() + index);
 	}
 }
+
+bool BattleScene::GetIsAlivePlayer() {
+	for (const auto& player : _battlePlayers) {
+		if (player->GetIsAlive()) {
+			return true;
+		}
+	}
+	return false;
+}
+
+BattlePlayer* BattleScene::GetAlivePlayer() {
+	for (const auto& player : _battlePlayers) {
+		if (player->GetIsAlive()) {
+			return player.get();
+		}
+	}
+	return nullptr;
+}
+
+
 
 std::vector<BattlePlayer*> BattleScene::GetPlayers() const {
 	std::vector<BattlePlayer*> players;

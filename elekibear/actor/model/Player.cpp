@@ -91,6 +91,9 @@ void Player::Update(float cameraYaw) {
 		XMMatrixRotationY(_yaw + _modelYawOffset) * 
 		XMMatrixTranslation(_position.x, _position.y, _position.z);
 
+	char buf[128];
+	sprintf_s(buf, "dt=%.4f pos=(%.2f, %.2f, %.2f)\n", deltaTime, _position.x, _position.y, _position.z);
+	OutputDebugStringA(buf);
 	
 }
 
@@ -155,7 +158,7 @@ void Player::Update_Position(XMVECTOR move, float speed, float deltaTime) {
 
 void Player::Update_DecideAnimation(float deltaTime, XMVECTOR move)
 {
-	float nowSpeed = isMoving : speed * 4.0f ? speed;
+	float nowSpeed = isMoving ? (isRunning ? speed * 4.0f : speed) : 0.0f;
 	Update_Position(move, nowSpeed, deltaTime);
 
 	if (isPunching)

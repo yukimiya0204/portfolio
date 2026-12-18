@@ -1,12 +1,12 @@
 {
-  "Player_Punch": {
+  "Ninja_Punch": {
     "name": "Punch",
-    "Clip": "Player_Skill.fbx",
+    "Clip": "Ninja_Skill.fbx",
     "Dmg": 50
   },
-  "Player1_Punch": {
+  "Girl_Punch": {
     "name": "Hook",
-    "Clip": "Player1_Skill.fbx",
+    "Clip": "Girl_Skill.fbx",
     "Dmg": 50
   },
   "Enemy_Skill": {

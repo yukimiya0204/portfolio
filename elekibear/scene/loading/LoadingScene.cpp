@@ -20,24 +20,25 @@
 LoadingScene::LoadingScene()
     : Scene()
 {
+
 }
 
 LoadingScene::~LoadingScene() = default;
 
 GameStartCpuData LoadingScene::LoadGameStartCpuData(std::atomic<float>& progress) {
 
-	constexpr float total = 8.0f;
-	static float done = 0.0f;
+	float total = _gameLoadSize;
+	float done = 0.0f;
 	auto step = [&]{progress = ++done / total;};
 
 	AssimpLoader loader;
 	GameStartCpuData out;
 	//player
-	loader.LoadModelData(PathMap::GetPath(FileMap::GetFileName(FileMap::PLAYER)), out.player.modelData);				step();
-	loader.LoadClipData(PathMap::GetPath("Player_Stand.fbx"), out.player.stand, out.player.modelData.skeleton);			step();
-	loader.LoadClipData(PathMap::GetPath("Player_Walk.fbx"), out.player.walk, out.player.modelData.skeleton);			step();
-	loader.LoadClipData(PathMap::GetPath("Player_Run.fbx"), out.player.run, out.player.modelData.skeleton);				step();
-	loader.LoadClipData(PathMap::GetPath("Player_Punch.fbx"), out.player.punch, out.player.modelData.skeleton);			step();
+	loader.LoadModelData(PathMap::GetPath(FileMap::GetFileName(FileMap::NINJA)), out.player.modelData);				step();
+	loader.LoadClipData(PathMap::GetPath("Ninja_Stand.fbx"), out.player.stand, out.player.modelData.skeleton);			step();
+	loader.LoadClipData(PathMap::GetPath("Ninja_Walk.fbx"), out.player.walk, out.player.modelData.skeleton);			step();
+	loader.LoadClipData(PathMap::GetPath("Ninja_Run.fbx"), out.player.run, out.player.modelData.skeleton);				step();
+	loader.LoadClipData(PathMap::GetPath("Ninja_Punch.fbx"), out.player.punch, out.player.modelData.skeleton);			step();
 	//enemy
 	loader.LoadModelData(PathMap::GetPath(FileMap::GetFileName(FileMap::ENEMY)), out.enemy.modelData);					step();
 	loader.LoadClipData(PathMap::GetPath("Enemy_Stand.fbx"), out.enemy.stand, out.enemy.modelData.skeleton);			step();
@@ -46,18 +47,16 @@ GameStartCpuData LoadingScene::LoadGameStartCpuData(std::atomic<float>& progress
 }
 
 BattleCpuData LoadingScene::LoadBattleCpuData(std::atomic<float>& progress) {
-	std::vector < FileMap::Player > playerParty = FileMap::GetRandomPlayerParty(FileMap::PLAYER);
+	std::vector < FileMap::Player > playerParty = FileMap::GetRandomPlayerParty(FileMap::NINJA);
 	std::vector < FileMap::Enemy > enemyParty = FileMap::GetRandomEnemyParty(FileMap::ENEMY);
 
-	const float total = static_cast<float>(playerParty.size() * 12.0f) + 
-						static_cast<float>(enemyParty.size() * 7.0f);
-	static float done = 0.0f;
+	const float total = static_cast<float>(playerParty.size() * _playerBattleLoadSize) + 
+						static_cast<float>(enemyParty.size() * _enemyBattleLoadSize);
+	float done = 0.0f;
 	auto step = [&]{progress = ++done / total;};
 
 	
 	BattleCpuData out;
-	Player* player = g_sceneManager->GetGameStartScene()->GetPlayer();
-	
 	AssimpLoader loader;
 
 	//player
@@ -99,16 +98,7 @@ void LoadingScene::GameInit() {
 	_loadingStart = std::chrono::steady_clock::now();
 	_gameFuture = std::async(std::launch::async, &LoadingScene::LoadGameStartCpuData, std::ref(_progress));
 
-	const float W = g_app->GetWindowWidth();
-	const float H = g_app->GetWindowHeight();
-
-	barWidth = W * 0.6f;
-	barHeight = 30.0f; // プログレスバーの幅と高さ
-	barX1 = (W - barWidth) / 2.0f;
-	barY1 = (H - barHeight) / 2.0f; // プログレスバーの位置
-	barX2 = barX1 + barWidth;
-	barY2 = barY1 + barHeight;
-	barXp = barX1; // 初期値
+	UpdateBarSetting();
 	BarVertex v[8] = {
        {{barX1, barY1, 0.0f}, {0.0f, 0.0f}, {0.25f, 0.25f, 0.25f, 1.0f}},
 		{{barX2, barY1, 0.0f}, {1.0f, 0.0f}, {0.25f, 0.25f, 0.25f, 1.0f}},
@@ -132,16 +122,7 @@ void LoadingScene::BattleInit() {
 	_loadingStart = std::chrono::steady_clock::now();
 	_battleFuture = std::async(std::launch::async, &LoadingScene::LoadBattleCpuData, std::ref(_progress));
 
-	const float W = g_app->GetWindowWidth();
-	const float H = g_app->GetWindowHeight();
-
-	barWidth = W * 0.6f;
-	barHeight = 30.0f; // プログレスバーの幅と高さ
-	barX1 = (W - barWidth) / 2.0f;
-	barY1 = (H - barHeight) / 2.0f; // プログレスバーの位置
-	barX2 = barX1 + barWidth;
-	barY2 = barY1 + barHeight;
-	barXp = barX1; // 初期値
+	UpdateBarSetting();
 	BarVertex v[8] = {
 	   {{barX1, barY1, 0.0f}, {0.0f, 0.0f}, {0.25f, 0.25f, 0.25f, 1.0f}},
 		{{barX2, barY1, 0.0f}, {1.0f, 0.0f}, {0.25f, 0.25f, 0.25f, 1.0f}},
@@ -155,11 +136,38 @@ void LoadingScene::BattleInit() {
 
 	_vertexBuffer = std::make_unique<VertexBuffer>(sizeof(v), sizeof(BarVertex), v, true);
 	CreateIndexView();
+}
 
+void LoadingScene::UpdateBarSetting()
+{
+	const float W = g_app->GetWindowWidth();
+	const float H = g_app->GetWindowHeight();
+
+	barWidth = W * 0.6f;
+	barHeight = 30.0f; // プログレスバーの幅と高さ
+	barX1 = (W - barWidth) / 2.0f;
+	barY1 = (H - barHeight) / 2.0f; // プログレスバーの位置
+	barX2 = barX1 + barWidth;
+	barY2 = barY1 + barHeight;
+	barXp = barX1; // 初期値
 }
 
 
 void LoadingScene::Update() {
+	UpdateBarSetting();
+	BarVertex v[8] = {
+	   {{barX1, barY1, 0.0f}, {0.0f, 0.0f}, {0.25f, 0.25f, 0.25f, 1.0f}},
+		{{barX2, barY1, 0.0f}, {1.0f, 0.0f}, {0.25f, 0.25f, 0.25f, 1.0f}},
+		{{barX2, barY2, 0.0f}, {1.0f, 1.0f}, {0.25f, 0.25f, 0.25f, 1.0f}},
+		{{barX1, barY2, 0.0f}, {0.0f, 1.0f}, {0.25f, 0.25f, 0.25f, 1.0f}},
+		{{barX1, barY1, 0.0f}, {0.0f, 0.0f}, {0.1f, 0.8f, 0.2f, 1.0f}},
+		{{barXp, barY1, 0.0f}, {1.0f, 0.0f}, {0.1f, 0.8f, 0.2f, 1.0f}},
+		{{barXp, barY2, 0.0f}, {1.0f, 1.0f}, {0.1f, 0.8f, 0.2f, 1.0f}},
+		{{barX1, barY2, 0.0f}, {0.0f, 1.0f}, {0.1f, 0.8f, 0.2f, 1.0f}}
+	};
+
+	_vertexBuffer->UpdateBuffer(v, sizeof(v));
+
 	using namespace std::chrono_literals;
 	const float elapsed = std::chrono::duration<float>(std::chrono::steady_clock::now() - _loadingStart).count();
 	const bool canLeaveLoading = elapsed >= _minLoadingSeconds;
@@ -248,6 +256,4 @@ void LoadingScene::CreateIndexView() {
 }
 
 void LoadingScene::Terminate() {
-	_vertexBuffer.reset();
-	_indexBuffer.reset();
 }

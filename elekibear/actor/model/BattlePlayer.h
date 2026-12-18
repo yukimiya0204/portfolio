@@ -13,6 +13,7 @@ class BattlePlayer : public FBXModel
 {
 private:
 	static HRESULT result;
+	FileMap::Player _id;
 	float _yaw = 0.0f;
 
 	bool canAct = false;
@@ -26,8 +27,10 @@ private:
 	XMVECTOR _right;
 
 	Clip _clipEmote;
+	Clip _clipDead;
 	size_t _emoteCount = 2;  //後でパラメータ
 	//状態フラグ
+	bool isAlive = true;
 	bool canEmote = true;
 	bool isEmoting = false;
 
@@ -67,33 +70,31 @@ private:
 	void Update_Skill(float deltaTime);
 	void Update_Magic(float deltaTime);
 
-	void Update_SkillFinished(); //277 ~ 294
-	void Update_MagicFinished(); //317 ~ 349
-	void Update_TargetDead(); //333 ~ 347
-	void Update_RotToTargetAndMove(); //253 ~ 267
+	void Update_RefreshTarget();
 
-	void Update_StatusAndTargetEnemy(); //133 ~ 142 バックエンド
-	void Update_ActAnimation(); //144 ~ 153 アニメーション実行
-	void Update_ActReservation(bool isADonw, bool isDDown); //116  ~ 128
-	void Update_Emote(float deltTime); //84 ~ 96
-	
 	void Draw_Model();
 
 
 public:
 	BattlePlayer();
 	~BattlePlayer();
-  void Init(FileMap::Player character, PlayerBattleCpuData cpuData, int index) ;
+	void Init(FileMap::Player character, PlayerBattleCpuData cpuData, int index) ;
 	void Update() ;
 	void Draw() override;
 
 	void SetCanAct(bool canAct) { this->canAct = canAct; }
 
+	FileMap::Player GetId() const { return _id; }
 	BattleEnemy* GetTargetEnemy() const { return _targetEnemy; }
 	int& GetTargetEnemyIndex() { return _targetEnemyIndex; }
+	int GetPlayerIndex() const { return _playerIndex; }
+	bool GetIsAlive() const { return isAlive; }
 	bool GetIsAttacking() const { return isEAttacking || isQAttacking; }
 	bool GetCanDamage() const { return canDamage; }
 	bool* GetCanAct()  { return &canAct; }
 	XMFLOAT3 GetHowMoved() const { return _howMoved; }
 	Status& GetStatus() { return _status; }
+	void SetTargetEnemy(BattleEnemy* targetEnemy) { _targetEnemy = targetEnemy; }
+	void SetNullTargetEnemy() { _targetEnemy = nullptr; }
+	void SetIsAlive(bool alive) { isAlive = alive; }
 };

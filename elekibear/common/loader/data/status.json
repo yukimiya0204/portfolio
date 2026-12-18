@@ -1,37 +1,35 @@
 {
 
-  "PLAYER": {
+  "NINJA": {
     "Hp": 100.0,
     "EP": 100.0,
-    "Atk": 50.0,
+    "Atk": 10.0,
     "Def": 50.0,
     "Spd": 54.0,
 
-    "StandFile": "Player_Combative.fbx",
-    "EmoteFile": "Player_Emote.fbx",
-    "SkillName": "Player_Punch",
-    "MagicName": "Player_Magic",
-
-    "AvatorUIFileName": "blade.png"
+    "StandFile": "Ninja_Combative.fbx",
+    "EmoteFile": "Ninja_Emote.fbx",
+    "SkillName": "Ninja_Punch",
+    "MagicName": "Ninja_Magic",
+    "AvatorUIFileName": "ninja.png"
   },
-  "PLAYER1": {
+  "GIRL": {
     "Hp": 100.0,
     "EP": 100.0,
-    "Atk": 50.0,
+    "Atk": 10.0,
     "Def": 50.0,
     "Spd": 55.0,
-    "StandFile": "Player1_Combative.fbx",
-    "EmoteFile": "Player1_Emote.fbx",
-    "SkillName": "Player1_Punch",
-    "MagicName": "Player1_Magic",
-
-    "AvatorUIFileName": "blade.png"
+    "StandFile": "Girl_Combative.fbx",
+    "EmoteFile": "Girl_Emote.fbx",
+    "SkillName": "Girl_Punch",
+    "MagicName": "Girl_Magic",
+    "AvatorUIFileName": "girl.png"
   },
 
   "ENEMY": {
-    "Hp": 100.0,
+    "Hp": 150.0,
     "EP": 100.0,
-    "Atk": 50.0,
+    "Atk": 500.0,
     "Def": 50.0,
     "Spd": 53.0,
 
@@ -40,7 +38,7 @@
   },
 
   "ENEMY1": {
-    "Hp": 100.0,
+    "Hp": 150.0,
     "EP": 100.0,
     "Atk": 50.0,
     "Def": 50.0,

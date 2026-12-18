@@ -17,7 +17,7 @@ private:
 	//パイプラインオブジェクト
 	ComPtr <ID3D12PipelineState> _normalPSO; //パイプラインステートオブジェクト
 	ComPtr<ID3D12PipelineState> _modelPSO;
-  ComPtr<ID3D12PipelineState> _focusPSO;
+    ComPtr<ID3D12PipelineState> _focusPSO;
 	ComPtr<ID3D12PipelineState> _color2DPSO;
 	//多分消す
 	ComPtr <ID3D12PipelineState> _uiPSO;

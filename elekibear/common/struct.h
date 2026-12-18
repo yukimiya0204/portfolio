@@ -11,7 +11,7 @@
 using namespace DirectX;
 
 #define MAX_ENEMY_PARTY 5
-#define MAX_PLAYER_PARTY 2
+#define MAX_PLAYER_PARTY 4
 
 struct Screen {
     unsigned int width;
@@ -214,6 +214,7 @@ struct Status {
 
     std::string standFile;
 	std::string emoteFile;
+	std::string deadFile;
 	std::string skillName;
 	std::string magicName;
 
@@ -225,6 +226,7 @@ struct PlayerBattleCpuData {
     ModelData modelData;
     Clip stand;
     Clip emote;
+	Clip dead;
     SkillData skill;
 	MagicData magic;
 	Status status;
@@ -254,9 +256,12 @@ struct BattleCpuData {
 
 //É^Å[Éìóp
 struct Turn {
+    bool isAlive;   
     bool isPlayer;
     void* entity;
     float speed;
+
+	bool GetIsAlive() const { return isAlive; }
 };
 
 

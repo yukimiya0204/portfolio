@@ -79,7 +79,3 @@ void UI::Update_Rect() {
 
 }
 
-std::vector<BaseVertex> UI::Update_Vertex()
-{
-
-}

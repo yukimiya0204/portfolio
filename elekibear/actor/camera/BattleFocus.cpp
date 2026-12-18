@@ -23,6 +23,7 @@ BattleFocus::BattleFocus(BattlePlayer& player, BattleCamera& camera) : _player(p
 }
 
 BattleFocus::~BattleFocus() {
+
 }
 
 void BattleFocus::Init() {

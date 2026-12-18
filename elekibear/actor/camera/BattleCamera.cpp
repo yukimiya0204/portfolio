@@ -18,6 +18,7 @@ BattleCamera::~BattleCamera(){
 	if(_sceneBuffer) {
 		_sceneBuffer->Unmap(0, nullptr);
 	}
+
 }
 
 void BattleCamera::Init(BattlePlayer& player) {
@@ -109,14 +110,13 @@ void BattleCamera::ToDefaultPos(BattlePlayer& player) {
 void BattleCamera::DefaultUpdate(BattlePlayer& player) {
 	const XMVECTOR playerPos = XMLoadFloat3(&player.GetPosition());
 
-
 	XMVECTOR eye = XMVectorAdd(playerPos, XMLoadFloat3(&_eyeOffset));
 	XMStoreFloat3(&_sceneData->eye, eye);
 
 	XMVECTOR target = XMVectorAdd(eye, _forward);
 
 	_boundingSphere.Center = _sceneData->eye;
-	UpdateViewProj();
+	UpdateViewProj(target);
 }
 
 void BattleCamera::UpdateForPlayer(BattlePlayer& player) {
@@ -133,7 +133,7 @@ void BattleCamera::UpdateForPlayer(BattlePlayer& player) {
 
 void BattleCamera::UpdateForEnemy(BattleEnemy& enemy) {
 	BattlePlayer* test = enemy.GetTargetPlayer();
-	if (test == nullptr) assert(0);
+
 	const XMVECTOR playerPos = XMLoadFloat3(&enemy.GetTargetPlayer()->GetPosition());
 
 	XMVECTOR eye = XMVectorAdd(playerPos, XMLoadFloat3(&_eyeOffset));

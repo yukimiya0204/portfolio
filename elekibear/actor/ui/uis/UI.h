@@ -12,6 +12,9 @@ class DescriptorHeap;
 class UI	
 {
 protected:
+	float _windowWidth = 0.0f;
+	float _windowHeight = 0.0f;
+
 	static HRESULT result;
 
 	std::unique_ptr<BaseTex> _texture;

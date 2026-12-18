@@ -42,7 +42,6 @@ private:
 
 	//ä÷êî
    void Init_LoadModel(AssimpLoader& loader, FileMap::Player& character);
-	void Init_LoadModelAnim(AssimpLoader& loader);
 	void Init_BonePallete();
 
 	void Update_InitFlag();

@@ -6,7 +6,7 @@ C:\work\directX\directx12\elekibear\elekibear\actor\camera\Focus.cpp;C:\work\dir
 C:\work\directX\directx12\elekibear\elekibear\actor\model\BattlePlayer.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\BattlePlayer.obj
 C:\work\directX\directx12\elekibear\elekibear\actor\model\BattleEnemy.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\BattleEnemy.obj
 C:\work\directX\directx12\elekibear\elekibear\actor\camera\BattleFocus.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\BattleFocus.obj
-C:\work\directX\directx12\elekibear\elekibear\actor\object\CollisionManager.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\CollisionManager.obj
+C:\work\directX\directx12\elekibear\elekibear\app\CollisionManager.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\CollisionManager.obj
 C:\work\directX\directx12\elekibear\elekibear\actor\ui\uis\OperationUI.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\OperationUI.obj
 C:\work\directX\directx12\elekibear\elekibear\actor\ui\uis\OperatorUI.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\OperatorUI.obj
 C:\work\directX\directx12\elekibear\elekibear\actor\ui\uis\UI.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\UI.obj
@@ -28,14 +28,15 @@ C:\work\directX\directx12\elekibear\elekibear\app\TurnManager.cpp;C:\work\direct
 C:\work\directX\directx12\elekibear\elekibear\common\buffer\ConstantBuffer.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\ConstantBuffer.obj
 C:\work\directX\directx12\elekibear\elekibear\common\buffer\IndexBuffer.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\IndexBuffer.obj
 C:\work\directX\directx12\elekibear\elekibear\common\buffer\VertexBuffer.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\VertexBuffer.obj
+C:\work\directX\directx12\elekibear\elekibear\common\forCharacter\Magic.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\Magic.obj
+C:\work\directX\directx12\elekibear\elekibear\common\forCharacter\Skill.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\Skill.obj
 C:\work\directX\directx12\elekibear\elekibear\common\heap\DescriptorHeap.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\DescriptorHeap.obj
 C:\work\directX\directx12\elekibear\elekibear\common\loader\AssimpLoader.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\AssimpLoader.obj
 C:\work\directX\directx12\elekibear\elekibear\common\loader\CharacterLoader.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\CharacterLoader.obj
 C:\work\directX\directx12\elekibear\elekibear\common\loader\JsonLoader.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\JsonLoader.obj
 C:\work\directX\directx12\elekibear\elekibear\common\tex\BaseTex.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\BaseTex.obj
 C:\work\directX\directx12\elekibear\elekibear\common\tex\ColorTex.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\ColorTex.obj
-C:\work\directX\directx12\elekibear\elekibear\common\Skill.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\Skill.obj
-C:\work\directX\directx12\elekibear\elekibear\common\Magic.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\Magic.obj
+C:\work\directX\directx12\elekibear\elekibear\common\tool\TrasformString.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\TrasformString.obj
 C:\work\directX\directx12\elekibear\elekibear\main.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\main.obj
 C:\work\directX\directx12\elekibear\elekibear\scene\battle\BattleScene.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\BattleScene.obj
 C:\work\directX\directx12\elekibear\elekibear\scene\gameEnd\GameEndScene.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\GameEndScene.obj
@@ -45,7 +46,5 @@ C:\work\directX\directx12\elekibear\elekibear\scene\loading\LoadingScene.cpp;C:\
 C:\work\directX\directx12\elekibear\elekibear\scene\menu\Menu.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\Menu.obj
 C:\work\directX\directx12\elekibear\elekibear\scene\menu\MenuScene.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\MenuScene.obj
 C:\work\directX\directx12\elekibear\elekibear\scene\Scene.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\Scene.obj
-C:\work\directX\directx12\elekibear\elekibear\scene\setting\SettingsScene.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\SettingsScene.obj
 C:\work\directX\directx12\elekibear\elekibear\common\ResourceTable.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\ResourceTable.obj
-C:\work\directX\directx12\elekibear\elekibear\common\TrasformString.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\TrasformString.obj
-C:\work\directX\directx12\elekibear\elekibear\scene\SceneManager.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\SceneManager.obj
+C:\work\directX\directx12\elekibear\elekibear\app\SceneManager.cpp;C:\work\directX\directx12\elekibear\elekibear\x64\Debug\SceneManager.obj

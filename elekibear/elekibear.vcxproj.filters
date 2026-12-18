@@ -21,7 +21,6 @@
     <ClCompile Include="scene\menu\Menu.cpp" />
     <ClCompile Include="scene\menu\MenuScene.cpp" />
     <ClCompile Include="common\ResourceTable.cpp" />
-    <ClCompile Include="common\TrasformString.cpp" />
     <ClCompile Include="actor\model\Player.cpp" />
     <ClCompile Include="actor\model\Enemy.cpp" />
     <ClCompile Include="actor\camera\Focus.cpp" />
@@ -37,15 +36,16 @@
     <ClCompile Include="actor\ui\uis\BarUI.cpp" />
     <ClCompile Include="actor\ui\uis\EnemyStatusUI.cpp" />
     <ClCompile Include="actor\ui\uis\EnemyBarUI.cpp" />
-    <ClCompile Include="common\Skill.cpp" />
     <ClCompile Include="common\loader\CharacterLoader.cpp" />
     <ClCompile Include="common\loader\JsonLoader.cpp" />
-    <ClCompile Include="common\Magic.cpp" />
     <ClCompile Include="app\TurnManager.cpp" />
-    <ClCompile Include="actor\object\CollisionManager.cpp" />
+    <ClCompile Include="app\CollisionManager.cpp" />
     <ClCompile Include="actor\ui\uis\OperationUI.cpp" />
     <ClCompile Include="actor\ui\uis\OperatorUI.cpp" />
     <ClCompile Include="scene\gameEnd\GameEnd.cpp" />
+    <ClCompile Include="common\forCharacter\Magic.cpp" />
+    <ClCompile Include="common\forCharacter\Skill.cpp" />
+    <ClCompile Include="common\tool\TrasformString.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="actor\model\Animator.h" />
@@ -68,7 +68,6 @@
     <ClInclude Include="scene\menu\Menu.h" />
     <ClInclude Include="scene\menu\MenuScene.h" />
     <ClInclude Include="common\ResourceTable.h" />
-    <ClInclude Include="common\TransformString.h" />
     <ClInclude Include="actor\model\Player.h" />
     <ClInclude Include="actor\model\Enemy.h" />
     <ClInclude Include="actor\camera\Focus.h" />
@@ -84,17 +83,18 @@
     <ClInclude Include="actor\ui\uis\BarUI.h" />
     <ClInclude Include="actor\ui\uis\EnemyStatusUI.h" />
     <ClInclude Include="actor\ui\uis\EnemyBarUI.h" />
-    <ClInclude Include="common\Skill.h" />
     <ClInclude Include="common\loader\json.hpp" />
     <ClInclude Include="common\loader\CharacterLoader.h" />
     <ClInclude Include="common\loader\JsonLoader.h" />
-    <ClInclude Include="common\Magic.h" />
     <ClInclude Include="app\TurnManager.h" />
-    <ClInclude Include="actor\object\CollisionManager.h" />
+    <ClInclude Include="app\CollisionManager.h" />
     <ClInclude Include="actor\ui\uis\OperationUI.h" />
     <ClInclude Include="actor\ui\uis\OperatorUI.h" />
-    <ClInclude Include="common\Timer.h" />
     <ClInclude Include="scene\gameEnd\GameEnd.h" />
+    <ClInclude Include="common\forCharacter\Magic.h" />
+    <ClInclude Include="common\forCharacter\Skill.h" />
+    <ClInclude Include="common\tool\Timer.h" />
+    <ClInclude Include="common\tool\TransformString.h" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="assets\imgs\button_exit.png" />
@@ -109,6 +109,24 @@
     <Image Include="assets\imgs\botton_exit.png" />
     <Image Include="assets\imgs\botton_settings.png" />
     <Image Include="assets\imgs\botton_start.png" />
+    <Image Include="assets\imgs\battlescene_ADkey.png" />
+    <Image Include="assets\imgs\battlescene_Ekey.png" />
+    <Image Include="assets\imgs\battlescene_Qkey.png" />
+    <Image Include="assets\imgs\botton_retry.png" />
+    <Image Include="assets\imgs\clear.png" />
+    <Image Include="assets\imgs\gameover.png" />
+    <Image Include="assets\imgs\gamescene_shift.png" />
+    <Image Include="assets\imgs\gamescene_space.png" />
+    <Image Include="assets\imgs\title.png" />
+    <Image Include="assets\imgs\title1.png" />
+    <Image Include="assets\model\3DModels\embedded_bear_diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch24_1001_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch35_1001_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch35_1002_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch35_1003_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch44_1001_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Ch44_1002_Diffuse.png" />
+    <Image Include="assets\model\3DModels\embedded_Mutant_diffuse.png" />
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\img\textest.png" />
@@ -132,6 +150,27 @@
     <None Include="common\loader\data\status.json" />
     <None Include="common\loader\data\magics.json" />
     <None Include="common\loader\data\skills.json" />
+    <None Include="assets\model\3DModels\Enemy1.fbx" />
+    <None Include="assets\model\3DModels\Enemy2.fbx" />
+    <None Include="assets\model\animations\Enemy1_Combative.fbx" />
+    <None Include="assets\model\animations\Enemy1_Skill.fbx" />
+    <None Include="assets\model\animations\Enemy2_Combative.fbx" />
+    <None Include="assets\model\animations\Enemy2_Skill.fbx" />
+    <None Include="assets\model\animations\Enemy_Combative.fbx" />
+    <None Include="assets\model\animations\Enemy_Skill.fbx" />
+    <None Include="assets\model\animations\Enemy_Stand.fbx" />
+    <None Include="assets\model\animations\Player1_Combative.fbx" />
+    <None Include="assets\model\animations\Player1_Emote.fbx" />
+    <None Include="assets\model\animations\Player1_Magic.fbx" />
+    <None Include="assets\model\animations\Player1_Skill.fbx" />
+    <None Include="assets\model\animations\Player_Combative.fbx" />
+    <None Include="assets\model\animations\Player_Emote.fbx" />
+    <None Include="assets\model\animations\Player_Magic.fbx" />
+    <None Include="assets\model\animations\Player_Punch.fbx" />
+    <None Include="assets\model\animations\Player_Run.fbx" />
+    <None Include="assets\model\animations\Player_Skill.fbx" />
+    <None Include="assets\model\animations\Player_Stand.fbx" />
+    <None Include="assets\model\animations\Player_Walk.fbx" />
   </ItemGroup>
   <ItemGroup>
   </ItemGroup>

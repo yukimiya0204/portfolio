@@ -13,6 +13,7 @@
 #include "BaseTex.h"
 #include "Animator.h"
 #include "Skill.h"
+#include "TurnManager.h"
 
 #include <algorithm>
 #include <array>
@@ -36,13 +37,14 @@ void BattleEnemy::Init(FileMap::Enemy character, EnemyBattleCpuData cpuData, int
         _position = XMFLOAT3(250.0f * (index - 2.0), 0.0f, 300.0f);
     }
 	_homePosition = _position;
+	_id = cpuData.id;
 	_homeYaw = _yaw;
 
     _modelData = cpuData.modelData;
     _clipStand = cpuData.stand;
 	_status = cpuData.status;
 	_skill = new Skill();
-	_skill->Init(cpuData.skill);
+	_skill->Init(cpuData.skill, &_status);
 
     _animator = std::make_unique<Animator>();
     _animator->Init(&_modelData.skeleton);
@@ -153,6 +155,25 @@ void BattleEnemy::Update_Skill(float deltaTime) {
 		isAttacking = false;
         isAttackFinished = true;
 		_animator->Reset();
+
+        if(_targetPlayer->GetStatus().hp <= 0.0f)
+        {
+			_targetPlayer->SetIsAlive(false);
+			if (_targetPlayer->GetIsAlive()) assert(0);
+
+            g_sceneManager->GetBattleScene()->GetTurnManager()->RemoveTurn((void*)_targetPlayer);
+			//_targetPlayer->SetNullTargetEnemy();
+
+            if(g_sceneManager->GetBattleScene()->GetIsAlivePlayer())
+            {
+                _targetPlayer = g_sceneManager->GetBattleScene()->GetAlivePlayer();
+            }
+            else
+            {
+                g_sceneManager->GetBattleScene()->SetIsSceneFinished(true);
+                g_sceneManager->GetBattleScene()->DidWin(false);
+			}
+		}
     }
 }
 
@@ -209,4 +230,4 @@ void BattleEnemy::Update_ActReservation()
         isAttacking = true;
         _animator->Reset();
     }
-} // 89 ~ 104
+} 

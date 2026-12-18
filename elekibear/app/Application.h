@@ -112,8 +112,8 @@ public:
 	void runEnd();
 	//å„èàóù
 	void Terminate();
-	bool ResizeBackBuffer();
-	void WaitGpu();
+	bool ResizeBackBuffer(BOOL resize);
+	void WaitGPU();
 
 	Application(HWND& hwnd, Screen screen, std::wstring windowTitle);
 	~Application();

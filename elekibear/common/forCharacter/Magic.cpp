@@ -6,12 +6,13 @@ Magic::Magic() {
 Magic::~Magic() {
 }
 
-void Magic::Init(MagicData& data) {
+void Magic::Init(MagicData& data, Status* status) {
     _data = data;
+	_status = status;	
 }
 
-void Magic::Update(Status& enemyStatus, Status& playerStatus) {
+void Magic::Update(Status& enemyStatus) {
     enemyStatus.hp -= _data.dmg;
-    playerStatus.ep -= _data.epCost;
+	_status->ep -= _data.epCost;
 
 }

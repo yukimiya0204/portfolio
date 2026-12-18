@@ -13,6 +13,7 @@ TurnManager::~TurnManager() {}
 
 void TurnManager::AddPlayer(BattlePlayer* player) {
 	Turn turn;
+	turn.isAlive = true;
 	turn.isPlayer = true;
 	turn.entity = player;
 	turn.speed = player->GetStatus().spd;
@@ -22,6 +23,7 @@ void TurnManager::AddPlayer(BattlePlayer* player) {
 
 void TurnManager::AddEnemy(BattleEnemy* enemy) {
 	Turn turn;
+	turn.isAlive = true;
 	turn.isPlayer = false;
 	turn.entity = enemy;
 	turn.speed = enemy->GetStatus().spd;
@@ -44,11 +46,15 @@ void TurnManager::Update()
 }
 
 void TurnManager::NextTurn() {
-	index++;
-	if (index >= turns.size()) {
-		ResetTurn();
+	if(turns.empty()) return;
+
+	for (int i = 0; i < turns.size(); ++i) {
+		index++;
+
+		if (index >= turns.size()) ResetTurn();
+		if(turns[index].isAlive ) break;
+
 	}
-	
 }
 
 void TurnManager::ResetTurn() {
@@ -67,8 +73,7 @@ void TurnManager::RemoveTurn(void* turn) {
 		return t.entity == turn;
 	});
 	if (it != turns.end()) {
-		turns.erase(it);
-		isVecChanged = true;
+		it->isAlive = false;
 	}
 }
 

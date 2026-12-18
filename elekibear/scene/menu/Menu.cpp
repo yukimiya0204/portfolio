@@ -4,8 +4,8 @@
 #include "Botton.h"
 #include "Pipeline.h"
 #include "BaseTex.h"
-#include "common/ResourceTable.h"
-#include "common/TransformString.h"
+#include "ResourceTable.h"
+#include "TransformString.h"
 
 Menu::Menu() {
 	//ボタンの色を設定
@@ -38,6 +38,7 @@ void Menu::LayoutBottons()
 	const float windowHeight = static_cast<float>(g_app->GetWindowHeight());
 	//ボタンの高さ・幅を設定
 	startBotton.size = { windowWidth / 4.0f, windowHeight / 10.0f };
+	exitBotton.size = startBotton.size;
 
 
 	//ボタンの座標を設定
@@ -46,7 +47,7 @@ void Menu::LayoutBottons()
 	startBotton.rect.right = startBotton.rect.left + startBotton.size.x;
 	startBotton.rect.bottom = startBotton.rect.top + startBotton.size.y;
 
-	exitBotton.rect.left = (windowWidth - exitBotton.size.x) / 2.0f;
+	exitBotton.rect.left = startBotton.rect.left;
 	exitBotton.rect.top = startBotton.rect.bottom + blankSpace;
 	exitBotton.rect.right = exitBotton.rect.left + exitBotton.size.x;
 	exitBotton.rect.bottom = exitBotton.rect.top + exitBotton.size.y;

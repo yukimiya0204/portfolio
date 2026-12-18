@@ -31,12 +31,17 @@ public:
 	~SceneManager();
 
 	void Init(); 
+	void CreateAgainScenes();
 
 	void MoveToBattleScene();
 	void MoveToGameStartScene();
 	void MoveToGameEndScene();
 	void MoveToLoadingScene();
 	void MoveToMenuScene();
+
+	void ReleaseScenes();
+	void ResetScenes();
+	void Terminate();
 
 	bool IsBattleSceneActive() const { return _isBattleSceneActive; }
 	bool IsGameStartSceneActive() const { return _isGameStartSceneActive; }
@@ -49,8 +54,8 @@ public:
 	GameEndScene* GetGameEndScene() { return _gameEndScene.get(); }
 	LoadingScene* GetLoadingScene() { return _loadingScene.get(); }
 	MenuScene* GetMenuScene() { return _menuScene.get(); }
-
-	void Terminate();
+	
+	
 
 };
 

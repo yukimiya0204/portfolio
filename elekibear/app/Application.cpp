@@ -133,16 +133,30 @@ void Application::runEnd()
 	_swapChain->Present(1, 0);
 }
 
-bool Application::ResizeBackBuffer()
+void Application::WaitGPU()
+{
+	_cmdQueue->Signal(_fence.Get(), ++_fenceValue);
+	if (_fence->GetCompletedValue() < _fenceValue)
+	{
+		HANDLE event = CreateEvent(nullptr, FALSE, FALSE, nullptr);
+		if (!event) return;
+
+		_fence->SetEventOnCompletion(_fenceValue, event);
+		WaitForSingleObject(event, INFINITE);
+		CloseHandle(event);
+	}
+}
+
+bool Application::ResizeBackBuffer(BOOL resize)
 {
 	RECT rect{};
 	GetClientRect(_hwnd, &rect);
 	const UINT width = static_cast<UINT>(rect.right - rect.left);
 	const UINT height = static_cast<UINT>(rect.bottom - rect.top);
 	if (width == 0 || height == 0) return false;
-	if (width == _screen.width && height == _screen.height) return true;
+	if (!resize && width == _screen.width && height == _screen.height) return true;
 
-	WaitGpu();
+	WaitGPU();
 
 	for(auto& target : _renderTargets)
 	{
@@ -168,25 +182,9 @@ bool Application::ResizeBackBuffer()
 	return true;
 }
 
-void Application::WaitGpu()
-{
-	_cmdQueue->Signal(_fence.Get(), ++_fenceValue);
-	if (_fence->GetCompletedValue() < _fenceValue)
-	{
-		HANDLE event = CreateEvent(nullptr, FALSE, FALSE, nullptr);
-		if (!event) return;
-
-		_fence->SetEventOnCompletion(_fenceValue, event);
-		WaitForSingleObject(event, INFINITE);
-		CloseHandle(event);
-	}
-}
 
 
 
-/// <summary>
-/// ここから先は何かしらを作成している関数
-/// </summary>
 
 void Application::CreateDevice() {
 	//フィーチャーレベル
@@ -271,7 +269,7 @@ void Application::CreateSwapChain() {
 
 	DXGI_SWAP_CHAIN_DESC1 swapChainDesc{};
 
- swapChainDesc.Width = _screen.width;
+	swapChainDesc.Width = _screen.width;
 	swapChainDesc.Height = _screen.height;
 	swapChainDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
 	swapChainDesc.Stereo = false;

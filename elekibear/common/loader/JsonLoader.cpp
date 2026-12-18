@@ -3,9 +3,9 @@
 
 std::string JsonLoader::playerToString(const FileMap::Player player) {
     switch(player) {
-    case FileMap::PLAYER:  return "PLAYER";
-	case FileMap::PLAYER1: return "PLAYER1";
-    default:               return "PLAYER";
+    case FileMap::NINJA:  return "NINJA";
+	case FileMap::GIRL: return "GIRL";
+    default:               return "NINJA";
     }
 }
 
@@ -19,9 +19,9 @@ std::string JsonLoader::enemyToString(const FileMap::Enemy enemy) {
 }
 
 FileMap::Player JsonLoader::stringToPlayer(const std::string& str) {
-    if (str == "PLAYER") return FileMap::PLAYER;
-    if (str == "PLAYER1") return FileMap::PLAYER1;
-    return FileMap::PLAYER;
+    if (str == "NINJA") return FileMap::NINJA;
+    if (str == "GIRL") return FileMap::GIRL;
+    return FileMap::NINJA;
 }
 
 FileMap::Enemy JsonLoader::stringToEnemy(const std::string& str) {

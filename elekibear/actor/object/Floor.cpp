@@ -4,8 +4,8 @@
 #include "IndexBuffer.h"
 #include "ConstantBuffer.h"
 #include "DescriptorHeap.h"
-#include "common/ResourceTable.h"
-#include "common/TransformString.h"
+#include "ResourceTable.h"
+#include "TransformString.h"
 #include "CollisionManager.h"
 
 #include "Application.h"

@@ -19,7 +19,7 @@ public:
 		_boundingBoxes.push_back(box);
 	}
 	bool CheckCollision(BoundingBox* box);
-	void Terminate_vector() { _boundingBoxes.clear(); }
+	void Clear_vector() { _boundingBoxes.clear(); }
 };
 
 extern CollisionManager* g_collisionManager;

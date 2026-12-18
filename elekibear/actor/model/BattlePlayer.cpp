@@ -44,18 +44,19 @@ BattlePlayer::~BattlePlayer() {
 void BattlePlayer::Init(FileMap::Player character, PlayerBattleCpuData cpuData, int index) {
 	_playerIndex = index;
 	_position = XMFLOAT3(200.0f * (_playerIndex - 2), 0.0f, -300.0f);
+	_id = cpuData.id;
 	_homePosition = _position;
-	
+
 	_modelData = cpuData.modelData;
 	_status = cpuData.status;
 	_clipStand = cpuData.stand;
 	_clipEmote = cpuData.emote;
 
 	_skill = new Skill();
-	_skill->Init(cpuData.skill);
+	_skill->Init(cpuData.skill, &_status);
 	_magic = new Magic();
-	_magic->Init(cpuData.magic);
-	
+	_magic->Init(cpuData.magic, &_status);
+
 	_animator = std::make_unique<Animator>();
 	_animator->Init(&_modelData.skeleton);
 	Init_BonePallete();
@@ -73,14 +74,15 @@ void BattlePlayer::Init(FileMap::Player character, PlayerBattleCpuData cpuData, 
 	CreateWorldView();
 	DescriptorHeapInit();
 
-	_timer = new Timer(1.5f);
+	_timer = new Timer(0.5f);
 }
 
 
 void BattlePlayer::Update() {
 	Update_RefreshTarget();
 	const float deltaTime = Update_DeltatimeCalc();
-	
+
+
 	if (!g_sceneManager->GetBattleScene()->GetCamera()->GetIsDefault() && canEmote)
 	{
 		canEmote = false;
@@ -90,11 +92,11 @@ void BattlePlayer::Update() {
 	if (isEmoting) {
 		Update_Emote(deltaTime);
 	}
-	else if(!g_sceneManager->GetBattleScene()->GetCamera()->GetIsDefault())
+	else if (!g_sceneManager->GetBattleScene()->GetCamera()->GetIsDefault())
 	{
 		Update_StandAnim(deltaTime);
 	}
-	
+
 
 	if (isAttackFinished)
 	{
@@ -103,7 +105,6 @@ void BattlePlayer::Update() {
 		canAct = false;
 		g_sceneManager->GetBattleScene()->SetTurnFinished();
 		g_sceneManager->GetBattleScene()->SetIsTurning(true);
-		
 	}
 
 	//AとDでターゲットを切り替える
@@ -119,7 +120,8 @@ void BattlePlayer::Update() {
 			isEAttacking = true;
 			isAttackFinished = false;
 			_animator->Reset();
-		}else if (isQDown && !wasQDown && !isQAttacking)
+		}
+		else if (isQDown && !wasQDown && !isQAttacking)
 		{
 			canDamage = true;
 			isQAttacking = true;
@@ -143,30 +145,32 @@ void BattlePlayer::Update() {
 
 		if (isEAttacking)
 		{
-			Update_Skill(deltaTime);
 			if (canDamage) { _skill->Update(_targetEnemy->GetStatus()); canDamage = false; }
+			Update_Skill(deltaTime);
 		}
 		else if (isQAttacking)
 		{
 			Update_Magic(deltaTime);
-			
+
 		}
 
 		wasADown = isADown;
 		wasDDown = isDDown;
-		
+
 	}
-	
-	if(!isEmoting && !isEAttacking && !isQAttacking && _targetEnemy &&
+
+	if (!isEmoting && !isEAttacking && !isQAttacking && _targetEnemy &&
 		g_sceneManager->GetBattleScene()->GetCamera()->GetIsDefault())
 	{
 		Update_StandAnim(deltaTime);
 		Update_RotToTarget();
 	}
-	
+
 	Update_Gravity(deltaTime);
 
-	*_worldBuffer->GetPtr<XMMATRIX>() = XMMatrixRotationY(_yaw + _modelYawOffset) * XMMatrixTranslation(_position.x, _position.y, _position.z);
+	*_worldBuffer->GetPtr<XMMATRIX>() = 
+		XMMatrixRotationY(_yaw + _modelYawOffset) * 
+		XMMatrixTranslation(_position.x, _position.y, _position.z);
 }
 
 void BattlePlayer::Draw() {
@@ -213,16 +217,16 @@ void BattlePlayer::Update_CameraVec(float cameraYaw) {
 }
 
 void BattlePlayer::Update_RotToTarget() {
-		XMVECTOR targetPos = XMLoadFloat3(&_targetEnemy->GetPosition());
-		XMVECTOR playerPos = XMLoadFloat3(&_position);
-		XMVECTOR targetDir = XMVectorSubtract(targetPos, playerPos);
+	XMVECTOR targetPos = XMLoadFloat3(&_targetEnemy->GetPosition());
+	XMVECTOR playerPos = XMLoadFloat3(&_position);
+	XMVECTOR targetDir = XMVectorSubtract(targetPos, playerPos);
 
-		targetDir = XMVectorSetY(targetDir, 0.0f); 
-		targetDir = XMVector3Normalize(targetDir);
-		const float targetYaw = std::atan2(XMVectorGetX(targetDir), XMVectorGetZ(targetDir));
-		const float yawDiff = WrapAngle(targetYaw - _yaw);
-		_yaw = WrapAngle(_yaw + yawDiff);
-	
+	targetDir = XMVectorSetY(targetDir, 0.0f);
+	targetDir = XMVector3Normalize(targetDir);
+	const float targetYaw = std::atan2(XMVectorGetX(targetDir), XMVectorGetZ(targetDir));
+	const float yawDiff = WrapAngle(targetYaw - _yaw);
+	_yaw = WrapAngle(_yaw + yawDiff);
+
 }
 
 
@@ -234,6 +238,8 @@ void BattlePlayer::Update_StandAnim(float deltaTime) {
 		bonePalette.data(),
 		sizeof(XMMATRIX) * bonePalette.size());
 }
+
+
 
 void BattlePlayer::Update_Gravity(float deltaTime) {
 	constexpr float floorHalfSize = 2000.0f;
@@ -272,25 +278,31 @@ void BattlePlayer::Update_Skill(float deltaTime) {
 		_bonePaletteBuffer->GetPtr<XMMATRIX>(),
 		bonePalette.data(),
 		sizeof(XMMATRIX) * bonePalette.size());
-	
-	if(_animator->IsFinished(_skill->GetClip()))
+
+	if (_animator->IsFinished(_skill->GetClip()))
 	{
 		isEAttacking = false;
 		isAttackFinished = true;
 		_animator->Reset();
 		if (_targetEnemy->GetStatus().hp <= 0.0f)
 		{
+			_targetEnemy->SetIsAlive(false);
+			if (_targetEnemy->GetIsAlive()) assert(0);
+
 			g_sceneManager->GetBattleScene()->GetTurnManager()->RemoveTurn((void*)_targetEnemy);
+			_targetEnemy->SetNullTargetPlayer();
 			g_sceneManager->GetBattleScene()->RemoveEnemy(_targetEnemyIndex);
+			
 			_targetEnemyIndex = 0;
+			_targetEnemy = nullptr;
+
 			if (!g_sceneManager->GetBattleScene()->GetEnemies().empty()) {
 				_targetEnemy = g_sceneManager->GetBattleScene()->GetEnemies()[_targetEnemyIndex];
 			}
 			else
 			{
-				_targetEnemy = nullptr;
 				g_sceneManager->GetBattleScene()->SetIsSceneFinished(true);
-				g_sceneManager->GetBattleScene()->SetIsClear(true);
+				g_sceneManager->GetBattleScene()->DidWin(true);
 			}
 		}
 	}
@@ -306,35 +318,42 @@ void BattlePlayer::Update_Magic(float deltaTime) {
 
 	if (_animator->IsFinished(_magic->GetClip()))
 	{
-		if (canDamage) { 
-			canDamage = false; 
-			_magic->Update(_targetEnemy->GetStatus(), _status);
+		if (canDamage) {
+			canDamage = false;
+			_magic->Update(_targetEnemy->GetStatus());
 		}
 
 		_timer->Update(deltaTime);
 		Update_StandAnim(deltaTime);
 		Update_RotToTarget();
 
-		if(_timer->IsFinished())
+		if (_timer->IsFinished())
 		{
 			isQAttacking = false;
 			isAttackFinished = true;
 			_timer->Reset();
 			_animator->Reset();
 
+		
 			if (_targetEnemy->GetStatus().hp <= 0.0f)
 			{
+				_targetEnemy->SetIsAlive(false);
+				if (_targetEnemy->GetIsAlive()) assert(0);
+
 				g_sceneManager->GetBattleScene()->GetTurnManager()->RemoveTurn((void*)_targetEnemy);
+				_targetEnemy->SetNullTargetPlayer();
 				g_sceneManager->GetBattleScene()->RemoveEnemy(_targetEnemyIndex);
+
 				_targetEnemyIndex = 0;
+				_targetEnemy = nullptr;
+
 				if (!g_sceneManager->GetBattleScene()->GetEnemies().empty()) {
 					_targetEnemy = g_sceneManager->GetBattleScene()->GetEnemies()[_targetEnemyIndex];
 				}
 				else
 				{
-					_targetEnemy = nullptr;
 					g_sceneManager->GetBattleScene()->SetIsSceneFinished(true);
-					g_sceneManager->GetBattleScene()->SetIsClear(true);
+					g_sceneManager->GetBattleScene()->DidWin(true);
 				}
 			}
 		}
@@ -358,7 +377,7 @@ void BattlePlayer::Update_Emote(float deltaTime) {
 }
 
 void BattlePlayer::Update_RefreshTarget() {
- auto enemies = g_sceneManager->GetBattleScene()->GetEnemies();
+	auto enemies = g_sceneManager->GetBattleScene()->GetEnemies();
 	if (enemies.empty()) { _targetEnemy = nullptr; return; }
 	_targetEnemyIndex = std::clamp(_targetEnemyIndex, 0, static_cast<int>(enemies.size()) - 1);
 	_targetEnemy = enemies[_targetEnemyIndex];
@@ -382,14 +401,3 @@ void BattlePlayer::Draw_Model() {
 
 
 
-void BattlePlayer::Update_SkillFinished(){
-
-} //277 ~ 294
-void BattlePlayer::Update_MagicFinished(); //317 ~ 349
-void BattlePlayer::Update_TargetDead(); //333 ~ 347
-void BattlePlayer::Update_RotToTargetAndMove(); //253 ~ 267
-
-void BattlePlayer::Update_StatusAndTargetEnemy(); //133 ~ 142 バックエンド
-void BattlePlayer::Update_ActAnimation(); //144 ~ 153 アニメーション実行
-void BattlePlayer::Update_ActReservation(bool isADonw, bool isDDown); //116  ~ 128
-void BattlePlayer::Update_Emote(float deltTime); //84 ~ 96

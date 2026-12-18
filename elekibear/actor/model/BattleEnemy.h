@@ -9,11 +9,13 @@ class BattleEnemy : public FBXModel
 {
 private:
 	static HRESULT result;
+	FileMap::Enemy _id;
 	float _verticalSpeed = 0.0f;
 	float _yaw = 0.0f;
 
 	BattlePlayer* _targetPlayer = nullptr;
-
+	
+	bool isAlive = true;	
 	bool canAct = false;
 	bool isAttacking = false;
 	bool canDamage = false;
@@ -50,11 +52,15 @@ public:
 	void Draw() override;
 
 
-	void SetCanAct(bool canAct) { this->canAct = canAct; }
-	void SetTargeting(bool targeting) { isTargeting = targeting; }
+	FileMap::Enemy GetId() const { return _id; }
+	bool GetIsAlive() const { return isAlive; }
 	bool* GetCanAct() { return &canAct; }
 	float GetHeight() const { return _height; }
 	Status& GetStatus() { return _status; }
 	BattlePlayer* GetTargetPlayer() const { return _targetPlayer; }
 	void SetTargetPlayer(BattlePlayer* targetPlayer) { _targetPlayer = targetPlayer; }
+	void SetNullTargetPlayer() { _targetPlayer = nullptr; }
+	void SetCanAct(bool canAct) { this->canAct = canAct; }
+	void SetTargeting(bool targeting) { isTargeting = targeting; }
+	void SetIsAlive(bool alive) { isAlive = alive; }
 };

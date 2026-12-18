@@ -21,7 +21,7 @@ class BattleScene : public Scene
 {
 private: 
 	bool isSceneFinished = false;
-	bool isClear = false;
+	bool won = false;
 
 	bool isTurnFinished = false;
 	bool willTurn = true;
@@ -33,7 +33,7 @@ private:
     //player
 	Turn* _currentTurnPtr = nullptr;
 	BattlePlayer* _currentTurnPlayer = nullptr;
- std::vector<std::unique_ptr<BattlePlayer>> _battlePlayers;
+	std::vector<std::unique_ptr<BattlePlayer>> _battlePlayers;
     //enemy
 	BattleEnemy* _currentTurnEnemy = nullptr;
     std::vector<std::unique_ptr<BattleEnemy>> _enemies;
@@ -62,11 +62,13 @@ public:
     void Terminate() override;
 
 	void RemoveEnemy(int index);
+	bool GetIsAlivePlayer();
+	BattlePlayer* GetAlivePlayer();
 
 	void SetIsSceneFinished(bool value) { isSceneFinished = value; }
 	bool GetIsSceneFinished() const { return isSceneFinished; }
-	void SetIsClear(bool value) { isClear = value; }
-	bool GetIsClear() const { return isClear; }
+	void DidWin(bool value) { won = value; }
+	bool GetDidWin() const { return won; }
 
 	void SetCpuData(BattleCpuData data) { _cpuData = data; }
 	void SetIsTurning(bool value) { willTurn = value; }
