@@ -7,19 +7,13 @@ Animator::Animator()  {
 
 Animator::~Animator() {
 }
-// キーの列 k の中で、時刻 t を「挟む」2つのキー（番号 a と b）と、その間の割合 f（0?1）を求める
-//   例）キーの時刻が [0, 10, 20]、t = 14 のとき
-//       b = 時刻が t より大きい、最初のキー ＝ 2（時刻 20）
-//       a = b - 1                          ＝ 1（時刻 10）
-//       f = (14 - 10) / (20 - 10)          ＝ 0.4   → 「a から b へ、4割進んだ」
 template <class K>
 static void FindKeys(const std::vector<K>& k, double t, size_t& a, size_t& b, float& f) {
-	// キーが 1 つだけ、または最初のキーより前 → 最初のキーをそのまま使う
+
 	if (k.size() == 1 || t <= k.front().time) { a = b = 0; f = 0.0f; return; }
-	// 最後のキーより後 → 最後のキーをそのまま使う
+
 	if (t >= k.back().time) { a = b = k.size() - 1; f = 0.0f; return; }
 
-	// 時刻が t より大きい、最初のキーを探す
 	b = 1;
 	while (k[b].time <= t) ++b;
 	a = b - 1;
