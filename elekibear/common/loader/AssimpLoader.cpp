@@ -189,38 +189,6 @@ void AssimpLoader::LoadModelData(const std::string& path, ModelData& modelData) 
 			else { vertex.BoneWeights[0] = 1.0f; } //骨なし
 		}
 
-		//骨ウェイトのチェック
-		for (size_t v = 0; v < mesh.vertices.size(); ++v) {
-			const Vertex& vertex = mesh.vertices[v];
-			const float w0 = vertex.BoneWeights[0];
-			const float w1 = vertex.BoneWeights[1];
-			const float w2 = vertex.BoneWeights[2];
-			const float w3 = vertex.BoneWeights[3];
-			const float sum = w0 + w1 + w2 + w3;
-
-			const bool hasNegative = (w0 < 0.0f) || (w1 < 0.0f) || (w2 < 0.0f) || (w3 < 0.0f);
-			const bool finite = std::isfinite(w0) && std::isfinite(w1) && std::isfinite(w2) && std::isfinite(w3) && std::isfinite(sum);
-			const bool sumOk = std::fabs(sum - 1.0f) <= 0.01f;
-			if (hasNegative || !finite || !sumOk) {
-				std::string msg = "[BoneWeightCheck] mesh=" + std::to_string(i)
-					+ " vertex=" + std::to_string(v)
-					+ " w=(" + std::to_string(w0) + ", " + std::to_string(w1) + ", " + std::to_string(w2) + ", " + std::to_string(w3) + ")"
-					+ " sum=" + std::to_string(sum) + "\n";
-				OutputDebugStringA(msg.c_str());
-			}
-
-			for (size_t k = 0; k < 4; ++k) {
-				const uint32_t bi = vertex.BoneIndices[k];
-				if (bi >= MAX_BONES) {
-					std::string msg = "[BoneIndexCheck] mesh=" + std::to_string(i)
-						+ " vertex=" + std::to_string(v)
-						+ " slot=" + std::to_string(k)
-						+ " boneIndex=" + std::to_string(bi)
-						+ " weight=" + std::to_string(vertex.BoneWeights[k]) + "\n";
-					OutputDebugStringA(msg.c_str());
-				}
-			}
-		}
 
 
 		const aiMaterial* material = scene->mMaterials[aimesh->mMaterialIndex];
@@ -246,7 +214,7 @@ void AssimpLoader::LoadModelData(const std::string& path, ModelData& modelData) 
 					}
 				}
 				else {
-					// 参照文字列形式の埋め込み指定にも対応
+					
 					embeddedTex = scene->GetEmbeddedTexture(texturePath.C_Str());
 				}
 
@@ -258,6 +226,7 @@ void AssimpLoader::LoadModelData(const std::string& path, ModelData& modelData) 
 					fs::path outDir = fs::path(path).parent_path();
 					if (!outDir.empty()) {
 						fs::create_directories(outDir);
+						OutputDebugStringA(("Creating directory: " + outDir.string() + "\n").c_str());
 					}
 
 					TextureData td;
@@ -273,7 +242,7 @@ void AssimpLoader::LoadModelData(const std::string& path, ModelData& modelData) 
 
 						std::ofstream ofs(outPath, std::ios::binary);
 						if (!ofs.fail()) {
-							ofs.write(reinterpret_cast<const char*>(embeddedTex->pcData), embeddedTex->mWidth);
+							ofs.write(reinterpret_cast<const char*>(td.bytes.data()), td.bytes.size());
 							ofs.close();
 						}
 					}
@@ -327,6 +296,7 @@ void AssimpLoader::LoadModelData(const std::string& path, ModelData& modelData) 
 	modelData = std::move(outData);
 }
 
+// アニメーションデータの読み込み
 void AssimpLoader::LoadClipData(const std::string& path, Clip& clip, Skeleton& skeleton) {
 	Assimp::Importer importer;
 

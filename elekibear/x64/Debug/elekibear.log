@@ -1,1 +1,42 @@
-﻿  elekibear.vcxproj -> C:\work\directX\directx12\elekibear\x64\Debug\elekibear.exe
+﻿  BattleCamera.cpp
+  BattleFocus.cpp
+  Focus.cpp
+  BattleEnemy.cpp
+  BattlePlayer.cpp
+  Enemy.cpp
+  FBXModel.cpp
+  Player.cpp
+  Botton.cpp
+  AvatorUI.cpp
+  BackGroundUI.cpp
+  BarUI.cpp
+  EnemyBarUI.cpp
+  EnemyStatusUI.cpp
+  OperationUI.cpp
+  OperatorUI.cpp
+  PlayerStatusUI.cpp
+  UI.cpp
+  Application.cpp
+  Pipeline.cpp
+  コードを生成中...
+  コンパイル中...
+  WinApplication.cpp
+C:\work\directX\directx12\elekibear\elekibear\app\WinApplication.cpp(292,30): warning C4838: 'unsigned int' から 'LONG' への変換には縮小変換が必要です
+C:\work\directX\directx12\elekibear\elekibear\app\WinApplication.cpp(292,45): warning C4838: 'unsigned int' から 'LONG' への変換には縮小変換が必要です
+  AssimpLoader.cpp
+  BattleScene.cpp
+C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\include\memory(3465,56): warning C4267: '引数': 'size_t' から 'int' に変換しました。データが失われているかもしれません。
+  (ソース ファイル 'scene/battle/BattleScene.cpp' をコンパイルしています)
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.38.33130\include\memory(3465,56):
+      テンプレートインスタンス化コンテキスト (最初に最も古いもの) は
+          C:\work\directX\directx12\elekibear\elekibear\scene\battle\BattleScene.cpp(64,34):
+          コンパイル対象の関数 テンプレート インスタンス化 'std::unique_ptr<PlayerStatusUI,std::default_delete<PlayerStatusUI>> std::make_unique<PlayerStatusUI,size_t&,Status*,0>(size_t &,Status *&&)' のリファレンスを確認してください
+  
+  GameEnd.cpp
+  GameEndScene.cpp
+  GameStartScene.cpp
+  LoadingScene.cpp
+  Menu.cpp
+  MenuScene.cpp
+  コードを生成中...
+  elekibear.vcxproj -> C:\work\directX\directx12\elekibear\x64\Debug\elekibear.exe

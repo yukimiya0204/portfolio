@@ -49,7 +49,7 @@ void Pipeline::Init() {
 		_uiVSBlob, _uiPSBlob);
 	if (FAILED(result)) assert(0);
 
- entryPointVS = "Color2DVS";
+	entryPointVS = "Color2DVS";
 	entryPointPS = "Color2DPS";
 
 	result = SetShader(
@@ -117,7 +117,7 @@ void Pipeline::CreateInputLayout() {
 	_modelIL[5] = { "BONE_INDICES", 0, DXGI_FORMAT_R32G32B32A32_UINT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
 	_modelIL[6] = { "BONE_WEIGHTS", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
 
- _color2DIL[0] = { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
+	_color2DIL[0] = { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
 	_color2DIL[1] = { "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
 	_color2DIL[2] = { "COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0, D3D12_APPEND_ALIGNED_ELEMENT, D3D12_INPUT_CLASSIFICATION_PER_VERTEX_DATA, 0 };
 }	
@@ -212,9 +212,9 @@ void Pipeline::CreatePipelineState() {
 		||
 		!_modelVSBlob || !_modelPSBlob
 		||
-       !_uiVSBlob || !_uiPSBlob
+		!_uiVSBlob || !_uiPSBlob
 		||
-     !_color2DVSBlob || !_color2DPSBlob) return;
+		!_color2DVSBlob || !_color2DPSBlob) return;
 
 	D3D12_GRAPHICS_PIPELINE_STATE_DESC gpipeline = CreatePipelineDesc();
 	result = g_app->GetDevice()->CreateGraphicsPipelineState(&gpipeline, IID_PPV_ARGS(&_normalPSO));

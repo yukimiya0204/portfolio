@@ -90,10 +90,7 @@ void Player::Update(float cameraYaw) {
 	*_worldBuffer->GetPtr<XMMATRIX>() = 
 		XMMatrixRotationY(_yaw + _modelYawOffset) * 
 		XMMatrixTranslation(_position.x, _position.y, _position.z);
-
-	char buf[128];
-	sprintf_s(buf, "dt=%.4f pos=(%.2f, %.2f, %.2f)\n", deltaTime, _position.x, _position.y, _position.z);
-	OutputDebugStringA(buf);
+;
 	
 }
 
